@@ -2,76 +2,84 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-elastic-asymmetric-normal-v074",
-      "evidence": "Artificial reduced-mass elastic contact model, five external samples at 480 Hz; intended to screen non-symmetric impulse distributions with finite compression and normal momentum balance. Independent equations, no private footage or UI. Derived design context: Sites v0.73 managed HEAD 40cbc0eed8dd6da982c22ea84837d947cd488196; proposed v0.74 integration file SHA256 b3db0dadd90d076bf6f2a8a5e0780695eff282b0cf69ddb9111c19146a1ee98d. Baseline symmetric compliant profile. Not a measured sample or validation of the full swing. Retires completed zigzag-normal-contact-shape-v073, run 49459525808; prior symmetric candidates not repeated.",
-      "adapter": "adapters/elastic-normal.cjs",
+      "id": "zigzag-recovery-bending-budget-v075",
+      "evidence": "Artificial planar recovery curves: discrete bending energy with fixed endpoint neighborhoods, clearance, speed and acceleration caps; no empirical input, internal UI or archive content. Derived from Sites v0.74 managed HEAD 85324a60adb9763e8bf3d1f6183a1bbe1f59a8bf and proposed constrained recovery design. Separate holdouts. Retires completed asymmetric normal task 49475461122 (6 trials, 0 eligible). Evaluate iteration budget; full 3D validation remains with Sites.",
+      "adapter": "adapters/recovery-route.cjs",
       "baseline": {
-        "leading": 0.25,
-        "trailing": 0.25
+        "passes": 0
       },
       "training": [
         {
-          "id": "small",
-          "impulse": 0.17,
-          "mass": 0.43,
-          "effectiveFootMass": 2.35,
-          "incoming": 0.12
+          "id": "compact",
+          "samples": 44,
+          "distance": 0.19,
+          "height": 0.13,
+          "ripple": 0.012,
+          "cycles": 3,
+          "obstacleY": 0.05,
+          "radius": 0.025
         },
         {
           "id": "medium",
-          "impulse": 0.42,
-          "mass": 0.43,
-          "effectiveFootMass": 2.35,
-          "incoming": -0.2
+          "samples": 60,
+          "distance": 0.28,
+          "height": 0.15,
+          "ripple": 0.017,
+          "cycles": 2,
+          "obstacleY": 0.05,
+          "radius": 0.025
         },
         {
-          "id": "large",
-          "impulse": 0.64,
-          "mass": 0.43,
-          "effectiveFootMass": 2.35,
-          "incoming": 0.4
+          "id": "wide",
+          "samples": 76,
+          "distance": 0.4,
+          "height": 0.17,
+          "ripple": 0.022,
+          "cycles": 4,
+          "obstacleY": 0.05,
+          "radius": 0.025
         }
       ],
       "holdout": [
         {
-          "id": "light",
-          "impulse": 0.28,
-          "mass": 0.41,
-          "effectiveFootMass": 1.8,
-          "incoming": -0.45
+          "id": "short-holdout",
+          "samples": 37,
+          "distance": 0.16,
+          "height": 0.12,
+          "ripple": 0.009,
+          "cycles": 2,
+          "obstacleY": 0.05,
+          "radius": 0.025
         },
         {
-          "id": "heavy",
-          "impulse": 0.54,
-          "mass": 0.45,
-          "effectiveFootMass": 3.1,
-          "incoming": 0.3
+          "id": "long-holdout",
+          "samples": 89,
+          "distance": 0.47,
+          "height": 0.18,
+          "ripple": 0.018,
+          "cycles": 3,
+          "obstacleY": 0.05,
+          "radius": 0.025
         }
       ],
       "candidates": [
         {
-          "leading": 0.2,
-          "trailing": 0.3
+          "passes": 8
         },
         {
-          "leading": 0.22,
-          "trailing": 0.28
+          "passes": 16
         },
         {
-          "leading": 0.24,
-          "trailing": 0.26
+          "passes": 24
         },
         {
-          "leading": 0.26,
-          "trailing": 0.24
+          "passes": 32
         },
         {
-          "leading": 0.28,
-          "trailing": 0.22
+          "passes": 48
         },
         {
-          "leading": 0.3,
-          "trailing": 0.2
+          "passes": 64
         }
       ],
       "batchSize": 6,
