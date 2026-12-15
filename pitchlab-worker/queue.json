@@ -2,24 +2,81 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "ball-integration-convergence-v072",
-      "evidence": "PitchLab v0.72 standalone numerical ball model. Generated test conditions, not measured players or empirical ball trajectories. Reference is the same equations at 1/3840 s; it is a numerical convergence check only.",
-      "adapter": "adapters/ball-step.cjs",
-      "baseline": {"substeps": 1},
+      "id": "zigzag-normal-contact-shape-v073",
+      "evidence": "Artificial 1-D normal contact approximation; PitchLab v0.73 five external ticks at 480 Hz, weights 0.09/0.25/0.32/0.25/0.09. Not an empirical dataset and does not reproduce tangential spin, boot geometry, or full swing. Source integration must independently verify any candidate. Source comparison: Sites v0.73 managed commit 40cbc0eed8dd6da982c22ea84837d947cd488196; analytic reconstruction only, not a copied app or measured record. Previous completed ball-integration task removed from active queue after its three artifacts were collected.",
+      "adapter": "adapters/contact-shape.cjs",
+      "baseline": {
+        "end": 0.09,
+        "shoulder": 0.25
+      },
       "training": [
-        {"id":"ground-roll","seconds":2,"p":[0,0,0.11],"v":[5,0,0],"w":[0,45.45454545454545,0]},
-        {"id":"drop-bounce","seconds":2,"p":[0,0,1.2],"v":[2,1,-1],"w":[1,4,0]},
-        {"id":"angled-air","seconds":1.5,"p":[0,0,0.8],"v":[12,2,4],"w":[3,-35,6]}
+        {
+          "id": "gentle",
+          "impulse": 0.2,
+          "mass": 0.43,
+          "stiffness": 85000,
+          "incoming": 0.1
+        },
+        {
+          "id": "standard",
+          "impulse": 0.45,
+          "mass": 0.43,
+          "stiffness": 85000,
+          "incoming": -0.2
+        },
+        {
+          "id": "strong",
+          "impulse": 0.6,
+          "mass": 0.43,
+          "stiffness": 85000,
+          "incoming": 0.5
+        }
       ],
       "holdout": [
-        {"id":"oblique-roll","seconds":2,"p":[0,0,0.11],"v":[3,4,0],"w":[-36.36363636363636,27.27272727272727,2]},
-        {"id":"skidding-ball","seconds":2,"p":[0,0,0.11],"v":[8,-1,0],"w":[0,0,0]},
-        {"id":"high-spin-bounce","seconds":1.5,"p":[0,0,0.6],"v":[18,-2,1],"w":[4,45,-12]}
+        {
+          "id": "softer",
+          "impulse": 0.35,
+          "mass": 0.45,
+          "stiffness": 65000,
+          "incoming": 0.3
+        },
+        {
+          "id": "stiffer",
+          "impulse": 0.55,
+          "mass": 0.41,
+          "stiffness": 110000,
+          "incoming": -0.5
+        }
       ],
-      "candidates":[{"substeps":2},{"substeps":3},{"substeps":4}],
-      "batchSize":1,
-      "minImprovement":0.00000001,
-      "maxHoldoutRegression":0.000001
+      "candidates": [
+        {
+          "end": 0.1,
+          "shoulder": 0.24
+        },
+        {
+          "end": 0.12,
+          "shoulder": 0.23
+        },
+        {
+          "end": 0.14,
+          "shoulder": 0.22
+        },
+        {
+          "end": 0.16,
+          "shoulder": 0.21
+        },
+        {
+          "end": 0.18,
+          "shoulder": 0.2
+        },
+        {
+          "end": 0.08,
+          "shoulder": 0.26
+        }
+      ],
+      "batchSize": 6,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
     }
   ]
 }
