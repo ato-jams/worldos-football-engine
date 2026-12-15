@@ -2,76 +2,76 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-normal-contact-shape-v073",
-      "evidence": "Artificial 1-D normal contact approximation; PitchLab v0.73 five external ticks at 480 Hz, weights 0.09/0.25/0.32/0.25/0.09. Not an empirical dataset and does not reproduce tangential spin, boot geometry, or full swing. Source integration must independently verify any candidate. Source comparison: Sites v0.73 managed commit 40cbc0eed8dd6da982c22ea84837d947cd488196; analytic reconstruction only, not a copied app or measured record. Previous completed ball-integration task removed from active queue after its three artifacts were collected.",
-      "adapter": "adapters/contact-shape.cjs",
+      "id": "zigzag-elastic-asymmetric-normal-v074",
+      "evidence": "Artificial reduced-mass elastic contact model, five external samples at 480 Hz; intended to screen non-symmetric impulse distributions with finite compression and normal momentum balance. Independent equations, no private footage or UI. Derived design context: Sites v0.73 managed HEAD 40cbc0eed8dd6da982c22ea84837d947cd488196; proposed v0.74 integration file SHA256 b3db0dadd90d076bf6f2a8a5e0780695eff282b0cf69ddb9111c19146a1ee98d. Baseline symmetric compliant profile. Not a measured sample or validation of the full swing. Retires completed zigzag-normal-contact-shape-v073, run 49459525808; prior symmetric candidates not repeated.",
+      "adapter": "adapters/elastic-normal.cjs",
       "baseline": {
-        "end": 0.09,
-        "shoulder": 0.25
+        "leading": 0.25,
+        "trailing": 0.25
       },
       "training": [
         {
-          "id": "gentle",
-          "impulse": 0.2,
+          "id": "small",
+          "impulse": 0.17,
           "mass": 0.43,
-          "stiffness": 85000,
-          "incoming": 0.1
+          "effectiveFootMass": 2.35,
+          "incoming": 0.12
         },
         {
-          "id": "standard",
-          "impulse": 0.45,
+          "id": "medium",
+          "impulse": 0.42,
           "mass": 0.43,
-          "stiffness": 85000,
+          "effectiveFootMass": 2.35,
           "incoming": -0.2
         },
         {
-          "id": "strong",
-          "impulse": 0.6,
+          "id": "large",
+          "impulse": 0.64,
           "mass": 0.43,
-          "stiffness": 85000,
-          "incoming": 0.5
+          "effectiveFootMass": 2.35,
+          "incoming": 0.4
         }
       ],
       "holdout": [
         {
-          "id": "softer",
-          "impulse": 0.35,
-          "mass": 0.45,
-          "stiffness": 65000,
-          "incoming": 0.3
+          "id": "light",
+          "impulse": 0.28,
+          "mass": 0.41,
+          "effectiveFootMass": 1.8,
+          "incoming": -0.45
         },
         {
-          "id": "stiffer",
-          "impulse": 0.55,
-          "mass": 0.41,
-          "stiffness": 110000,
-          "incoming": -0.5
+          "id": "heavy",
+          "impulse": 0.54,
+          "mass": 0.45,
+          "effectiveFootMass": 3.1,
+          "incoming": 0.3
         }
       ],
       "candidates": [
         {
-          "end": 0.1,
-          "shoulder": 0.24
+          "leading": 0.2,
+          "trailing": 0.3
         },
         {
-          "end": 0.12,
-          "shoulder": 0.23
+          "leading": 0.22,
+          "trailing": 0.28
         },
         {
-          "end": 0.14,
-          "shoulder": 0.22
+          "leading": 0.24,
+          "trailing": 0.26
         },
         {
-          "end": 0.16,
-          "shoulder": 0.21
+          "leading": 0.26,
+          "trailing": 0.24
         },
         {
-          "end": 0.18,
-          "shoulder": 0.2
+          "leading": 0.28,
+          "trailing": 0.22
         },
         {
-          "end": 0.08,
-          "shoulder": 0.26
+          "leading": 0.3,
+          "trailing": 0.2
         }
       ],
       "batchSize": 6,
