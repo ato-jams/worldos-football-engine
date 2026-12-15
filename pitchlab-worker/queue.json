@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "ball-integration-convergence-v072",
+      "evidence": "PitchLab v0.72 standalone numerical ball model. Generated test conditions, not measured players or empirical ball trajectories. Reference is the same equations at 1/3840 s; it is a numerical convergence check only.",
+      "adapter": "adapters/ball-step.cjs",
+      "baseline": {"substeps": 1},
+      "training": [
+        {"id":"ground-roll","seconds":2,"p":[0,0,0.11],"v":[5,0,0],"w":[0,45.45454545454545,0]},
+        {"id":"drop-bounce","seconds":2,"p":[0,0,1.2],"v":[2,1,-1],"w":[1,4,0]},
+        {"id":"angled-air","seconds":1.5,"p":[0,0,0.8],"v":[12,2,4],"w":[3,-35,6]}
+      ],
+      "holdout": [
+        {"id":"oblique-roll","seconds":2,"p":[0,0,0.11],"v":[3,4,0],"w":[-36.36363636363636,27.27272727272727,2]},
+        {"id":"skidding-ball","seconds":2,"p":[0,0,0.11],"v":[8,-1,0],"w":[0,0,0]},
+        {"id":"high-spin-bounce","seconds":1.5,"p":[0,0,0.6],"v":[18,-2,1],"w":[4,45,-12]}
+      ],
+      "candidates":[{"substeps":2},{"substeps":3},{"substeps":4}],
+      "batchSize":1,
+      "minImprovement":0.00000001,
+      "maxHoldoutRegression":0.000001
+    }
+  ]
+}

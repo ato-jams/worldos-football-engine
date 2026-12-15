@@ -1,0 +1,99 @@
+name: PitchLab independent worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-worker/queue.json'
+  workflow_dispatch:
+    inputs:
+      task_index:
+        description: Approved queue item index (resume)
+        default: '0'
+        required: true
+        type: string
+      cursor:
+        description: Candidate index (resume)
+        default: '0'
+        required: true
+        type: string
+      source_commit:
+        description: Main revision to resume (empty = current)
+        default: ''
+        type: string
+      continuous:
+        description: Continue after 60 seconds while approved work remains
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pitchlab-independent-worker
+  cancel-in-progress: false
+
+jobs:
+  develop:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_LOOP_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      pending: ${{ steps.batch.outputs.pending }}
+      task_index: ${{ steps.batch.outputs.task_index }}
+      cursor: ${{ steps.batch.outputs.cursor }}
+      source_commit: ${{ steps.batch.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Pin and verify approved revision
+        env:
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$SOURCE_COMMIT" ]]; then
+            [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$SOURCE_COMMIT" HEAD
+            git checkout --detach "$SOURCE_COMMIT"
+          fi
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: node --test
+      - name: Run one bounded candidate batch
+        id: batch
+        env:
+          TASK_INDEX: ${{ inputs.task_index || '0' }}
+          CURSOR: ${{ inputs.cursor || '0' }}
+          REPORT_DIR: pitchlab-worker-results
+        run: node pitchlab-worker/run.cjs
+      - name: Save reproducible comparison
+        if: steps.batch.outputs.source_commit != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pitchlab-comparison-${{ github.run_id }}
+          path: pitchlab-worker-results/report.json
+          if-no-files-found: error
+          retention-days: 7
+  continue:
+    needs: develop
+    if: needs.develop.result == 'success' && needs.develop.outputs.pending == 'true' && (github.event_name == 'push' || inputs.continuous) && vars.PITCHLAB_LOOP_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Wait 60 seconds and schedule next work batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK_INDEX: ${{ needs.develop.outputs.task_index }}
+          CURSOR: ${{ needs.develop.outputs.cursor }}
+          SOURCE_COMMIT: ${{ needs.develop.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          sleep 60
+          gh workflow run pitchlab-worker.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f task_index="$TASK_INDEX" -f cursor="$CURSOR" -f source_commit="$SOURCE_COMMIT" -f continuous=true
