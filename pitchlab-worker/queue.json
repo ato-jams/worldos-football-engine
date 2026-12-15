@@ -2,88 +2,110 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-recovery-bending-budget-v075",
-      "evidence": "Artificial planar recovery curves: discrete bending energy with fixed endpoint neighborhoods, clearance, speed and acceleration caps; no empirical input, internal UI or archive content. Derived from Sites v0.74 managed HEAD 85324a60adb9763e8bf3d1f6183a1bbe1f59a8bf and proposed constrained recovery design. Separate holdouts. Retires completed asymmetric normal task 49475461122 (6 trials, 0 eligible). Evaluate iteration budget; full 3D validation remains with Sites.",
-      "adapter": "adapters/recovery-route.cjs",
+      "id": "zigzag-touchdown-incoming-history-v076",
+      "evidence": "Synthetic 3D landing tail screening, no measured motion or private source. Motivation: stationary endpoint recovery in Sites v0.75 HEAD 29108676fd0022805a71a2c8c28c8802e08e55fa; v0.76 design uses two incoming and two stationary samples beyond plant. Compare alternative incoming history lengths while retaining two post-plant samples; local adapter smoke screened alternative post-plant orders separately and did not support their delegation. All geometry and time are synthetic; full shoe and anatomical guards require integration in Sites.",
+      "adapter": "adapters/touchdown-tail.cjs",
       "baseline": {
-        "passes": 0
+        "pre": 2,
+        "post": 2
       },
       "training": [
         {
           "id": "compact",
-          "samples": 44,
-          "distance": 0.19,
+          "samples": 42,
+          "distance": 0.18,
+          "lateral": 0.04,
+          "height": 0.09,
+          "bump": 0.018,
+          "bumpAt": 0.72,
+          "width": 0.13,
+          "obstacle": [
+            0.09,
+            0.12,
+            0.02
+          ],
+          "radius": 0.022
+        },
+        {
+          "id": "long-rise",
+          "samples": 71,
+          "distance": 0.33,
+          "lateral": -0.07,
           "height": 0.13,
-          "ripple": 0.012,
-          "cycles": 3,
-          "obstacleY": 0.05,
-          "radius": 0.025
+          "bump": 0.035,
+          "bumpAt": 0.8,
+          "width": 0.09,
+          "obstacle": [
+            0.18,
+            -0.13,
+            0.055
+          ],
+          "radius": 0.026
         },
         {
-          "id": "medium",
-          "samples": 60,
-          "distance": 0.28,
-          "height": 0.15,
-          "ripple": 0.017,
-          "cycles": 2,
-          "obstacleY": 0.05,
-          "radius": 0.025
-        },
-        {
-          "id": "wide",
-          "samples": 76,
-          "distance": 0.4,
-          "height": 0.17,
-          "ripple": 0.022,
-          "cycles": 4,
-          "obstacleY": 0.05,
-          "radius": 0.025
+          "id": "late-detour",
+          "samples": 56,
+          "distance": 0.27,
+          "lateral": 0.06,
+          "height": 0.11,
+          "bump": 0.03,
+          "bumpAt": 0.84,
+          "width": 0.08,
+          "obstacle": [
+            0.23,
+            0.13,
+            0.025
+          ],
+          "radius": 0.022
         }
       ],
       "holdout": [
         {
-          "id": "short-holdout",
+          "id": "short-narrow",
           "samples": 37,
           "distance": 0.16,
-          "height": 0.12,
-          "ripple": 0.009,
-          "cycles": 2,
-          "obstacleY": 0.05,
-          "radius": 0.025
+          "lateral": -0.04,
+          "height": 0.08,
+          "bump": 0.015,
+          "bumpAt": 0.76,
+          "width": 0.1,
+          "obstacle": [
+            0.08,
+            -0.1,
+            0.02
+          ],
+          "radius": 0.022
         },
         {
-          "id": "long-holdout",
-          "samples": 89,
-          "distance": 0.47,
-          "height": 0.18,
-          "ripple": 0.018,
-          "cycles": 3,
-          "obstacleY": 0.05,
-          "radius": 0.025
+          "id": "wide-tail",
+          "samples": 84,
+          "distance": 0.41,
+          "lateral": 0.09,
+          "height": 0.16,
+          "bump": 0.041,
+          "bumpAt": 0.79,
+          "width": 0.15,
+          "obstacle": [
+            0.31,
+            0.16,
+            0.035
+          ],
+          "radius": 0.026
         }
       ],
       "candidates": [
         {
-          "passes": 8
+          "pre": 1
         },
         {
-          "passes": 16
+          "pre": 3
         },
         {
-          "passes": 24
-        },
-        {
-          "passes": 32
-        },
-        {
-          "passes": 48
-        },
-        {
-          "passes": 64
+          "pre": 4
         }
       ],
-      "batchSize": 6,
-      "minImprovement": 0.01,
+      "batchSize": 3,
+      "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
   ]
