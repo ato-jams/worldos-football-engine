@@ -2,110 +2,99 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-touchdown-incoming-history-v076",
-      "evidence": "Synthetic 3D landing tail screening, no measured motion or private source. Motivation: stationary endpoint recovery in Sites v0.75 HEAD 29108676fd0022805a71a2c8c28c8802e08e55fa; v0.76 design uses two incoming and two stationary samples beyond plant. Compare alternative incoming history lengths while retaining two post-plant samples; local adapter smoke screened alternative post-plant orders separately and did not support their delegation. All geometry and time are synthetic; full shoe and anatomical guards require integration in Sites.",
-      "adapter": "adapters/touchdown-tail.cjs",
+      "id": "zigzag-coupled-support-v077",
+      "evidence": "Independent synthetic rest-to-rest quintic screening inspired by Sites v0.76 HEAD 6ed327f8b1d36cbd721526dd2d260031e9a3b58b and the v0.77 coupled transfer design. Adapter SHA-256 6bab6bc2143f4e9ac288e66a4659d492e25f663c2fc9d9f43eea16f688d39a7c. Baseline is the lateral-distance time allowance proposed for v0.77 with the same duration bounds. Alternatives allocate integer 480 Hz ticks jointly to the recovery and opposite swing. Same fixed positive support overlap, minimum 67 stance and 54 swing ticks, and no growth in the peak analytic speed or acceleration of either-leg pair relative to the baseline. Independent synthetic holdout chosen before the run. No measured motion or internal source. Requires authoritative foot, load and ball replay before adoption.",
+      "adapter": "adapters/support-transfer.cjs",
       "baseline": {
-        "pre": 2,
-        "post": 2
+        "optimize": 0,
+        "sumWeight": 0,
+        "deviationWeight": 0
       },
       "training": [
         {
-          "id": "compact",
-          "samples": 42,
-          "distance": 0.18,
-          "lateral": 0.04,
-          "height": 0.09,
-          "bump": 0.018,
-          "bumpAt": 0.72,
-          "width": 0.13,
-          "obstacle": [
-            0.09,
-            0.12,
-            0.02
-          ],
-          "radius": 0.022
+          "id": "long-side",
+          "span": 144,
+          "recovery": 46,
+          "other": 76,
+          "stance": 91,
+          "overlap": 10,
+          "recoveryLateral": 0.22,
+          "recoveryDistance": 0.24,
+          "otherDistance": 0.15
         },
         {
-          "id": "long-rise",
-          "samples": 71,
-          "distance": 0.33,
-          "lateral": -0.07,
-          "height": 0.13,
-          "bump": 0.035,
-          "bumpAt": 0.8,
-          "width": 0.09,
-          "obstacle": [
-            0.18,
-            -0.13,
-            0.055
-          ],
-          "radius": 0.026
+          "id": "short-opposite",
+          "span": 153,
+          "recovery": 53,
+          "other": 62,
+          "stance": 92,
+          "overlap": 11,
+          "recoveryLateral": 0.18,
+          "recoveryDistance": 0.2,
+          "otherDistance": 0.21
         },
         {
-          "id": "late-detour",
-          "samples": 56,
-          "distance": 0.27,
-          "lateral": 0.06,
-          "height": 0.11,
-          "bump": 0.03,
-          "bumpAt": 0.84,
-          "width": 0.08,
-          "obstacle": [
-            0.23,
-            0.13,
-            0.025
-          ],
-          "radius": 0.022
+          "id": "central-plant",
+          "span": 150,
+          "recovery": 55,
+          "other": 77,
+          "stance": 97,
+          "overlap": 10,
+          "recoveryLateral": 0.125,
+          "recoveryDistance": 0.18,
+          "otherDistance": 0.2
         }
       ],
       "holdout": [
         {
-          "id": "short-narrow",
-          "samples": 37,
-          "distance": 0.16,
-          "lateral": -0.04,
-          "height": 0.08,
-          "bump": 0.015,
-          "bumpAt": 0.76,
-          "width": 0.1,
-          "obstacle": [
-            0.08,
-            -0.1,
-            0.02
-          ],
-          "radius": 0.022
+          "id": "wider-recovery",
+          "span": 147,
+          "recovery": 43,
+          "other": 77,
+          "stance": 89,
+          "overlap": 9,
+          "recoveryLateral": 0.26,
+          "recoveryDistance": 0.29,
+          "otherDistance": 0.16
         },
         {
-          "id": "wide-tail",
-          "samples": 84,
-          "distance": 0.41,
-          "lateral": 0.09,
-          "height": 0.16,
-          "bump": 0.041,
-          "bumpAt": 0.79,
-          "width": 0.15,
-          "obstacle": [
-            0.31,
-            0.16,
-            0.035
-          ],
-          "radius": 0.026
+          "id": "other-near-limit",
+          "span": 150,
+          "recovery": 63,
+          "other": 55,
+          "stance": 85,
+          "overlap": 12,
+          "recoveryLateral": 0.15,
+          "recoveryDistance": 0.17,
+          "otherDistance": 0.24
+        },
+        {
+          "id": "slow-rhythm",
+          "span": 194,
+          "recovery": 63,
+          "other": 78,
+          "stance": 111,
+          "overlap": 13,
+          "recoveryLateral": 0.23,
+          "recoveryDistance": 0.25,
+          "otherDistance": 0.17
         }
       ],
       "candidates": [
         {
-          "pre": 1
+          "optimize": 1
         },
         {
-          "pre": 3
+          "optimize": 1,
+          "sumWeight": 0.25
         },
         {
-          "pre": 4
+          "optimize": 1,
+          "deviationWeight": 1.25
         }
       ],
       "batchSize": 3,
-      "minImprovement": 0.005,
+      "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
   ]
