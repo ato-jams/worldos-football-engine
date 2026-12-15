@@ -2744,7 +2744,9 @@
             if (!Number.isFinite(now)) throw new TypeError("Invalid frame timestamp");
             if (!canRun()) { last = null; return 0; }
             if (last === null) { last = now; return 0; }
-            const elapsed = clamp((now - last) / 1000, 0, 0.25);
+            // Keep the latest accepted timestamp when a stale frame arrives.
+            if (now <= last) return 0;
+            const elapsed = Math.min((now - last) / 1000, 0.25);
             last = now;
             // Bound work per frame; under overload the simulation slows, not the integration step.
             debt = Math.min(debt + elapsed * speed, CLOCK_STEP_S * 128);
@@ -2792,7 +2794,7 @@
       // Internal API only. Official match simulation and WorldOS result transport are later work.
       globalThis.WorldOSFootballEngine = Object.freeze({
         apiVersion: 1,
-        engineVersion: "0.7.0",
+        engineVersion: "0.7.1",
         getView() {
           return {
             ready: Boolean(seasonMatch),
