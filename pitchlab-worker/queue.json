@@ -2,88 +2,134 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-airborne-sole-pivot-v080",
-      "evidence": "Public synthetic rigid-body swing with an angle sign crossing, inspired by the airborne pivot discontinuity in Site v0.79. No private source, data, or empirical calibration. Tests three pivot/clearance policies with fixed endpoints, rigidity, floor, speed, acceleration energy and jerk energy guards. Adapter SHA-256 8455d738436eab7a2f4fe85b07ab027fd2fd39c09fec08a9a5df70e35752a9ad.",
-      "adapter": "adapters/airborne-sole-pivot.cjs",
+      "id": "zigzag-recovery-foot-coordination-v080",
+      "evidence": "Independent synthetic planar rigid-foot model; no private Sites source or data, no measurements. Compare rotation timing and reference translation for a fixed two-endpoint recovery. Source baseline concept Site v0.80; adapter SHA-256 f0f7507243b4079485a37d524c4abbc40a711dbb29893957707f89536b9bd2b2.",
+      "adapter": "adapters/recovery-foot-coordination.cjs",
       "baseline": {
-        "mode": 0
+        "timing": 0,
+        "pivot": 0
       },
       "training": [
         {
-          "id": "short-shallow",
-          "n": 85,
-          "travel": 0.38,
-          "lift": 0.025,
-          "amplitude": 0.26,
-          "back": 0.09,
-          "front": 0.17,
-          "ankle": 0.075
+          "id": "short-oblique",
+          "samples": 60,
+          "dx": 0.28,
+          "dy": 0.18,
+          "angle": 0.62,
+          "heel": 0.075,
+          "toe": 0.17,
+          "bend": 0.18,
+          "late": 0.24
         },
         {
-          "id": "deep-lift",
-          "n": 96,
-          "travel": 0.44,
-          "lift": 0.055,
-          "amplitude": 0.31,
-          "back": 0.077,
-          "front": 0.16,
-          "ankle": 0.071
+          "id": "long-return",
+          "samples": 78,
+          "dx": 0.4,
+          "dy": -0.21,
+          "angle": -0.74,
+          "heel": 0.085,
+          "toe": 0.19,
+          "bend": -0.23,
+          "late": 0.35
         },
         {
-          "id": "long-shoe",
-          "n": 94,
-          "travel": 0.5,
-          "lift": 0.024,
-          "amplitude": 0.22,
-          "back": 0.087,
-          "front": 0.19,
-          "ankle": 0.08
+          "id": "deep-turn",
+          "samples": 57,
+          "dx": 0.23,
+          "dy": 0.13,
+          "angle": 0.94,
+          "heel": 0.07,
+          "toe": 0.16,
+          "bend": 0.2,
+          "late": 0.52
         }
       ],
       "holdout": [
         {
-          "id": "narrow-low",
-          "n": 88,
-          "travel": 0.41,
-          "lift": 0.029,
-          "amplitude": 0.24,
-          "back": 0.075,
-          "front": 0.14,
-          "ankle": 0.067
+          "id": "shallow-lateral",
+          "samples": 65,
+          "dx": 0.31,
+          "dy": 0.24,
+          "angle": -0.52,
+          "heel": 0.09,
+          "toe": 0.18,
+          "bend": 0.14,
+          "late": 0.26
         },
         {
-          "id": "long-fast",
-          "n": 101,
-          "travel": 0.59,
-          "lift": 0.05,
-          "amplitude": 0.32,
-          "back": 0.1,
-          "front": 0.21,
-          "ankle": 0.08
+          "id": "opposite-foot",
+          "samples": 71,
+          "dx": 0.35,
+          "dy": -0.14,
+          "angle": 0.72,
+          "heel": 0.083,
+          "toe": 0.205,
+          "bend": -0.25,
+          "late": 0.43
         },
         {
-          "id": "short-back",
-          "n": 90,
-          "travel": 0.46,
-          "lift": 0.021,
-          "amplitude": 0.23,
-          "back": 0.065,
-          "front": 0.15,
-          "ankle": 0.073
+          "id": "quick-short",
+          "samples": 49,
+          "dx": 0.22,
+          "dy": 0.12,
+          "angle": -0.83,
+          "heel": 0.064,
+          "toe": 0.149,
+          "bend": 0.19,
+          "late": 0.63
         }
       ],
       "candidates": [
         {
-          "mode": 1
+          "timing": -0.09,
+          "pivot": 0
         },
         {
-          "mode": 2
+          "timing": -0.09,
+          "pivot": 0.05
         },
         {
-          "mode": 3
+          "timing": -0.09,
+          "pivot": 0.1
+        },
+        {
+          "timing": -0.045,
+          "pivot": 0
+        },
+        {
+          "timing": -0.045,
+          "pivot": 0.05
+        },
+        {
+          "timing": -0.045,
+          "pivot": 0.1
+        },
+        {
+          "timing": 0.045,
+          "pivot": 0
+        },
+        {
+          "timing": 0.045,
+          "pivot": 0.05
+        },
+        {
+          "timing": 0.045,
+          "pivot": 0.1
+        },
+        {
+          "timing": 0.09,
+          "pivot": 0
+        },
+        {
+          "timing": 0.09,
+          "pivot": 0.05
+        },
+        {
+          "timing": 0.09,
+          "pivot": 0.1
         }
       ],
-      "batchSize": 3,
+      "batchSize": 12,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
