@@ -2,23 +2,24 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-late-approach-regularization-v083",
-      "evidence": "Independent synthetic late free-swing braking only; reference concept Sites v0.82 HEAD 3bd8c566b2f6e3877b3e39162bb1ec8a7840de32; no extracted private data or code, no measurements. Adapter sha256 6081910d557ca81253e092dc02f95efaa897499254531a1f78f81cce95ca22fd",
-      "adapter": "adapters/late-approach.cjs",
+      "id": "zigzag-liftoff-yaw-translation-v084",
+      "evidence": "Independent synthetic early free-swing dataset. Conceptual comparison to PitchLab v0.83 baseline bfc4d1ee720dcd39112c9eacc5ab5c570a71bebe. No private samples. Adapter sha256 330c3b67616597f4bcfeb2efb2ec77c4a3e4a135f715c867180582f381b53fc9",
+      "adapter": "adapters/lift-off-yaw-translation.cjs",
       "baseline": {
-        "start": 0.35,
-        "toeWeight": 0.8,
+        "end": 0.55,
+        "toeWeight": 0.7,
         "blend": 0,
-        "lambda": 0.0002
+        "lambda": 0.0008,
+        "yawShift": 0
       },
       "training": [
         {
-          "id": "oblique-late",
+          "id": "oblique-late-lift",
           "n": 68,
           "dx": 0.3,
           "dy": 0.16,
-          "yaw": 0.8,
-          "amp": 0.045,
+          "yaw": -0.8,
+          "amp": -0.045,
           "lift": 0.055,
           "heel": 0.08,
           "toe": 0.17,
@@ -38,7 +39,7 @@
           ]
         },
         {
-          "id": "short-turn",
+          "id": "short-turn-lift",
           "n": 57,
           "dx": 0.24,
           "dy": -0.12,
@@ -63,12 +64,12 @@
           ]
         },
         {
-          "id": "long-turn",
+          "id": "long-turn-lift",
           "n": 83,
           "dx": 0.4,
           "dy": 0.2,
-          "yaw": 0.9,
-          "amp": 0.064,
+          "yaw": -0.9,
+          "amp": -0.064,
           "lift": 0.06,
           "heel": 0.09,
           "toe": 0.16,
@@ -90,7 +91,7 @@
       ],
       "holdout": [
         {
-          "id": "quick-lateral",
+          "id": "quick-lateral-lift",
           "n": 60,
           "dx": 0.22,
           "dy": 0.19,
@@ -115,12 +116,12 @@
           ]
         },
         {
-          "id": "wide-return",
+          "id": "wide-return-lift",
           "n": 76,
           "dx": 0.31,
           "dy": -0.18,
-          "yaw": 0.63,
-          "amp": -0.048,
+          "yaw": -0.63,
+          "amp": 0.048,
           "lift": 0.05,
           "heel": 0.085,
           "toe": 0.175,
@@ -140,7 +141,7 @@
           ]
         },
         {
-          "id": "long-shallow",
+          "id": "long-shallow-lift",
           "n": 90,
           "dx": 0.42,
           "dy": 0.11,
@@ -167,76 +168,76 @@
       ],
       "candidates": [
         {
-          "start": 0.25,
-          "toeWeight": 0.65,
-          "lambda": 0.00015,
-          "blend": 0.5
+          "end": 0.48,
+          "yawShift": -0.004,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.25,
-          "toeWeight": 0.65,
-          "lambda": 0.0006,
-          "blend": 0.7
+          "end": 0.48,
+          "yawShift": -0.004,
+          "blend": 0.18,
+          "lambda": 0.004
         },
         {
-          "start": 0.25,
-          "toeWeight": 0.65,
-          "lambda": 0.002,
-          "blend": 1
+          "end": 0.48,
+          "yawShift": 0,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.25,
-          "toeWeight": 1,
-          "lambda": 0.00015,
-          "blend": 0.5
+          "end": 0.48,
+          "yawShift": 0,
+          "blend": 0.18,
+          "lambda": 0.004
         },
         {
-          "start": 0.25,
-          "toeWeight": 1,
-          "lambda": 0.0006,
-          "blend": 0.7
+          "end": 0.48,
+          "yawShift": 0.004,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.25,
-          "toeWeight": 1,
-          "lambda": 0.002,
-          "blend": 1
+          "end": 0.48,
+          "yawShift": 0.004,
+          "blend": 0.18,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 0.65,
-          "lambda": 0.00015,
-          "blend": 0.5
+          "end": 0.65,
+          "yawShift": -0.004,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 0.65,
-          "lambda": 0.0006,
-          "blend": 0.7
+          "end": 0.65,
+          "yawShift": -0.004,
+          "blend": 0.18,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 0.65,
-          "lambda": 0.002,
-          "blend": 1
+          "end": 0.65,
+          "yawShift": 0,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 1,
-          "lambda": 0.00015,
-          "blend": 0.5
+          "end": 0.65,
+          "yawShift": 0,
+          "blend": 0.18,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 1,
-          "lambda": 0.0006,
-          "blend": 0.7
+          "end": 0.65,
+          "yawShift": 0.004,
+          "blend": 0.08,
+          "lambda": 0.004
         },
         {
-          "start": 0.42,
-          "toeWeight": 1,
-          "lambda": 0.002,
-          "blend": 1
+          "end": 0.65,
+          "yawShift": 0.004,
+          "blend": 0.18,
+          "lambda": 0.004
         }
       ],
       "batchSize": 12,
