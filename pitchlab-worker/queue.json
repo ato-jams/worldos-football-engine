@@ -2,24 +2,24 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-clearance-recovery-fixed-boundaries-v089",
-      "evidence": "Corrected independent artificial recovery: clip every smooth mode to leave first and last three samples fixed; the earlier synthetic short-window fixture failed fixed-boundary guard. Same physical requirements and independent artificial input, new mode geometry. Adapter SHA256 53de56553dcb5796141eee266a0ed0311db64f0b42db603c314a2dced2bd98bf",
-      "adapter": "adapters/clearance-recovery.cjs",
+      "id": "zigzag-early-lift-envelope-v090",
+      "evidence": "Independent manufactured early lift with rigid toe/heel, nearby synthetic ball and explicit floor; no empirical data or Sites source. Test joint translational/angular compact mode projection against whole-window derivative and endpoint guards. Adapter SHA256 7fc00963f37f8ab8778afa4b475ae77cbc8aea6f79f64cb1a818b9505f0b6f13",
+      "adapter": "adapters/lift-envelope.cjs",
       "baseline": {
         "amplitude": 0,
-        "margin": 0.02,
-        "iterations": 80
+        "margin": 0.007,
+        "iterations": 120
       },
       "training": [
         {
           "id": "train-a",
-          "n": 77,
-          "dx": 0.36,
-          "dy": 0.15,
-          "angle": 0.85,
-          "bend": 0.035,
-          "twist": -0.07,
-          "lift": 0.06,
+          "n": 78,
+          "dx": 0.42,
+          "dy": -0.17,
+          "angle": -0.83,
+          "bend": -0.031,
+          "twist": -0.074,
+          "lift": 0.065,
           "heel": 0.11,
           "toe": 0.16,
           "side": 1,
@@ -28,13 +28,13 @@
         },
         {
           "id": "train-b",
-          "n": 69,
-          "dx": 0.28,
-          "dy": -0.17,
-          "angle": -0.68,
-          "bend": -0.04,
-          "twist": 0.05,
-          "lift": 0.05,
+          "n": 70,
+          "dx": 0.32,
+          "dy": 0.14,
+          "angle": 0.65,
+          "bend": 0.028,
+          "twist": 0.06,
+          "lift": 0.049,
           "heel": 0.105,
           "toe": 0.17,
           "side": -1,
@@ -43,15 +43,15 @@
         },
         {
           "id": "train-c",
-          "n": 88,
-          "dx": 0.45,
-          "dy": 0.22,
-          "angle": 0.95,
-          "bend": 0.06,
-          "twist": -0.04,
+          "n": 89,
+          "dx": 0.47,
+          "dy": -0.23,
+          "angle": -0.91,
+          "bend": -0.045,
+          "twist": -0.05,
           "lift": 0.08,
           "heel": 0.1,
-          "toe": 0.16,
+          "toe": 0.165,
           "side": 1,
           "radius": 0.11,
           "gap": 0.001
@@ -60,13 +60,13 @@
       "holdout": [
         {
           "id": "hold-d",
-          "n": 82,
-          "dx": 0.4,
-          "dy": -0.16,
-          "angle": -0.72,
-          "bend": -0.03,
-          "twist": 0.045,
-          "lift": 0.065,
+          "n": 84,
+          "dx": 0.41,
+          "dy": 0.18,
+          "angle": 0.73,
+          "bend": 0.033,
+          "twist": 0.07,
+          "lift": 0.061,
           "heel": 0.11,
           "toe": 0.17,
           "side": -1,
@@ -75,13 +75,13 @@
         },
         {
           "id": "hold-e",
-          "n": 65,
-          "dx": 0.26,
-          "dy": 0.14,
-          "angle": 0.6,
-          "bend": 0.035,
-          "twist": -0.06,
-          "lift": 0.046,
+          "n": 66,
+          "dx": 0.28,
+          "dy": -0.13,
+          "angle": -0.58,
+          "bend": -0.026,
+          "twist": -0.055,
+          "lift": 0.045,
           "heel": 0.095,
           "toe": 0.155,
           "side": 1,
@@ -90,15 +90,15 @@
         },
         {
           "id": "hold-f",
-          "n": 94,
-          "dx": 0.48,
-          "dy": -0.21,
-          "angle": -0.92,
-          "bend": -0.055,
-          "twist": 0.08,
+          "n": 95,
+          "dx": 0.49,
+          "dy": 0.2,
+          "angle": 0.88,
+          "bend": 0.041,
+          "twist": 0.09,
           "lift": 0.075,
           "heel": 0.11,
-          "toe": 0.165,
+          "toe": 0.16,
           "side": -1,
           "radius": 0.11,
           "gap": 0.004
@@ -106,34 +106,34 @@
       ],
       "candidates": [
         {
-          "amplitude": 0.0005,
-          "margin": 0.01,
-          "iterations": 50
+          "amplitude": 5e-05,
+          "margin": 0.007,
+          "iterations": 120
         },
         {
-          "amplitude": 0.0005,
+          "amplitude": 5e-05,
           "margin": 0.025,
-          "iterations": 50
+          "iterations": 120
         },
         {
-          "amplitude": 0.0015,
-          "margin": 0.01,
-          "iterations": 50
+          "amplitude": 0.0001,
+          "margin": 0.007,
+          "iterations": 120
         },
         {
-          "amplitude": 0.0015,
+          "amplitude": 0.0001,
           "margin": 0.025,
-          "iterations": 50
+          "iterations": 120
         },
         {
-          "amplitude": 0.003,
-          "margin": 0.01,
-          "iterations": 50
+          "amplitude": 0.0002,
+          "margin": 0.007,
+          "iterations": 120
         },
         {
-          "amplitude": 0.003,
+          "amplitude": 0.0002,
           "margin": 0.025,
-          "iterations": 50
+          "iterations": 120
         }
       ],
       "batchSize": 6,

@@ -1,0 +1,65 @@
+'use strict';
+// Manufactured planar rigid-shoe lift with a nearby ball. No real-player
+// observations or Sites implementation. Distances m, time step 1/480 s.
+const norm=Math.hypot, mag=v=>norm(...v),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,c)=>a.map(x=>x*c),sub=(a,b)=>add(a,mul(b,-1));
+const st=[[-1,1],[1,-2,1],[-1,3,-3,1]];
+const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j)=>add(s,mul(p[i+j],x)),[0,0,0]));
+const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
+function evaluate(p,f){
+ const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
+ const raw=Array.from({length:count},(_,j)=>{
+  const t=Math.max(0,Math.min(1,(j-2)/n)),s=smooth(t),b=bump(t),early=b*Math.exp(-(((t-.17)/.12)**2));
+  return {x:[f.dx*s,f.dy*s+f.bend*early,f.lift*b],yaw:f.angle*s+f.twist*early};
+ });
+ const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
+ const ball=raw.map(r=>add(point(r,2),[-Math.sin(r.yaw)*f.side*(f.radius+f.gap),Math.cos(r.yaw)*f.side*(f.radius+f.gap),.01]));
+ function gap(r,j){const x=point(r,0),v=sub(point(r,2),x),w=sub(ball[j],x),u=Math.max(0,Math.min(1,dot(w,v)/dot(v,v)));return mag(sub(w,mul(v,u)))-f.radius;}
+ const stat=v=>[Math.max(...v.map(mag)),v.reduce((s,x)=>s+dot(x,x),0)];
+ const data=r=>[0,1,2,3].map(i=>st.map(c=>diff(r.map(x=>point(x,i)),c)));
+ const values=r=>data(r).map(o=>o.map(stat)),base=data(raw),metrics=values(raw);
+ const validate=r=>({floor:Math.min(...r.map(x=>x.x[2])),gap:Math.min(...r.map(gap)),
+  rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
+  fixed:r.every((x,j)=>j>3&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
+ let chosen=raw,after=metrics,move=0;
+ if(p.amplitude>0){
+  const modes=[[3,.30],[3,.46],[3,.63],[4,.80],[6,.40],[6,.60],[9,.74]].flatMap(([start,end])=>{
+   const last=Math.min(n-1,Math.floor(n*end));if(last-start<12)return [];
+   return [raw.map((_,j)=>j>start&&j<last?bump((j-start)/(last-start)):0)];
+  });
+  const derivatives=(r,i,axis)=>i===3?[0,0,axis===3?1:0]:axis===3?[-rr[i]*Math.sin(r.yaw)/ys,rr[i]*Math.cos(r.yaw)/ys,0]:[axis===0?1:0,axis===1?1:0,axis===2?1:0];
+  const basis=base.map((o,i)=>st.map(c=>modes.flatMap(m=>[0,1,2,3].map(axis=>diff(raw.map((r,j)=>mul(derivatives(r,i,axis),m[j])),c)))));
+  const grad=(i,o,start,end)=>basis[i][o].map(v=>v.slice(start,end).reduce((s,x,j)=>s+dot(x,base[i][o][start+j]),0));
+  const unit=g=>mag(g)>1e-20?mul(g,1/mag(g)):null,constraints=[];
+  const push=g=>{const a=unit(g);if(a)constraints.push(a);};
+  const a=base[2][1].map(mag),peak=Math.max(...a),idx=a.indexOf(peak),goal=unit(grad(2,1,idx,idx+1));
+  base.forEach((point,i)=>point.forEach((v,o)=>{
+   push(grad(i,o,0,v.length));const m=Math.max(...v.map(mag));
+   for(let j=0;j<v.length;j++)if(mag(v[j])>=m*.997)push(grad(i,o,j,j+1));
+  }));
+  raw.forEach((r,j)=>{
+   if(r.x[2]<.002)push(modes.flatMap(m=>[0,0,-m[j],0]));
+   if(gap(r,j)>.006)return;
+   const h=.00001,axis=[0,1,2,3].map(i=>{
+    const changed=sgn=>({...r,x:r.x.map((x,k)=>x+(k===i?sgn*h:0)),yaw:r.yaw+(i===3?sgn*h/ys:0)});
+    return -(gap(changed(1),j)-gap(changed(-1),j))/(2*h);
+   });push(modes.flatMap(m=>mul(axis,m[j])));
+  });
+  if(goal){
+   let dir=mul(goal,-1);
+   for(let pass=0;pass<p.iterations;pass++)for(const g of constraints){const excess=dot(dir,g)+p.margin;if(excess>0)dir=sub(dir,mul(g,excess));}
+   const delta=raw.map((_,j)=>[0,1,2,3].map(axis=>modes.reduce((s,m,i)=>s+m[j]*dir[4*i+axis],0))),size=Math.max(...delta.map(mag));
+   if(size>1e-10&&dot(goal,dir)<-1e-4){
+    const change=delta.map(v=>mul(v,p.amplitude/size));
+    const candidate=raw.map((r,j)=>({x:add(r.x,change[j].slice(0,3)),yaw:r.yaw+change[j][3]/ys}));
+    const v=validate(candidate),m=values(candidate);
+    if(v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[2][1][0]<metrics[2][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+     chosen=candidate;after=m;move=p.amplitude;
+    }
+   }
+  }
+ }
+ const v=validate(chosen);
+ return {ok:Number.isFinite(after[2][1][0])&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&move<=.004,loss:after[2][1][0]*480**2,metrics:after,move,...v};
+}
+module.exports={evaluate};
