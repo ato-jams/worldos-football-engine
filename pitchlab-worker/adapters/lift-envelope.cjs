@@ -8,15 +8,18 @@ const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j
 const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
- const plateau=f.phase==='launch-plateau';
+ const coupled=f.phase==='launch-coupled';
+ const plateau=f.phase==='launch-plateau'||coupled;
  const released=f.phase==='release',heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
  const raw=Array.from({length:count},(_,j)=>{
   const elapsed=(j-2)/n,t=Math.max(0,Math.min(1,elapsed)),s=smooth(t),b=bump(t);
   const center=heelFocus||plateau?f.turnCenter:.17,width=heelFocus||plateau?f.turnWidth:.12;
   const turn=b*Math.exp(-(((t-center)/width)**2));
   // A moving release boundary: nonzero pre/post velocity, with a smooth decay to zero at landing.
-  const carry=released||plateau?f.carry*(elapsed<0?elapsed:t*(1-t)**3*(1+3*t)):0;
-  return {x:[f.dx*s+carry,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn};
+  const releaseShape=elapsed<0?elapsed:t*(1-t)**3*(1+3*t);
+  const carry=released||plateau?f.carry*releaseShape:0;
+  const yawCarry=coupled?f.yawCarry*releaseShape:0;
+  return {x:[f.dx*s+carry,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn+yawCarry};
  });
  const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
  const ball=raw.map(r=>add(point(r,2),[-Math.sin(r.yaw)*f.side*(f.radius+f.gap),Math.cos(r.yaw)*f.side*(f.radius+f.gap),.01]));
@@ -43,7 +46,7 @@ function evaluate(p,f){
   const grad=(i,o,start,end)=>basis[i][o].map(v=>v.slice(start,end).reduce((s,x,j)=>s+dot(x,base[i][o][start+j]),0));
   // Freeze yaw in the launch-plateau trials so translational shaping
   // cannot manufacture lower toe acceleration by rotating the contact geometry.
-  const subspace=g=>plateau?g.map((x,j)=>j%4===3?0:x):g;
+  const subspace=g=>plateau&&(!coupled||!p.allowYaw)?g.map((x,j)=>j%4===3?0:x):g;
   const unit=g=>{const v=subspace(g),length=mag(v);return length>1e-20?mul(v,1/length):null;};
   const constraints=[];
   const push=g=>{const a=unit(g);if(a)constraints.push(a);};
