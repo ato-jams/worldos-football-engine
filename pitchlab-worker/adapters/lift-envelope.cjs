@@ -9,7 +9,8 @@ const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
  const retimed=f.phase==='release-retimed';
- const coupled=f.phase==='launch-coupled'||retimed;
+ const boundary=f.phase==='release-boundary';
+ const coupled=f.phase==='launch-coupled'||retimed||boundary;
  const plateau=f.phase==='launch-plateau'||coupled;
  const released=f.phase==='release'||retimed,heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
  const pose=j=>{
@@ -33,7 +34,27 @@ function evaluate(p,f){
   rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
   fixed:r.every((x,j)=>j>(plateau?5:released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
- if(retimed&&p.clockShift!==0){
+ if(boundary&&p.blend>0){
+  const first=5,last=2+Math.round(n*p.span);
+  const nodes=[first-2,first-1,first,last,last+1,last+2];
+  const candidate=raw.map((r,j)=>{
+   if(j<=first||j>=last)return r;
+   const x=r.x.slice();
+   for(let axis=0;axis<2;axis++){
+    const target=nodes.reduce((sum,a)=>sum+raw[a].x[axis]*nodes.reduce((w,b)=>a===b?w:w*(j-b)/(a-b),1),0);
+    x[axis]+=p.blend*(target-x[axis]);
+   }
+   return {...r,x};
+  });
+  const v=validate(candidate),m=values(candidate);
+  const displacement=Math.max(...candidate.map((x,j)=>mag(sub(x.x,raw[j].x))));
+  const energy=(series,order)=>series.slice(order===1?5:4,n-order+2).reduce((sum,v)=>sum+dot(v,v),0);
+  const guard=data(candidate).every((series,i)=>[1,2].every(o=>energy(series[o],o)<=energy(base[i][o],o)+1e-13));
+  if(guard&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&displacement<=.004&&
+   m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+   chosen=candidate;after=m;move=displacement;
+  }
+ }else if(retimed&&p.clockShift!==0){
   const last=Math.min(n-2,Math.round(n*p.clockWindow));
   const shift=j=>j<=5||j>=last?0:p.clockShift*bump((j-5)/(last-5));
   const times=raw.map((_,j)=>j+shift(j));
