@@ -34,7 +34,7 @@ function evaluate(p,f){
   rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
   fixed:r.every((x,j)=>j>(plateau?5:released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
- if(boundary&&p.blend>0){
+ if(boundary&&(p.blend>0||p.turn>0)){
   const first=5,last=2+Math.round(n*p.span);
   const nodes=[first-2,first-1,first,last,last+1,last+2];
   const candidate=raw.map((r,j)=>{
@@ -44,7 +44,10 @@ function evaluate(p,f){
     const target=nodes.reduce((sum,a)=>sum+raw[a].x[axis]*nodes.reduce((w,b)=>a===b?w:w*(j-b)/(a-b),1),0);
     x[axis]+=p.blend*(target-x[axis]);
    }
-   return {...r,x};
+   const angle=nodes.reduce((sum,a)=>sum+raw[a].yaw*nodes.reduce((w,b)=>a===b?w:w*(j-b)/(a-b),1),0);
+   const yaw=r.yaw+(p.turn??0)*(angle-r.yaw);
+   const heelShift=sub(point({...r,yaw},0),point(r,0));
+   return {...r,x:add(x,mul(heelShift,-(p.shoeCoupling??0))),yaw};
   });
   const v=validate(candidate),m=values(candidate);
   const displacement=Math.max(...candidate.map((x,j)=>mag(sub(x.x,raw[j].x))));
