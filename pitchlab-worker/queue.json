@@ -2,141 +2,141 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-released-lift-v088",
-      "evidence": "Synthetic released-shoe vertical and along-lateral translation perturbation under fixed yaw and unchanged support/contact boundaries. Related to the v0.87 early curved release residual; related independent verification for Sites v0.88. Fixtures independently generated, no Sites code or match inputs. Adapter SHA256 106def33ed94976774821ff13c50983c891f43998f8b267c590effc4a89ca608",
-      "adapter": "adapters/released-lift.cjs",
+      "id": "zigzag-constrained-recovery-v089",
+      "evidence": "Independent artificial rigid-shoe recovery: multiple compact translation modes projected against velocity, acceleration, jerk and synthetic ball clearance gradients, correlated concept with Sites v0.88 recovery. No Sites source, measured data or private fixture. Adapter SHA256 ae82d77758a3ae0e4d0c99795a9e4cf15d33d316f5ea549d1ffa411b71773c0c",
+      "adapter": "adapters/clearance-recovery.cjs",
       "baseline": {
-        "window": 0.52,
-        "lift": 0,
-        "translation": 0
+        "amplitude": 0,
+        "margin": 0.02,
+        "iterations": 80
       },
       "training": [
         {
-          "id": "release-a",
-          "frames": 75,
-          "length": 0.36,
-          "lateral": -0.16,
-          "height": 0.075,
-          "rotation": -0.78,
+          "id": "train-a",
+          "n": 77,
+          "dx": 0.36,
+          "dy": 0.15,
+          "angle": 0.85,
+          "bend": 0.035,
+          "twist": -0.07,
+          "lift": 0.06,
+          "heel": 0.11,
           "toe": 0.16,
-          "heel": 0.1
+          "side": 1,
+          "radius": 0.11,
+          "gap": 0.002
         },
         {
-          "id": "release-b",
-          "frames": 66,
-          "length": 0.28,
-          "lateral": 0.11,
-          "height": 0.055,
-          "rotation": 0.64,
+          "id": "train-b",
+          "n": 69,
+          "dx": 0.28,
+          "dy": -0.17,
+          "angle": -0.68,
+          "bend": -0.04,
+          "twist": 0.05,
+          "lift": 0.05,
+          "heel": 0.105,
           "toe": 0.17,
-          "heel": 0.105
+          "side": -1,
+          "radius": 0.11,
+          "gap": 0.003
         },
         {
-          "id": "release-c",
-          "frames": 88,
-          "length": 0.42,
-          "lateral": 0.21,
-          "height": 0.082,
-          "rotation": 0.91,
-          "toe": 0.155,
-          "heel": 0.11
+          "id": "train-c",
+          "n": 88,
+          "dx": 0.45,
+          "dy": 0.22,
+          "angle": 0.95,
+          "bend": 0.06,
+          "twist": -0.04,
+          "lift": 0.08,
+          "heel": 0.1,
+          "toe": 0.16,
+          "side": 1,
+          "radius": 0.11,
+          "gap": 0.001
         }
       ],
       "holdout": [
         {
-          "id": "release-mirror",
-          "frames": 81,
-          "length": 0.38,
-          "lateral": 0.19,
-          "height": 0.071,
-          "rotation": 0.71,
-          "toe": 0.157,
-          "heel": 0.096
-        },
-        {
-          "id": "release-short",
-          "frames": 62,
-          "length": 0.255,
-          "lateral": -0.09,
-          "height": 0.048,
-          "rotation": -0.61,
-          "toe": 0.172,
-          "heel": 0.095
-        },
-        {
-          "id": "release-long",
-          "frames": 94,
-          "length": 0.46,
-          "lateral": -0.2,
-          "height": 0.083,
-          "rotation": -0.89,
+          "id": "hold-d",
+          "n": 82,
+          "dx": 0.4,
+          "dy": -0.16,
+          "angle": -0.72,
+          "bend": -0.03,
+          "twist": 0.045,
+          "lift": 0.065,
+          "heel": 0.11,
           "toe": 0.17,
-          "heel": 0.102
+          "side": -1,
+          "radius": 0.11,
+          "gap": 0.0025
+        },
+        {
+          "id": "hold-e",
+          "n": 65,
+          "dx": 0.26,
+          "dy": 0.14,
+          "angle": 0.6,
+          "bend": 0.035,
+          "twist": -0.06,
+          "lift": 0.046,
+          "heel": 0.095,
+          "toe": 0.155,
+          "side": 1,
+          "radius": 0.11,
+          "gap": 0.0015
+        },
+        {
+          "id": "hold-f",
+          "n": 94,
+          "dx": 0.48,
+          "dy": -0.21,
+          "angle": -0.92,
+          "bend": -0.055,
+          "twist": 0.08,
+          "lift": 0.075,
+          "heel": 0.11,
+          "toe": 0.165,
+          "side": -1,
+          "radius": 0.11,
+          "gap": 0.004
         }
       ],
       "candidates": [
         {
-          "window": 0.44,
-          "lift": 0.001,
-          "translation": 0.6
+          "amplitude": 0.0005,
+          "margin": 0.01,
+          "iterations": 50
         },
         {
-          "window": 0.44,
-          "lift": 0.001,
-          "translation": 1.8
+          "amplitude": 0.0005,
+          "margin": 0.025,
+          "iterations": 50
         },
         {
-          "window": 0.44,
-          "lift": 0.0025,
-          "translation": 0.6
+          "amplitude": 0.0015,
+          "margin": 0.01,
+          "iterations": 50
         },
         {
-          "window": 0.44,
-          "lift": 0.0025,
-          "translation": 1.8
+          "amplitude": 0.0015,
+          "margin": 0.025,
+          "iterations": 50
         },
         {
-          "window": 0.53,
-          "lift": 0.001,
-          "translation": 0.6
+          "amplitude": 0.003,
+          "margin": 0.01,
+          "iterations": 50
         },
         {
-          "window": 0.53,
-          "lift": 0.001,
-          "translation": 1.8
-        },
-        {
-          "window": 0.53,
-          "lift": 0.0025,
-          "translation": 0.6
-        },
-        {
-          "window": 0.53,
-          "lift": 0.0025,
-          "translation": 1.8
-        },
-        {
-          "window": 0.62,
-          "lift": 0.001,
-          "translation": 0.6
-        },
-        {
-          "window": 0.62,
-          "lift": 0.001,
-          "translation": 1.8
-        },
-        {
-          "window": 0.62,
-          "lift": 0.0025,
-          "translation": 0.6
-        },
-        {
-          "window": 0.62,
-          "lift": 0.0025,
-          "translation": 1.8
+          "amplitude": 0.003,
+          "margin": 0.025,
+          "iterations": 50
         }
       ],
-      "batchSize": 12,
+      "batchSize": 6,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
