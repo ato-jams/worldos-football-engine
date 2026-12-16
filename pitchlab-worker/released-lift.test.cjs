@@ -15,3 +15,28 @@ test('rejects invalid lift and identifies an abrupt lift that violates dynamic g
   assert.equal(evaluate({ window: .5, lift: -.001 }, fixture).ok, false);
   assert.equal(evaluate({ window: .17, lift: .009 }, fixture).ok, false);
 });
+
+test('mid-swing heel envelope preserves rigid size and fixed endpoints on both sides', () => {
+  const { evaluate: recovery } = require('./adapters/lift-envelope.cjs');
+  const baselineProfile = { amplitude: 0, margin: .007, iterations: 120 };
+  const candidates = [0.0005, 0.0015, 0.003].map(amplitude => ({...baselineProfile, amplitude}));
+  const fixtures = [
+    { phase: 'recovery', n: 78, dx: .42, dy: -.17, angle: -.83, bend: -.021, twist: .13, lift: .065, heel: .11, toe: .16, side: 1, radius: .11, gap: .002, turnCenter: .53, turnWidth: .16 },
+    { phase: 'recovery', n: 70, dx: .32, dy: .14, angle: .65, bend: .025, twist: -.19, lift: .049, heel: .105, toe: .17, side: -1, radius: .11, gap: .003, turnCenter: .59, turnWidth: .19 }
+  ];
+  let improved = 0;
+  for (const fixture of fixtures) {
+    const baseline = recovery(baselineProfile, fixture);
+    assert.equal(baseline.ok, true);
+    for (const profile of candidates) {
+      const candidate = recovery(profile, fixture);
+      assert.equal(candidate.ok, true);
+      assert.equal(candidate.fixed, true);
+      assert.ok(candidate.gap >= 0 && candidate.floor >= 0 && candidate.rigid < 1e-10);
+      assert.ok(candidate.loss <= baseline.loss + 1e-8);
+      assert.deepEqual(recovery(profile, fixture), candidate);
+      if (candidate.loss < baseline.loss - .001) improved++;
+    }
+  }
+  assert.ok(improved > 0);
+});
