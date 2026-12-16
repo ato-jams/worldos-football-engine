@@ -1,0 +1,107 @@
+{
+  "id": "rigid-shoe-time-basis-window-guards",
+  "evidence": "Independent synthetic rigid shoe at 480 Hz; no archive or private source. Test new time-domain basis (binomial 3/5-point) against unsmoothed sparse projection. Protect first/last coupled readout stencils and require exact individual raw peak/energy guard for whole, launch, recovery, approach windows; do not filter metrics. Baseline 32 passes margin .002. Loss: global rigid-point peak acceleration, m/s\u00b2. Adapter SHA256 a9098f7118d4db8be54e3e541fadfa72ed6ecbb0615af879dc25635f04728142",
+  "adapter": "adapters/shoe-window-basis.cjs",
+  "baseline": {
+    "passes": 32,
+    "margin": 0.002,
+    "basis": 0
+  },
+  "training": [
+    {
+      "id": "training-0",
+      "n": 59,
+      "length": 0.31,
+      "side": 0.17,
+      "turn": 1.2,
+      "lift": 0.065,
+      "rate": 1.15,
+      "bump": 0.006,
+      "center": 0.21,
+      "width": 0.1
+    },
+    {
+      "id": "training-1",
+      "n": 76,
+      "length": 0.44,
+      "side": -0.2,
+      "turn": -1.1,
+      "lift": 0.055,
+      "rate": 1.22,
+      "bump": -0.007,
+      "center": 0.15,
+      "width": 0.08
+    },
+    {
+      "id": "training-2",
+      "n": 86,
+      "length": 0.51,
+      "side": 0.23,
+      "turn": 1.5,
+      "lift": 0.07,
+      "rate": 1.12,
+      "bump": 0.009,
+      "center": 0.24,
+      "width": 0.13
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-0",
+      "n": 65,
+      "length": 0.36,
+      "side": -0.14,
+      "turn": -1.3,
+      "lift": 0.07,
+      "rate": 1.19,
+      "bump": -0.005,
+      "center": 0.18,
+      "width": 0.11
+    },
+    {
+      "id": "holdout-1",
+      "n": 81,
+      "length": 0.49,
+      "side": 0.27,
+      "turn": 0.92,
+      "lift": 0.08,
+      "rate": 1.16,
+      "bump": 0.007,
+      "center": 0.23,
+      "width": 0.09
+    },
+    {
+      "id": "holdout-2",
+      "n": 94,
+      "length": 0.6,
+      "side": -0.24,
+      "turn": -1.5,
+      "lift": 0.065,
+      "rate": 1.24,
+      "bump": -0.008,
+      "center": 0.2,
+      "width": 0.12
+    }
+  ],
+  "candidates": [
+    {
+      "basis": 1,
+      "passes": 32
+    },
+    {
+      "basis": 1,
+      "passes": 96
+    },
+    {
+      "basis": 2,
+      "passes": 32
+    },
+    {
+      "basis": 2,
+      "passes": 96
+    }
+  ],
+  "batchSize": 4,
+  "minImprovement": 0.05,
+  "maxHoldoutRegression": 0
+}
