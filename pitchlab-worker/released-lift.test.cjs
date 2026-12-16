@@ -40,3 +40,15 @@ test('mid-swing heel envelope preserves rigid size and fixed endpoints on both s
   }
   assert.ok(improved > 0);
 });
+
+test('moving contact-release benchmark fixes the protected boundary and guards dynamic energy', () => {
+  const { evaluate: release } = require('./adapters/lift-envelope.cjs');
+  // Manufactured test conditions, independent of the worker queue.
+  const fixture = {phase:'release',n:76,dx:.38,dy:-.18,angle:-.79,bend:-.11,twist:.28,lift:.058,heel:.108,toe:.158,side:1,radius:.11,gap:.006,turnCenter:.14,turnWidth:.10,carry:.17};
+  const p={amplitude:0,margin:.007,iterations:120};
+  const before=release(p,fixture),after=release({...p,amplitude:.0002},fixture);
+  assert.equal(before.ok,true);assert.equal(after.ok,true);
+  assert.equal(after.fixed,true);
+  assert.ok(after.loss<=before.loss && after.floor>=0 && after.gap>=0 && after.rigid<1e-10);
+  assert.deepEqual(release({...p,amplitude:.0002},fixture),after);
+});
