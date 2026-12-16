@@ -8,13 +8,14 @@ const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j
 const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
+ const plateau=f.phase==='launch-plateau';
  const released=f.phase==='release',heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
  const raw=Array.from({length:count},(_,j)=>{
   const elapsed=(j-2)/n,t=Math.max(0,Math.min(1,elapsed)),s=smooth(t),b=bump(t);
-  const center=heelFocus?f.turnCenter:.17,width=heelFocus?f.turnWidth:.12;
+  const center=heelFocus||plateau?f.turnCenter:.17,width=heelFocus||plateau?f.turnWidth:.12;
   const turn=b*Math.exp(-(((t-center)/width)**2));
   // A moving release boundary: nonzero pre/post velocity, with a smooth decay to zero at landing.
-  const carry=released?f.carry*(elapsed<0?elapsed:t*(1-t)**3*(1+3*t)):0;
+  const carry=released||plateau?f.carry*(elapsed<0?elapsed:t*(1-t)**3*(1+3*t)):0;
   return {x:[f.dx*s+carry,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn};
  });
  const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
@@ -25,26 +26,38 @@ function evaluate(p,f){
  const values=r=>data(r).map(o=>o.map(stat)),base=data(raw),metrics=values(raw);
  const validate=r=>({floor:Math.min(...r.map(x=>x.x[2])),gap:Math.min(...r.map(gap)),
   rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
-  fixed:r.every((x,j)=>j>(released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
+  fixed:r.every((x,j)=>j>(plateau?5:released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
  if(p.amplitude>0){
-  const windows=released ? [[4,.20],[4,.30],[4,.43],[4,.70],[8,.58],[12,.93],[Math.round(n*.22),.96]] : heelFocus
+  const windows=plateau ?
+   [[5,.22],[5,.32],[5,.48],[5,.64],[7,.79],[11,.94],[Math.round(n*.22),.96]] :
+   released ? [[4,.20],[4,.30],[4,.43],[4,.70],[8,.58],[12,.93],[Math.round(n*.22),.96]] : heelFocus
    ? [[5,.97],[Math.round(n*.18),.92],[Math.round(n*.24),.87],[Math.round(n*.34),.98],[Math.round(n*.42),.95]]
    : [[3,.30],[3,.46],[3,.63],[4,.80],[6,.40],[6,.60],[9,.74]];
   const modes=windows.flatMap(([start,end])=>{
-   const last=Math.min(n-1,Math.floor(n*end));if(last-start<(released?8:12))return [];
+   const last=Math.min(n-1,Math.floor(n*end));if(last-start<((released||plateau)?8:12))return [];
    return [raw.map((_,j)=>j>start&&j<last?bump((j-start)/(last-start)):0)];
   });
   const derivatives=(r,i,axis)=>i===3?[0,0,axis===3?1:0]:axis===3?[-rr[i]*Math.sin(r.yaw)/ys,rr[i]*Math.cos(r.yaw)/ys,0]:[axis===0?1:0,axis===1?1:0,axis===2?1:0];
   const basis=base.map((o,i)=>st.map(c=>modes.flatMap(m=>[0,1,2,3].map(axis=>diff(raw.map((r,j)=>mul(derivatives(r,i,axis),m[j])),c)))));
   const grad=(i,o,start,end)=>basis[i][o].map(v=>v.slice(start,end).reduce((s,x,j)=>s+dot(x,base[i][o][start+j]),0));
-  const unit=g=>mag(g)>1e-20?mul(g,1/mag(g)):null,constraints=[];
+  // Freeze yaw in the launch-plateau trials so translational shaping
+  // cannot manufacture lower toe acceleration by rotating the contact geometry.
+  const subspace=g=>plateau?g.map((x,j)=>j%4===3?0:x):g;
+  const unit=g=>{const v=subspace(g),length=mag(v);return length>1e-20?mul(v,1/length):null;};
+  const constraints=[];
   const push=g=>{const a=unit(g);if(a)constraints.push(a);};
-  const a=base[targetPoint][1].map(mag),peak=Math.max(...a),idx=a.indexOf(peak),goal=unit(grad(targetPoint,1,idx,idx+1));
+  const a=base[targetPoint][1].map(mag),peak=Math.max(...a),idx=a.indexOf(peak),goal=unit(grad(targetPoint,1,
+   Math.max(0,idx-(plateau?p.peakRadius:0)),Math.min(a.length,idx+1+(plateau?p.peakRadius:0))));
   base.forEach((point,i)=>point.forEach((v,o)=>{
    push(grad(i,o,0,v.length));const m=Math.max(...v.map(mag));
    for(let j=0;j<v.length;j++)if(mag(v[j])>=m*.997)push(grad(i,o,j,j+1));
   }));
+  const approach=a=>Math.max(...a.slice(-14).map(mag));
+  if(plateau){
+   const a=base[1][1],limit=approach(a);
+   for(let j=a.length-14;j<a.length;j++)if(mag(a[j])>=limit*.997)push(grad(1,1,j,j+1));
+  }
   if(released){
    // Release fixes the first two post-event poses; protect the interior
    // acceleration and jerk energies independently of the contact join.
@@ -70,7 +83,8 @@ function evaluate(p,f){
      const energy=x=>x.slice(o===1?4:3,-2).reduce((s,v)=>s+dot(v,v),0);
      return energy(a[o])<=energy(base[i][o])+1e-13;
     }));
-    if(releaseGuard&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+    const approachGuard=!plateau||approach(data(candidate)[1][1])<=approach(base[1][1])+1e-13;
+    if(approachGuard&&releaseGuard&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
      chosen=candidate;after=m;move=p.amplitude;
     }
    }
