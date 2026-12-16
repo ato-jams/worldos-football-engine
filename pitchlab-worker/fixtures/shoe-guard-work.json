@@ -1,0 +1,77 @@
+{
+  "id": "rigid-shoe-exact-guard-evaluation-order",
+  "evidence": "Independent generated 480 Hz rigid shoe translations and rotations; candidate modes skip work after the objective or a constraint fails. Guard requires identical decisions, selected translation, and acceleration peak to eager evaluation. Loss counts computed finite-difference vectors, not time. No private inputs. Adapter SHA256 8282d87eca18d8ae1477d72fb29106aa4d23d36456d8b40bd78a061de00467c5",
+  "adapter": "adapters/shoe-guard-work.cjs",
+  "baseline": {
+    "mode": 0
+  },
+  "training": [
+    {
+      "id": "training-0",
+      "n": 52,
+      "length": 0.34,
+      "turn": 1.32,
+      "shift": -1.4,
+      "lift": 0.05,
+      "center": 0.2
+    },
+    {
+      "id": "training-1",
+      "n": 73,
+      "length": 0.48,
+      "turn": -0.9,
+      "shift": 1.15,
+      "lift": 0.067,
+      "center": 0.24
+    },
+    {
+      "id": "training-2",
+      "n": 88,
+      "length": 0.61,
+      "turn": 1.56,
+      "shift": -0.95,
+      "lift": 0.075,
+      "center": 0.28
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-0",
+      "n": 63,
+      "length": 0.41,
+      "turn": -1.47,
+      "shift": 1.19,
+      "lift": 0.06,
+      "center": 0.19
+    },
+    {
+      "id": "holdout-1",
+      "n": 80,
+      "length": 0.52,
+      "turn": 1.22,
+      "shift": -0.72,
+      "lift": 0.071,
+      "center": 0.26
+    },
+    {
+      "id": "holdout-2",
+      "n": 97,
+      "length": 0.65,
+      "turn": -1.65,
+      "shift": 0.91,
+      "lift": 0.082,
+      "center": 0.3
+    }
+  ],
+  "candidates": [
+    {
+      "mode": 1
+    },
+    {
+      "mode": 2
+    }
+  ],
+  "batchSize": 2,
+  "minImprovement": 1,
+  "maxHoldoutRegression": 0
+}
