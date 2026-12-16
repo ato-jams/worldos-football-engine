@@ -2,21 +2,17 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-late-shoe-braking-v086",
-      "evidence": "Independent synthetic late free-swing braking paths, not empirical or private data. Conceptual comparison to Sites v0.85 b670536df9b994b17b96ada40e1d39461fe6fb2e. Fixed final three samples, separate yaw jerk weight, exact rigid shape and angular/linear motion guards. Adapter SHA256 9d13e8c0b731ccdfffaa7af49ae12138e3bfc1ed65332e874eaf754d39cded55",
-      "adapter": "adapters/late-shoe-braking.cjs",
+      "id": "zigzag-heel-recovery-v087",
+      "evidence": "Independent synthetic rigid-shoe recovery with fixed heading, contact and landing samples. Selection measures heel acceleration with speed, toe, reference, floor and clearance guards. No match-derived inputs. Adapter SHA256 786da435277eb584024943eab43ef30a2fe37e46cc4a60dc21a5d33cee804994",
+      "adapter": "adapters/heel-recovery.cjs",
       "baseline": {
-        "enabled": 0,
-        "start": 0.25,
-        "stay": 0.001,
-        "bias": 2,
-        "jerkWeight": 16,
-        "angularWeight": 4,
-        "yawJerk": 4
+        "halfWidth": 0.32,
+        "amplitude": 0,
+        "horizontal": 1
       },
       "training": [
         {
-          "id": "late-lateral",
+          "id": "recovery-late-lateral",
           "n": 73,
           "dx": 0.32,
           "dy": 0.19,
@@ -24,8 +20,8 @@
           "bend": 0.055,
           "twist": -0.025,
           "lift": 0.065,
-          "heel": 0.08,
-          "toe": 0.18,
+          "heel": 0.099,
+          "toe": 0.16999999999999998,
           "obstacles": [
             [
               0.12,
@@ -42,7 +38,7 @@
           ]
         },
         {
-          "id": "late-cross",
+          "id": "recovery-late-cross",
           "n": 88,
           "dx": 0.4,
           "dy": -0.17,
@@ -50,8 +46,8 @@
           "bend": -0.06,
           "twist": 0.032,
           "lift": 0.082,
-          "heel": 0.085,
-          "toe": 0.165,
+          "heel": 0.10400000000000001,
+          "toe": 0.155,
           "obstacles": [
             [
               0.12,
@@ -68,7 +64,7 @@
           ]
         },
         {
-          "id": "late-fast",
+          "id": "recovery-late-fast",
           "n": 65,
           "dx": 0.28,
           "dy": 0.13,
@@ -76,8 +72,8 @@
           "bend": 0.041,
           "twist": 0.01,
           "lift": 0.055,
-          "heel": 0.09,
-          "toe": 0.19,
+          "heel": 0.109,
+          "toe": 0.18,
           "obstacles": [
             [
               0.12,
@@ -96,7 +92,7 @@
       ],
       "holdout": [
         {
-          "id": "late-mirror",
+          "id": "recovery-late-mirror",
           "n": 78,
           "dx": 0.33,
           "dy": -0.23,
@@ -104,8 +100,8 @@
           "bend": -0.045,
           "twist": -0.028,
           "lift": 0.071,
-          "heel": 0.078,
-          "toe": 0.172,
+          "heel": 0.097,
+          "toe": 0.16199999999999998,
           "obstacles": [
             [
               0.12,
@@ -122,7 +118,7 @@
           ]
         },
         {
-          "id": "late-compact",
+          "id": "recovery-late-compact",
           "n": 62,
           "dx": 0.25,
           "dy": 0.16,
@@ -130,8 +126,8 @@
           "bend": 0.048,
           "twist": 0.012,
           "lift": 0.043,
-          "heel": 0.086,
-          "toe": 0.183,
+          "heel": 0.105,
+          "toe": 0.173,
           "obstacles": [
             [
               0.12,
@@ -148,7 +144,7 @@
           ]
         },
         {
-          "id": "late-long",
+          "id": "recovery-late-long",
           "n": 95,
           "dx": 0.41,
           "dy": 0.08,
@@ -156,8 +152,8 @@
           "bend": -0.052,
           "twist": 0.038,
           "lift": 0.079,
-          "heel": 0.074,
-          "toe": 0.162,
+          "heel": 0.093,
+          "toe": 0.152,
           "obstacles": [
             [
               0.12,
@@ -176,76 +172,64 @@
       ],
       "candidates": [
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 64,
-          "bias": 2
+          "halfWidth": 0.22,
+          "amplitude": 0.001,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 64,
-          "bias": 8
+          "halfWidth": 0.22,
+          "amplitude": 0.001,
+          "horizontal": 1
         },
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 512,
-          "bias": 2
+          "halfWidth": 0.22,
+          "amplitude": 0.003,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 512,
-          "bias": 8
+          "halfWidth": 0.22,
+          "amplitude": 0.003,
+          "horizontal": 1
         },
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 4096,
-          "bias": 2
+          "halfWidth": 0.32,
+          "amplitude": 0.001,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.18,
-          "yawJerk": 4096,
-          "bias": 8
+          "halfWidth": 0.32,
+          "amplitude": 0.001,
+          "horizontal": 1
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 64,
-          "bias": 2
+          "halfWidth": 0.32,
+          "amplitude": 0.003,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 64,
-          "bias": 8
+          "halfWidth": 0.32,
+          "amplitude": 0.003,
+          "horizontal": 1
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 512,
-          "bias": 2
+          "halfWidth": 0.42,
+          "amplitude": 0.001,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 512,
-          "bias": 8
+          "halfWidth": 0.42,
+          "amplitude": 0.001,
+          "horizontal": 1
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 4096,
-          "bias": 2
+          "halfWidth": 0.42,
+          "amplitude": 0.003,
+          "horizontal": 0
         },
         {
-          "enabled": 1,
-          "start": 0.38,
-          "yawJerk": 4096,
-          "bias": 8
+          "halfWidth": 0.42,
+          "amplitude": 0.003,
+          "horizontal": 1
         }
       ],
       "batchSize": 12,
