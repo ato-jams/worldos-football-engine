@@ -2,8 +2,8 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-constrained-recovery-v089",
-      "evidence": "Independent artificial rigid-shoe recovery: multiple compact translation modes projected against velocity, acceleration, jerk and synthetic ball clearance gradients, correlated concept with Sites v0.88 recovery. No Sites source, measured data or private fixture. Adapter SHA256 ae82d77758a3ae0e4d0c99795a9e4cf15d33d316f5ea549d1ffa411b71773c0c",
+      "id": "zigzag-clearance-recovery-fixed-boundaries-v089",
+      "evidence": "Corrected independent artificial recovery: clip every smooth mode to leave first and last three samples fixed; the earlier synthetic short-window fixture failed fixed-boundary guard. Same physical requirements and independent artificial input, new mode geometry. Adapter SHA256 53de56553dcb5796141eee266a0ed0311db64f0b42db603c314a2dced2bd98bf",
       "adapter": "adapters/clearance-recovery.cjs",
       "baseline": {
         "amplitude": 0,

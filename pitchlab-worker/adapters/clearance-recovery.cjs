@@ -31,7 +31,8 @@ function evaluate(profile,f){
  const safety=physical(s);let after=base,path=s,move=0;
  if(profile.amplitude>0){
   const modes=[[.05,.7],[.15,.95],[.33,.97],[.1,.55],[.08,.92]].map(([a,b])=>s.map((_,k)=>{
-   const u=(k/f.n-a)/(b-a);return u>0&&u<1?64*u**3*(1-u)**3:0;
+   const first=Math.max(2,Math.ceil(a*f.n)),last=Math.min(f.n-2,Math.floor(b*f.n));
+   const u=(k-first)/(last-first);return last>first&&u>0&&u<1?64*u**3*(1-u)**3:0;
   }));
   const basis=st.map(c=>modes.map(v=>v.slice(0,v.length-c.length+1).map((_,i)=>c.reduce((sum,val,j)=>sum+val*v[i+j],0))));
   function gradient(v,order,from,to){
