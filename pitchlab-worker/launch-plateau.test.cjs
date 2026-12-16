@@ -2,7 +2,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const adapter=require('./adapters/lift-envelope.cjs');
-const task=require('./queue.json').tasks[0];
+const task=require('./fixtures/release-yaw.json').tasks[0];
 const {batch}=require('./run.cjs');
 test('synthetic release yaw boundary plan preserves boundary and rigid geometry',()=>{
  const f=task.training[0];
