@@ -8,9 +8,12 @@ const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j
 const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
+ const heelFocus=f.phase==='recovery',targetPoint=heelFocus?0:2;
  const raw=Array.from({length:count},(_,j)=>{
-  const t=Math.max(0,Math.min(1,(j-2)/n)),s=smooth(t),b=bump(t),early=b*Math.exp(-(((t-.17)/.12)**2));
-  return {x:[f.dx*s,f.dy*s+f.bend*early,f.lift*b],yaw:f.angle*s+f.twist*early};
+  const t=Math.max(0,Math.min(1,(j-2)/n)),s=smooth(t),b=bump(t);
+  const center=heelFocus?f.turnCenter:.17,width=heelFocus?f.turnWidth:.12;
+  const turn=b*Math.exp(-(((t-center)/width)**2));
+  return {x:[f.dx*s,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn};
  });
  const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
  const ball=raw.map(r=>add(point(r,2),[-Math.sin(r.yaw)*f.side*(f.radius+f.gap),Math.cos(r.yaw)*f.side*(f.radius+f.gap),.01]));
@@ -23,7 +26,10 @@ function evaluate(p,f){
   fixed:r.every((x,j)=>j>3&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
  if(p.amplitude>0){
-  const modes=[[3,.30],[3,.46],[3,.63],[4,.80],[6,.40],[6,.60],[9,.74]].flatMap(([start,end])=>{
+  const windows=heelFocus
+   ? [[5,.97],[Math.round(n*.18),.92],[Math.round(n*.24),.87],[Math.round(n*.34),.98],[Math.round(n*.42),.95]]
+   : [[3,.30],[3,.46],[3,.63],[4,.80],[6,.40],[6,.60],[9,.74]];
+  const modes=windows.flatMap(([start,end])=>{
    const last=Math.min(n-1,Math.floor(n*end));if(last-start<12)return [];
    return [raw.map((_,j)=>j>start&&j<last?bump((j-start)/(last-start)):0)];
   });
@@ -32,7 +38,7 @@ function evaluate(p,f){
   const grad=(i,o,start,end)=>basis[i][o].map(v=>v.slice(start,end).reduce((s,x,j)=>s+dot(x,base[i][o][start+j]),0));
   const unit=g=>mag(g)>1e-20?mul(g,1/mag(g)):null,constraints=[];
   const push=g=>{const a=unit(g);if(a)constraints.push(a);};
-  const a=base[2][1].map(mag),peak=Math.max(...a),idx=a.indexOf(peak),goal=unit(grad(2,1,idx,idx+1));
+  const a=base[targetPoint][1].map(mag),peak=Math.max(...a),idx=a.indexOf(peak),goal=unit(grad(targetPoint,1,idx,idx+1));
   base.forEach((point,i)=>point.forEach((v,o)=>{
    push(grad(i,o,0,v.length));const m=Math.max(...v.map(mag));
    for(let j=0;j<v.length;j++)if(mag(v[j])>=m*.997)push(grad(i,o,j,j+1));
@@ -53,13 +59,13 @@ function evaluate(p,f){
     const change=delta.map(v=>mul(v,p.amplitude/size));
     const candidate=raw.map((r,j)=>({x:add(r.x,change[j].slice(0,3)),yaw:r.yaw+change[j][3]/ys}));
     const v=validate(candidate),m=values(candidate);
-    if(v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[2][1][0]<metrics[2][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+    if(v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
      chosen=candidate;after=m;move=p.amplitude;
     }
    }
   }
  }
  const v=validate(chosen);
- return {ok:Number.isFinite(after[2][1][0])&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&move<=.004,loss:after[2][1][0]*480**2,metrics:after,move,...v};
+ return {ok:Number.isFinite(after[targetPoint][1][0])&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&move<=.004,loss:after[targetPoint][1][0]*480**2,metrics:after,move,...v};
 }
 module.exports={evaluate};
