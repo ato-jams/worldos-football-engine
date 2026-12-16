@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const adapter=require('./adapters/lift-envelope.cjs');
 const task=require('./queue.json').tasks[0];
 const {batch}=require('./run.cjs');
-test('synthetic release boundary plan preserves boundary and rigid geometry',()=>{
+test('synthetic release yaw boundary plan preserves boundary and rigid geometry',()=>{
  const f=task.training[0];
  const base=adapter.evaluate(task.baseline,f);
  for(const patch of task.candidates){
@@ -14,7 +14,7 @@ test('synthetic release boundary plan preserves boundary and rigid geometry',()=
   assert.ok(result.metrics.every((series,i)=>series.every((values,j)=>values.every((x,k)=>x<=base.metrics[i][j][k]+1e-13))));
  }
 });
-test('release boundary queue compares separate holdout fixtures deterministically',()=>{
+test('release yaw boundary queue compares separate holdout fixtures deterministically',()=>{
  const report=batch(task,adapter);
  assert.equal(report.trials.length,6);
  assert.equal(report.next,null);
