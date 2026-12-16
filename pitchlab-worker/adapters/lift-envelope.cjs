@@ -8,12 +8,14 @@ const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j
 const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
- const heelFocus=f.phase==='recovery',targetPoint=heelFocus?0:2;
+ const released=f.phase==='release',heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
  const raw=Array.from({length:count},(_,j)=>{
-  const t=Math.max(0,Math.min(1,(j-2)/n)),s=smooth(t),b=bump(t);
+  const elapsed=(j-2)/n,t=Math.max(0,Math.min(1,elapsed)),s=smooth(t),b=bump(t);
   const center=heelFocus?f.turnCenter:.17,width=heelFocus?f.turnWidth:.12;
   const turn=b*Math.exp(-(((t-center)/width)**2));
-  return {x:[f.dx*s,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn};
+  // A moving release boundary: nonzero pre/post velocity, with a smooth decay to zero at landing.
+  const carry=released?f.carry*(elapsed<0?elapsed:t*(1-t)**3*(1+3*t)):0;
+  return {x:[f.dx*s+carry,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn};
  });
  const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
  const ball=raw.map(r=>add(point(r,2),[-Math.sin(r.yaw)*f.side*(f.radius+f.gap),Math.cos(r.yaw)*f.side*(f.radius+f.gap),.01]));
@@ -23,14 +25,14 @@ function evaluate(p,f){
  const values=r=>data(r).map(o=>o.map(stat)),base=data(raw),metrics=values(raw);
  const validate=r=>({floor:Math.min(...r.map(x=>x.x[2])),gap:Math.min(...r.map(gap)),
   rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
-  fixed:r.every((x,j)=>j>3&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
+  fixed:r.every((x,j)=>j>(released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
  if(p.amplitude>0){
-  const windows=heelFocus
+  const windows=released ? [[4,.20],[4,.30],[4,.43],[4,.70],[8,.58],[12,.93],[Math.round(n*.22),.96]] : heelFocus
    ? [[5,.97],[Math.round(n*.18),.92],[Math.round(n*.24),.87],[Math.round(n*.34),.98],[Math.round(n*.42),.95]]
    : [[3,.30],[3,.46],[3,.63],[4,.80],[6,.40],[6,.60],[9,.74]];
   const modes=windows.flatMap(([start,end])=>{
-   const last=Math.min(n-1,Math.floor(n*end));if(last-start<12)return [];
+   const last=Math.min(n-1,Math.floor(n*end));if(last-start<(released?8:12))return [];
    return [raw.map((_,j)=>j>start&&j<last?bump((j-start)/(last-start)):0)];
   });
   const derivatives=(r,i,axis)=>i===3?[0,0,axis===3?1:0]:axis===3?[-rr[i]*Math.sin(r.yaw)/ys,rr[i]*Math.cos(r.yaw)/ys,0]:[axis===0?1:0,axis===1?1:0,axis===2?1:0];
@@ -43,6 +45,11 @@ function evaluate(p,f){
    push(grad(i,o,0,v.length));const m=Math.max(...v.map(mag));
    for(let j=0;j<v.length;j++)if(mag(v[j])>=m*.997)push(grad(i,o,j,j+1));
   }));
+  if(released){
+   // Release fixes the first two post-event poses; protect the interior
+   // acceleration and jerk energies independently of the contact join.
+   base.forEach((o,i)=>{push(grad(i,1,4,o[1].length-2));push(grad(i,2,3,o[2].length-2));});
+  }
   raw.forEach((r,j)=>{
    if(r.x[2]<.002)push(modes.flatMap(m=>[0,0,-m[j],0]));
    if(gap(r,j)>.006)return;
@@ -59,7 +66,11 @@ function evaluate(p,f){
     const change=delta.map(v=>mul(v,p.amplitude/size));
     const candidate=raw.map((r,j)=>({x:add(r.x,change[j].slice(0,3)),yaw:r.yaw+change[j][3]/ys}));
     const v=validate(candidate),m=values(candidate);
-    if(v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+    const releaseGuard=!released||[1,2].every(o=>data(candidate).every((a,i)=>{
+     const energy=x=>x.slice(o===1?4:3,-2).reduce((s,v)=>s+dot(v,v),0);
+     return energy(a[o])<=energy(base[i][o])+1e-13;
+    }));
+    if(releaseGuard&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
      chosen=candidate;after=m;move=p.amplitude;
     }
    }
