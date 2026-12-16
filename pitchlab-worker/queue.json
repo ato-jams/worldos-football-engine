@@ -2,92 +2,78 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "rigid-shoe-feasible-translation-step",
-      "evidence": "Generated unloaded rigid shoe, 480 Hz, deliberately injected compact oscillatory translational disturbance: compare fixed translation amplitudes with quadratic feasible interval and convex minimax along same direction. Protect endpoint samples, floor and independent raw per-point speed/acceleration/jerk peak and energy windows. No archive/private inputs; loss global point acceleration m/s\u00b2. Adapter SHA256 2c38775934c4d6fd409feaf0e6aa2cc20b479d757e9edfc5d242a7f01e7dcc4c",
-      "adapter": "adapters/shoe-feasible-step.cjs",
+      "id": "support-release-translational-jerk-ramp",
+      "adapter": "adapters/support-launch-ramp.cjs",
+      "evidence": "Synthetic 480 Hz one-dimensional unloaded swing; P06–P07 motivation from Sites v0.97. Independent linear vs cosine acceleration ramps with fixed interval, travel and rest boundaries. RMS jerk; hard guards monotone travel, endpoints and synthetic speed/acceleration caps. No measured or private inputs. Adapter SHA-256 4f946f9063d7bd7bc78c16ef37c8301fb2b63865df2029e86f6d988007b2c670.",
       "baseline": {
-        "mode": 0
+        "ramp": 0.045,
+        "cosine": 0
       },
       "training": [
         {
-          "id": "training-0",
-          "n": 57,
-          "length": 0.37,
-          "side": 0.14,
-          "turn": 1.2,
-          "lift": 0.07,
-          "bump": 0.00073,
-          "center": 0.25,
-          "width": 0.15
+          "id": "train-0",
+          "samples": 68,
+          "distance": 0.23,
+          "maxSpeed": 5,
+          "maxAcceleration": 130
         },
         {
-          "id": "training-1",
-          "n": 69,
-          "length": 0.46,
-          "side": -0.18,
-          "turn": -1.1,
-          "lift": 0.066,
-          "bump": 0.00117,
-          "center": 0.21,
-          "width": 0.12
+          "id": "train-1",
+          "samples": 77,
+          "distance": 0.33,
+          "maxSpeed": 5.5,
+          "maxAcceleration": 140
         },
         {
-          "id": "training-2",
-          "n": 79,
-          "length": 0.51,
-          "side": 0.2,
-          "turn": 1.6,
-          "lift": 0.085,
-          "bump": 0.00057,
-          "center": 0.24,
-          "width": 0.14
+          "id": "train-2",
+          "samples": 89,
+          "distance": 0.44,
+          "maxSpeed": 6,
+          "maxAcceleration": 155
         }
       ],
       "holdout": [
         {
           "id": "holdout-0",
-          "n": 63,
-          "length": 0.41,
-          "side": -0.16,
-          "turn": -1.4,
-          "lift": 0.057,
-          "bump": 0.00091,
-          "center": 0.19,
-          "width": 0.13
+          "samples": 61,
+          "distance": 0.21,
+          "maxSpeed": 5.2,
+          "maxAcceleration": 145
         },
         {
           "id": "holdout-1",
-          "n": 75,
-          "length": 0.49,
-          "side": 0.21,
-          "turn": 1.45,
-          "lift": 0.074,
-          "bump": 0.00143,
-          "center": 0.25,
-          "width": 0.15
+          "samples": 83,
+          "distance": 0.38,
+          "maxSpeed": 6,
+          "maxAcceleration": 145
         },
         {
           "id": "holdout-2",
-          "n": 91,
-          "length": 0.6,
-          "side": -0.2,
-          "turn": -1.6,
-          "lift": 0.082,
-          "bump": 0.00039,
-          "center": 0.23,
-          "width": 0.16
+          "samples": 96,
+          "distance": 0.52,
+          "maxSpeed": 6.4,
+          "maxAcceleration": 155
         }
       ],
       "candidates": [
         {
-          "mode": 1
+          "cosine": 1
         },
         {
-          "mode": 2
+          "cosine": 1,
+          "ramp": 0.075
+        },
+        {
+          "cosine": 1,
+          "ramp": 0.1
+        },
+        {
+          "cosine": 0,
+          "ramp": 0.1
         }
       ],
-      "batchSize": 2,
-      "minImprovement": 1e-05,
+      "batchSize": 4,
+      "minImprovement": 1,
       "maxHoldoutRegression": 0
     }
   ]
