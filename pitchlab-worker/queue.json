@@ -2,234 +2,138 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-heel-recovery-v087",
-      "evidence": "Independent synthetic rigid-shoe recovery with fixed heading, contact and landing samples. Selection measures heel acceleration with speed, toe, reference, floor and clearance guards. No match-derived inputs. Adapter SHA256 786da435277eb584024943eab43ef30a2fe37e46cc4a60dc21a5d33cee804994",
-      "adapter": "adapters/heel-recovery.cjs",
+      "id": "zigzag-released-lift-v088",
+      "evidence": "Synthetic released-shoe vertical and along-lateral translation perturbation under fixed yaw and unchanged support/contact boundaries. Related to the v0.87 early curved release residual; related independent verification for Sites v0.88. Fixtures independently generated, no Sites code or match inputs. Adapter SHA256 106def33ed94976774821ff13c50983c891f43998f8b267c590effc4a89ca608",
+      "adapter": "adapters/released-lift.cjs",
       "baseline": {
-        "halfWidth": 0.32,
-        "amplitude": 0,
-        "horizontal": 1
+        "window": 0.52,
+        "lift": 0,
+        "translation": 0
       },
       "training": [
         {
-          "id": "recovery-late-lateral",
-          "n": 73,
-          "dx": 0.32,
-          "dy": 0.19,
-          "angle": -0.72,
-          "bend": 0.055,
-          "twist": -0.025,
-          "lift": 0.065,
-          "heel": 0.099,
-          "toe": 0.16999999999999998,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
+          "id": "release-a",
+          "frames": 75,
+          "length": 0.36,
+          "lateral": -0.16,
+          "height": 0.075,
+          "rotation": -0.78,
+          "toe": 0.16,
+          "heel": 0.1
         },
         {
-          "id": "recovery-late-cross",
-          "n": 88,
-          "dx": 0.4,
-          "dy": -0.17,
-          "angle": 0.83,
-          "bend": -0.06,
-          "twist": 0.032,
-          "lift": 0.082,
-          "heel": 0.10400000000000001,
+          "id": "release-b",
+          "frames": 66,
+          "length": 0.28,
+          "lateral": 0.11,
+          "height": 0.055,
+          "rotation": 0.64,
+          "toe": 0.17,
+          "heel": 0.105
+        },
+        {
+          "id": "release-c",
+          "frames": 88,
+          "length": 0.42,
+          "lateral": 0.21,
+          "height": 0.082,
+          "rotation": 0.91,
           "toe": 0.155,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
-        },
-        {
-          "id": "recovery-late-fast",
-          "n": 65,
-          "dx": 0.28,
-          "dy": 0.13,
-          "angle": -0.66,
-          "bend": 0.041,
-          "twist": 0.01,
-          "lift": 0.055,
-          "heel": 0.109,
-          "toe": 0.18,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
+          "heel": 0.11
         }
       ],
       "holdout": [
         {
-          "id": "recovery-late-mirror",
-          "n": 78,
-          "dx": 0.33,
-          "dy": -0.23,
-          "angle": 0.9,
-          "bend": -0.045,
-          "twist": -0.028,
-          "lift": 0.071,
-          "heel": 0.097,
-          "toe": 0.16199999999999998,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
+          "id": "release-mirror",
+          "frames": 81,
+          "length": 0.38,
+          "lateral": 0.19,
+          "height": 0.071,
+          "rotation": 0.71,
+          "toe": 0.157,
+          "heel": 0.096
         },
         {
-          "id": "recovery-late-compact",
-          "n": 62,
-          "dx": 0.25,
-          "dy": 0.16,
-          "angle": -0.57,
-          "bend": 0.048,
-          "twist": 0.012,
-          "lift": 0.043,
-          "heel": 0.105,
-          "toe": 0.173,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
+          "id": "release-short",
+          "frames": 62,
+          "length": 0.255,
+          "lateral": -0.09,
+          "height": 0.048,
+          "rotation": -0.61,
+          "toe": 0.172,
+          "heel": 0.095
         },
         {
-          "id": "recovery-late-long",
-          "n": 95,
-          "dx": 0.41,
-          "dy": 0.08,
-          "angle": 0.48,
-          "bend": -0.052,
-          "twist": 0.038,
-          "lift": 0.079,
-          "heel": 0.093,
-          "toe": 0.152,
-          "obstacles": [
-            [
-              0.12,
-              -0.52,
-              0.06,
-              0.12
-            ],
-            [
-              -0.18,
-              0.48,
-              0.05,
-              0.1
-            ]
-          ]
+          "id": "release-long",
+          "frames": 94,
+          "length": 0.46,
+          "lateral": -0.2,
+          "height": 0.083,
+          "rotation": -0.89,
+          "toe": 0.17,
+          "heel": 0.102
         }
       ],
       "candidates": [
         {
-          "halfWidth": 0.22,
-          "amplitude": 0.001,
-          "horizontal": 0
+          "window": 0.44,
+          "lift": 0.001,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.22,
-          "amplitude": 0.001,
-          "horizontal": 1
+          "window": 0.44,
+          "lift": 0.001,
+          "translation": 1.8
         },
         {
-          "halfWidth": 0.22,
-          "amplitude": 0.003,
-          "horizontal": 0
+          "window": 0.44,
+          "lift": 0.0025,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.22,
-          "amplitude": 0.003,
-          "horizontal": 1
+          "window": 0.44,
+          "lift": 0.0025,
+          "translation": 1.8
         },
         {
-          "halfWidth": 0.32,
-          "amplitude": 0.001,
-          "horizontal": 0
+          "window": 0.53,
+          "lift": 0.001,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.32,
-          "amplitude": 0.001,
-          "horizontal": 1
+          "window": 0.53,
+          "lift": 0.001,
+          "translation": 1.8
         },
         {
-          "halfWidth": 0.32,
-          "amplitude": 0.003,
-          "horizontal": 0
+          "window": 0.53,
+          "lift": 0.0025,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.32,
-          "amplitude": 0.003,
-          "horizontal": 1
+          "window": 0.53,
+          "lift": 0.0025,
+          "translation": 1.8
         },
         {
-          "halfWidth": 0.42,
-          "amplitude": 0.001,
-          "horizontal": 0
+          "window": 0.62,
+          "lift": 0.001,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.42,
-          "amplitude": 0.001,
-          "horizontal": 1
+          "window": 0.62,
+          "lift": 0.001,
+          "translation": 1.8
         },
         {
-          "halfWidth": 0.42,
-          "amplitude": 0.003,
-          "horizontal": 0
+          "window": 0.62,
+          "lift": 0.0025,
+          "translation": 0.6
         },
         {
-          "halfWidth": 0.42,
-          "amplitude": 0.003,
-          "horizontal": 1
+          "window": 0.62,
+          "lift": 0.0025,
+          "translation": 1.8
         }
       ],
       "batchSize": 12,
