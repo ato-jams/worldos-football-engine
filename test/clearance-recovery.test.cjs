@@ -8,3 +8,10 @@ test('constrained synthetic recovery is deterministic, with fixed endpoints and 
  assert.deepEqual(b,evaluate(p,fixture));assert.ok(b.ok&&b.loss<=a.loss);
  assert.ok(b.metrics.every((r,i)=>r.every((d,j)=>d.every((x,k)=>x<=a.metrics[i][j][k]+1e-13))));
 });
+
+test('short recovery fixes the last two free samples as well as endpoints',()=>{
+ const q={...fixture,n:65,dx:.26,dy:.14,angle:.60,heel:.095,toe:.155,gap:.0015};
+ const baseline={amplitude:0,margin:.01,iterations:50};
+ const a=evaluate(baseline,q),b=evaluate({...baseline,amplitude:.0015},q);
+ assert.ok(b.ok&&b.fixed&&b.loss<a.loss&&b.move>0);
+});
