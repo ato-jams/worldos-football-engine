@@ -2,174 +2,189 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "zigzag-release-shoe-yaw-boundaries",
-      "evidence": "Generated planar shoe trajectory at 480 Hz. Fit heading from release and plant boundary samples with frozen boundary, floor, ball gap, rigid shoe, angular and linear derivative guards. Compare pure yaw with partial horizontal compensation of heel motion in separate generated tuning and holdout conditions. No game or measured data. Adapter SHA256 8ce9fe3c30cb02895eac07e62fde0b73fad8ca6965c5a386d3f0411f099101a5",
-      "adapter": "adapters/lift-envelope.cjs",
+      "id": "release-contact-velocity-estimator",
+      "evidence": "Independently generated contact samples with known polynomial derivative, 480 Hz, same contact and landing endpoints. Compare midpoint backward difference with blended second-order estimate and finite release fade. Loss is instantaneous derivative error relative to synthetic analytic velocity. Guards limit speed, acceleration, acceleration energy, jerk energy and floor; no empirical or Sites data. Adapter SHA256 0086c85da7f85dd5a932ed56f235a74166b34c445dc64e759cb6d1705e20da52",
+      "adapter": "adapters/release-velocity.cjs",
       "baseline": {
-        "amplitude": 0,
         "blend": 0,
-        "turn": 0,
-        "span": 0.45,
-        "shoeCoupling": 0
+        "window": 1
       },
       "training": [
         {
-          "id": "training-released-yaw-1",
-          "n": 67,
-          "dx": 0.28,
-          "dy": -0.16,
-          "angle": -0.781,
-          "bend": -0.1144,
-          "twist": 0.26145,
-          "lift": 0.062,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": -1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.11,
-          "turnWidth": 0.09,
-          "carry": 0.17,
-          "yawCarry": -0.3813
+          "id": "train-a",
+          "n": 65,
+          "v": [
+            1.6,
+            0.5,
+            0
+          ],
+          "a": [
+            -60,
+            18,
+            0
+          ],
+          "j": [
+            100,
+            -80,
+            0
+          ],
+          "end": [
+            0.3,
+            0.12,
+            0.035
+          ]
         },
         {
-          "id": "training-released-yaw-2",
-          "n": 79,
-          "dx": 0.37,
-          "dy": 0.18,
-          "angle": 0.9790000000000001,
-          "bend": 0.132,
-          "twist": -0.21787499999999999,
-          "lift": 0.071,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": 1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.14,
-          "turnWidth": 0.105,
-          "carry": 0.22,
-          "yawCarry": 0.5412
+          "id": "train-b",
+          "n": 80,
+          "v": [
+            2.2,
+            -0.7,
+            0
+          ],
+          "a": [
+            -85,
+            -12,
+            0
+          ],
+          "j": [
+            200,
+            100,
+            0
+          ],
+          "end": [
+            0.39,
+            -0.14,
+            0.035
+          ]
         },
         {
-          "id": "training-released-yaw-3",
-          "n": 94,
-          "dx": 0.45,
-          "dy": -0.27,
-          "angle": -1.1440000000000001,
-          "bend": -0.15839999999999999,
-          "twist": 0.322455,
-          "lift": 0.086,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": -1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.168,
-          "turnWidth": 0.137,
-          "carry": 0.28,
-          "yawCarry": -0.7503
+          "id": "train-c",
+          "n": 95,
+          "v": [
+            1.9,
+            0.9,
+            0
+          ],
+          "a": [
+            -45,
+            -30,
+            0
+          ],
+          "j": [
+            -130,
+            90,
+            0
+          ],
+          "end": [
+            0.47,
+            0.2,
+            0.035
+          ]
         }
       ],
       "holdout": [
         {
-          "id": "holdout-released-yaw-1",
-          "n": 73,
-          "dx": 0.31,
-          "dy": 0.23,
-          "angle": 0.8910000000000001,
-          "bend": 0.12320000000000002,
-          "twist": -0.270165,
-          "lift": 0.074,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": 1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.133,
-          "turnWidth": 0.103,
-          "carry": 0.19,
-          "yawCarry": 0.5043
+          "id": "holdout-a",
+          "n": 72,
+          "v": [
+            1.8,
+            -0.4,
+            0
+          ],
+          "a": [
+            -72,
+            25,
+            0
+          ],
+          "j": [
+            -150,
+            120,
+            0
+          ],
+          "end": [
+            0.33,
+            -0.1,
+            0.035
+          ]
         },
         {
-          "id": "holdout-released-yaw-2",
-          "n": 99,
-          "dx": 0.43,
-          "dy": -0.21,
-          "angle": -1.045,
-          "bend": -0.0968,
-          "twist": 0.29631,
-          "lift": 0.082,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": -1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.179,
-          "turnWidth": 0.144,
-          "carry": 0.29,
-          "yawCarry": -0.6396000000000001
+          "id": "holdout-b",
+          "n": 89,
+          "v": [
+            2.45,
+            1.1,
+            0
+          ],
+          "a": [
+            -92,
+            -35,
+            0
+          ],
+          "j": [
+            180,
+            -160,
+            0
+          ],
+          "end": [
+            0.44,
+            0.19,
+            0.035
+          ]
         },
         {
-          "id": "holdout-released-yaw-3",
-          "n": 87,
-          "dx": 0.48,
-          "dy": 0.19,
-          "angle": 0.8470000000000001,
-          "bend": 0.1496,
-          "twist": -0.22659,
-          "lift": 0.091,
-          "heel": 0.11,
-          "toe": 0.165,
-          "side": 1,
-          "radius": 0.11,
-          "gap": 0.0045,
-          "phase": "release-boundary",
-          "turnCenter": 0.184,
-          "turnWidth": 0.139,
-          "carry": 0.25,
-          "yawCarry": 0.6519
+          "id": "holdout-c",
+          "n": 103,
+          "v": [
+            1.5,
+            -1.3,
+            0
+          ],
+          "a": [
+            -32,
+            55,
+            0
+          ],
+          "j": [
+            80,
+            200,
+            0
+          ],
+          "end": [
+            0.5,
+            -0.22,
+            0.035
+          ]
         }
       ],
       "candidates": [
         {
-          "span": 0.3,
-          "turn": 0.15,
-          "shoeCoupling": 0
+          "blend": 0.25,
+          "window": 0.35
         },
         {
-          "span": 0.3,
-          "turn": 0.15,
-          "shoeCoupling": 0.35
+          "blend": 0.25,
+          "window": 0.75
         },
         {
-          "span": 0.45,
-          "turn": 0.15,
-          "shoeCoupling": 0
+          "blend": 0.5,
+          "window": 0.35
         },
         {
-          "span": 0.45,
-          "turn": 0.15,
-          "shoeCoupling": 0.35
+          "blend": 0.5,
+          "window": 0.75
         },
         {
-          "span": 0.65,
-          "turn": 0.15,
-          "shoeCoupling": 0
+          "blend": 1,
+          "window": 0.35
         },
         {
-          "span": 0.65,
-          "turn": 0.15,
-          "shoeCoupling": 0.35
+          "blend": 1,
+          "window": 0.75
         }
       ],
       "batchSize": 6,
-      "minImprovement": 0.01,
+      "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
   ]
