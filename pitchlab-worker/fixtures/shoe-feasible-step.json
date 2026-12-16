@@ -1,0 +1,89 @@
+{
+  "id": "rigid-shoe-feasible-translation-step",
+  "evidence": "Generated unloaded rigid shoe, 480 Hz, deliberately injected compact oscillatory translational disturbance: compare fixed translation amplitudes with quadratic feasible interval and convex minimax along same direction. Protect endpoint samples, floor and independent raw per-point speed/acceleration/jerk peak and energy windows. No archive/private inputs; loss global point acceleration m/s\u00b2. Adapter SHA256 2c38775934c4d6fd409feaf0e6aa2cc20b479d757e9edfc5d242a7f01e7dcc4c",
+  "adapter": "adapters/shoe-feasible-step.cjs",
+  "baseline": {
+    "mode": 0
+  },
+  "training": [
+    {
+      "id": "training-0",
+      "n": 57,
+      "length": 0.37,
+      "side": 0.14,
+      "turn": 1.2,
+      "lift": 0.07,
+      "bump": 0.00073,
+      "center": 0.25,
+      "width": 0.15
+    },
+    {
+      "id": "training-1",
+      "n": 69,
+      "length": 0.46,
+      "side": -0.18,
+      "turn": -1.1,
+      "lift": 0.066,
+      "bump": 0.00117,
+      "center": 0.21,
+      "width": 0.12
+    },
+    {
+      "id": "training-2",
+      "n": 79,
+      "length": 0.51,
+      "side": 0.2,
+      "turn": 1.6,
+      "lift": 0.085,
+      "bump": 0.00057,
+      "center": 0.24,
+      "width": 0.14
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-0",
+      "n": 63,
+      "length": 0.41,
+      "side": -0.16,
+      "turn": -1.4,
+      "lift": 0.057,
+      "bump": 0.00091,
+      "center": 0.19,
+      "width": 0.13
+    },
+    {
+      "id": "holdout-1",
+      "n": 75,
+      "length": 0.49,
+      "side": 0.21,
+      "turn": 1.45,
+      "lift": 0.074,
+      "bump": 0.00143,
+      "center": 0.25,
+      "width": 0.15
+    },
+    {
+      "id": "holdout-2",
+      "n": 91,
+      "length": 0.6,
+      "side": -0.2,
+      "turn": -1.6,
+      "lift": 0.082,
+      "bump": 0.00039,
+      "center": 0.23,
+      "width": 0.16
+    }
+  ],
+  "candidates": [
+    {
+      "mode": 1
+    },
+    {
+      "mode": 2
+    }
+  ],
+  "batchSize": 2,
+  "minImprovement": 1e-05,
+  "maxHoldoutRegression": 0
+}

@@ -2,39 +2,45 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "rigid-shoe-exact-guard-evaluation-order",
-      "evidence": "Independent generated 480 Hz rigid shoe translations and rotations; candidate modes skip work after the objective or a constraint fails. Guard requires identical decisions, selected translation, and acceleration peak to eager evaluation. Loss counts computed finite-difference vectors, not time. No private inputs. Adapter SHA256 8282d87eca18d8ae1477d72fb29106aa4d23d36456d8b40bd78a061de00467c5",
-      "adapter": "adapters/shoe-guard-work.cjs",
+      "id": "rigid-shoe-feasible-translation-step",
+      "evidence": "Generated unloaded rigid shoe, 480 Hz, deliberately injected compact oscillatory translational disturbance: compare fixed translation amplitudes with quadratic feasible interval and convex minimax along same direction. Protect endpoint samples, floor and independent raw per-point speed/acceleration/jerk peak and energy windows. No archive/private inputs; loss global point acceleration m/s\u00b2. Adapter SHA256 2c38775934c4d6fd409feaf0e6aa2cc20b479d757e9edfc5d242a7f01e7dcc4c",
+      "adapter": "adapters/shoe-feasible-step.cjs",
       "baseline": {
         "mode": 0
       },
       "training": [
         {
           "id": "training-0",
-          "n": 52,
-          "length": 0.34,
-          "turn": 1.32,
-          "shift": -1.4,
-          "lift": 0.05,
-          "center": 0.2
+          "n": 57,
+          "length": 0.37,
+          "side": 0.14,
+          "turn": 1.2,
+          "lift": 0.07,
+          "bump": 0.00073,
+          "center": 0.25,
+          "width": 0.15
         },
         {
           "id": "training-1",
-          "n": 73,
-          "length": 0.48,
-          "turn": -0.9,
-          "shift": 1.15,
-          "lift": 0.067,
-          "center": 0.24
+          "n": 69,
+          "length": 0.46,
+          "side": -0.18,
+          "turn": -1.1,
+          "lift": 0.066,
+          "bump": 0.00117,
+          "center": 0.21,
+          "width": 0.12
         },
         {
           "id": "training-2",
-          "n": 88,
-          "length": 0.61,
-          "turn": 1.56,
-          "shift": -0.95,
-          "lift": 0.075,
-          "center": 0.28
+          "n": 79,
+          "length": 0.51,
+          "side": 0.2,
+          "turn": 1.6,
+          "lift": 0.085,
+          "bump": 0.00057,
+          "center": 0.24,
+          "width": 0.14
         }
       ],
       "holdout": [
@@ -42,28 +48,34 @@
           "id": "holdout-0",
           "n": 63,
           "length": 0.41,
-          "turn": -1.47,
-          "shift": 1.19,
-          "lift": 0.06,
-          "center": 0.19
+          "side": -0.16,
+          "turn": -1.4,
+          "lift": 0.057,
+          "bump": 0.00091,
+          "center": 0.19,
+          "width": 0.13
         },
         {
           "id": "holdout-1",
-          "n": 80,
-          "length": 0.52,
-          "turn": 1.22,
-          "shift": -0.72,
-          "lift": 0.071,
-          "center": 0.26
+          "n": 75,
+          "length": 0.49,
+          "side": 0.21,
+          "turn": 1.45,
+          "lift": 0.074,
+          "bump": 0.00143,
+          "center": 0.25,
+          "width": 0.15
         },
         {
           "id": "holdout-2",
-          "n": 97,
-          "length": 0.65,
-          "turn": -1.65,
-          "shift": 0.91,
+          "n": 91,
+          "length": 0.6,
+          "side": -0.2,
+          "turn": -1.6,
           "lift": 0.082,
-          "center": 0.3
+          "bump": 0.00039,
+          "center": 0.23,
+          "width": 0.16
         }
       ],
       "candidates": [
@@ -75,7 +87,7 @@
         }
       ],
       "batchSize": 2,
-      "minImprovement": 1,
+      "minImprovement": 1e-05,
       "maxHoldoutRegression": 0
     }
   ]
