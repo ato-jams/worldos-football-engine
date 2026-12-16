@@ -8,10 +8,11 @@ const diff=(p,c)=>Array.from({length:p.length-c.length+1},(_,i)=>c.reduce((s,x,j
 const smooth=t=>t*t*t*(10+t*(-15+6*t)), bump=t=>64*t**3*(1-t)**3;
 function evaluate(p,f){
  const n=f.n,ys=f.toe,rr=[-f.heel,0,f.toe],count=n+5;
- const coupled=f.phase==='launch-coupled';
+ const retimed=f.phase==='release-retimed';
+ const coupled=f.phase==='launch-coupled'||retimed;
  const plateau=f.phase==='launch-plateau'||coupled;
- const released=f.phase==='release',heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
- const raw=Array.from({length:count},(_,j)=>{
+ const released=f.phase==='release'||retimed,heelFocus=f.phase==='recovery'||released,targetPoint=heelFocus?0:2;
+ const pose=j=>{
   const elapsed=(j-2)/n,t=Math.max(0,Math.min(1,elapsed)),s=smooth(t),b=bump(t);
   const center=heelFocus||plateau?f.turnCenter:.17,width=heelFocus||plateau?f.turnWidth:.12;
   const turn=b*Math.exp(-(((t-center)/width)**2));
@@ -20,7 +21,8 @@ function evaluate(p,f){
   const carry=released||plateau?f.carry*releaseShape:0;
   const yawCarry=coupled?f.yawCarry*releaseShape:0;
   return {x:[f.dx*s+carry,f.dy*s+f.bend*turn,f.lift*b],yaw:f.angle*s+f.twist*turn+yawCarry};
- });
+ };
+ const raw=Array.from({length:count},(_,j)=>pose(j));
  const point=(r,i)=>i===3?[0,0,r.yaw*ys]:add(r.x,[rr[i]*Math.cos(r.yaw),rr[i]*Math.sin(r.yaw),0]);
  const ball=raw.map(r=>add(point(r,2),[-Math.sin(r.yaw)*f.side*(f.radius+f.gap),Math.cos(r.yaw)*f.side*(f.radius+f.gap),.01]));
  function gap(r,j){const x=point(r,0),v=sub(point(r,2),x),w=sub(ball[j],x),u=Math.max(0,Math.min(1,dot(w,v)/dot(v,v)));return mag(sub(w,mul(v,u)))-f.radius;}
@@ -31,7 +33,19 @@ function evaluate(p,f){
   rigid:Math.max(...r.map(x=>Math.abs(mag(sub(point(x,2),point(x,0)))-f.heel-f.toe))),
   fixed:r.every((x,j)=>j>(plateau?5:released?4:3)&&j<count-3||x.yaw===raw[j].yaw&&mag(sub(x.x,raw[j].x))===0)});
  let chosen=raw,after=metrics,move=0;
- if(p.amplitude>0){
+ if(retimed&&p.clockShift!==0){
+  const last=Math.min(n-2,Math.round(n*p.clockWindow));
+  const shift=j=>j<=5||j>=last?0:p.clockShift*bump((j-5)/(last-5));
+  const times=raw.map((_,j)=>j+shift(j));
+  if(times.every((t,j)=>!j||t>times[j-1])){
+   const candidate=times.map(pose),v=validate(candidate),m=values(candidate);
+   const energy=(series,order)=>series.slice(order===1?4:3,-2).reduce((sum,v)=>sum+dot(v,v),0);
+   const guard=data(candidate).every((series,i)=>[1,2].every(o=>energy(series[o],o)<=energy(base[i][o],o)+1e-13));
+   if(guard&&v.fixed&&v.floor>=-1e-10&&v.gap>=0&&v.rigid<1e-10&&m[targetPoint][1][0]<metrics[targetPoint][1][0]&&m.every((a,i)=>a.every((b,o)=>b.every((x,k)=>x<=metrics[i][o][k]+1e-13)))){
+    chosen=candidate;after=m;move=Math.max(...candidate.map((x,j)=>mag(sub(x.x,raw[j].x))));
+   }
+  }
+ }else if(p.amplitude>0){
   const windows=plateau ?
    [[5,.22],[5,.32],[5,.48],[5,.64],[7,.79],[11,.94],[Math.round(n*.22),.96]] :
    released ? [[4,.20],[4,.30],[4,.43],[4,.70],[8,.58],[12,.93],[Math.round(n*.22),.96]] : heelFocus
