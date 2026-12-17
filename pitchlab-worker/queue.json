@@ -2,145 +2,100 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-terminal-paired-slew-gain",
-      "adapter": "adapters/terminal-paired-slew.cjs",
-      "evidence": "Generated P07/P08/P09 controller study, independent of private Sites data. Prior scalar rise-only sweep could reduce positive slew but violate braking/yaw guards. Test joint release-rate and time-varying tracking gain against a fixed synthetic controller, varying mass, timebase and prescribed support-transfer windows. Friction, reverse velocity, braking, peak/RMS moment proxy, signed force slew, and terminal errors are guarded on every fixture. No empirical measurement or private implementation.",
+      "id": "synthetic-moment-preserving-terminal-force-plan",
+      "adapter": "adapters/moment-slew.cjs",
+      "evidence": "P05/P07/P09 synthetic endpoint-constrained acceleration plan. Paired feedback slew trial failed guards; this different design filters the planned force prior to execution and restores both discrete impulse and displacement moments. Fresh artificial cases (no real observations), fixed terminal velocity and displacement, physical traction, monotonicity and every-case drive/brake/nominal yaw peak and RMS guards. No private implementation.",
       "baseline": {
-        "rise": 10000,
-        "release": 10000,
-        "earlyGain": 18,
-        "lateGain": 18,
-        "transition": 0.45
+        "window": 0
       },
       "training": [
         {
-          "id": "short-light",
-          "samples": 219,
-          "duration": 0.61,
-          "distance": 0.39,
-          "entrySpeed": 0.92,
-          "overshoot": 0.009,
-          "lateralArm": 0.19,
-          "transferStart": 0.51,
-          "transferEnd": 0.86,
-          "mu": 0.63,
-          "mass": 69
+          "id": "short",
+          "samples": 207,
+          "duration": 0.59,
+          "distance": 0.4,
+          "entrySpeed": 0.98,
+          "bump": 0.002,
+          "arm": 0.21,
+          "transferStart": 0.53,
+          "transferEnd": 0.88,
+          "mu": 0.75,
+          "mass": 66
         },
         {
-          "id": "long-heavy",
-          "samples": 295,
-          "duration": 0.73,
-          "distance": 0.48,
-          "entrySpeed": 1.05,
-          "overshoot": 0.017,
-          "lateralArm": 0.16,
-          "transferStart": 0.61,
+          "id": "long",
+          "samples": 293,
+          "duration": 0.74,
+          "distance": 0.51,
+          "entrySpeed": 1.12,
+          "bump": 0.003,
+          "arm": 0.18,
+          "transferStart": 0.63,
           "transferEnd": 0.91,
           "mu": 0.74,
-          "mass": 83
+          "mass": 82
         },
         {
-          "id": "mid-load",
-          "samples": 253,
+          "id": "med",
+          "samples": 241,
           "duration": 0.68,
-          "distance": 0.44,
-          "entrySpeed": 0.99,
-          "overshoot": 0.012,
-          "lateralArm": 0.2,
+          "distance": 0.45,
+          "entrySpeed": 1.03,
+          "bump": 0.0025,
+          "arm": 0.19,
           "transferStart": 0.56,
           "transferEnd": 0.9,
-          "mu": 0.68,
-          "mass": 77
+          "mu": 0.72,
+          "mass": 75
         }
       ],
       "holdout": [
         {
-          "id": "early-mid-load",
-          "samples": 193,
-          "duration": 0.66,
-          "distance": 0.425,
-          "entrySpeed": 0.91,
-          "overshoot": 0.011,
-          "lateralArm": 0.205,
-          "transferStart": 0.42,
-          "transferEnd": 0.83,
-          "mu": 0.53,
-          "mass": 73
+          "id": "hold-short",
+          "samples": 197,
+          "duration": 0.61,
+          "distance": 0.41,
+          "entrySpeed": 1.04,
+          "bump": 0.0018,
+          "arm": 0.23,
+          "transferStart": 0.46,
+          "transferEnd": 0.84,
+          "mu": 0.7,
+          "mass": 71
         },
         {
-          "id": "late-long-step",
-          "samples": 319,
-          "duration": 0.75,
-          "distance": 0.505,
-          "entrySpeed": 1.06,
-          "overshoot": 0.016,
-          "lateralArm": 0.145,
+          "id": "hold-heavy",
+          "samples": 317,
+          "duration": 0.77,
+          "distance": 0.53,
+          "entrySpeed": 1.08,
+          "bump": 0.0028,
+          "arm": 0.15,
           "transferStart": 0.65,
-          "transferEnd": 0.96,
-          "mu": 0.72,
-          "mass": 85
+          "transferEnd": 0.95,
+          "mu": 0.68,
+          "mass": 86
         }
       ],
       "candidates": [
         {
-          "rise": 90,
-          "release": 30,
-          "earlyGain": 4,
-          "lateGain": 24,
-          "transition": 0.4
+          "window": 0.008
         },
         {
-          "rise": 90,
-          "release": 90,
-          "earlyGain": 4,
-          "lateGain": 24,
-          "transition": 0.4
+          "window": 0.016
         },
         {
-          "rise": 160,
-          "release": 30,
-          "earlyGain": 4,
-          "lateGain": 24,
-          "transition": 0.4
+          "window": 0.024
         },
         {
-          "rise": 160,
-          "release": 90,
-          "earlyGain": 4,
-          "lateGain": 24,
-          "transition": 0.4
+          "window": 0.032
         },
         {
-          "rise": 90,
-          "release": 30,
-          "earlyGain": 9,
-          "lateGain": 28,
-          "transition": 0.55
-        },
-        {
-          "rise": 90,
-          "release": 90,
-          "earlyGain": 9,
-          "lateGain": 28,
-          "transition": 0.55
-        },
-        {
-          "rise": 160,
-          "release": 30,
-          "earlyGain": 9,
-          "lateGain": 28,
-          "transition": 0.55
-        },
-        {
-          "rise": 160,
-          "release": 90,
-          "earlyGain": 9,
-          "lateGain": 28,
-          "transition": 0.55
+          "window": 0.048
         }
       ],
-      "batchSize": 8,
-      "minImprovement": 5,
+      "batchSize": 5,
+      "minImprovement": 10,
       "maxHoldoutRegression": 0
     }
   ]
