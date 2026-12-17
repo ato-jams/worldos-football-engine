@@ -1,24 +1,20 @@
 {
-  "schema": 1,
-  "tasks": [
-    {
-      "id": "synthetic-terminal-brake-redistribution",
-      "adapter": "adapters/terminal-brake.cjs",
-      "evidence": "Synthetic P05/P09 terminal stop in one horizontal dimension under prescribed two-point support load transfer. Position in metres, time in seconds, yaw proxy in Nm. Compare a smooth compact correction with zero endpoint position, speed and acceleration against a quintic stop. Guard monotonic progression and physical traction. These are artificial cases and test mathematical properties only.",
-      "baseline": {"retreat": 0},
-      "training": [
-        {"id": "late-transfer", "samples": 173, "duration": 0.49, "distance": 0.29, "entrySpeed": 0.74, "lateralArm": 0.17, "transferStart": 0.68, "transferEnd": 0.98, "mu": 0.72},
-        {"id": "long-stop", "samples": 229, "duration": 0.63, "distance": 0.45, "entrySpeed": 1.05, "lateralArm": 0.19, "transferStart": 0.62, "transferEnd": 1, "mu": 0.66},
-        {"id": "big-arm", "samples": 261, "duration": 0.71, "distance": 0.52, "entrySpeed": 1.17, "lateralArm": 0.26, "transferStart": 0.74, "transferEnd": 0.99, "mu": 0.7}
-      ],
-      "holdout": [
-        {"id": "early-transfer", "samples": 193, "duration": 0.54, "distance": 0.33, "entrySpeed": 0.89, "lateralArm": 0.135, "transferStart": 0.6, "transferEnd": 0.91, "mu": 0.72},
-        {"id": "tight-friction", "samples": 281, "duration": 0.76, "distance": 0.49, "entrySpeed": 1.1, "lateralArm": 0.24, "transferStart": 0.71, "transferEnd": 0.97, "mu": 0.48}
-      ],
-      "candidates": [{"retreat": 0.003}, {"retreat": 0.006}, {"retreat": 0.009}, {"retreat": 0.012}],
-      "batchSize": 4,
-      "minImprovement": 0.2,
-      "maxHoldoutRegression": 0
-    }
-  ]
+ "schema":1,
+ "tasks":[{
+  "id":"synthetic-terminal-follower-drive-limit",
+  "adapter":"adapters/terminal-follower.cjs",
+  "evidence":"Independent artificial P07/P08/P09 terminal follower, one horizontal dimension with fixed normal force and synthetic load transfer. Includes a positive acceleration transient in the prescribed reference and terminal tracking taper. Compare direct forward acceleration limiting with varied feedback gain, keeping the same contact friction, reverse-motion, terminal tracking, peak braking and yaw constraints. No private source code, observations or empirical parameters.",
+  "baseline":{"driveCap":100,"recoveryGain":16},
+  "training":[
+   {"id":"early-kick","samples":211,"duration":0.59,"distance":0.38,"entrySpeed":0.96,"overshoot":0.008,"lateralArm":0.18,"transferStart":0.60,"transferEnd":0.94,"mu":0.72},
+   {"id":"short-recovery","samples":179,"duration":0.49,"distance":0.32,"entrySpeed":0.93,"overshoot":0.009,"lateralArm":0.21,"transferStart":0.57,"transferEnd":0.91,"mu":0.7},
+   {"id":"long-recovery","samples":257,"duration":0.72,"distance":0.48,"entrySpeed":1.06,"overshoot":0.006,"lateralArm":0.14,"transferStart":0.65,"transferEnd":0.97,"mu":0.66}
+  ],
+  "holdout":[
+   {"id":"lower-friction","samples":237,"duration":0.65,"distance":0.42,"entrySpeed":0.91,"overshoot":0.007,"lateralArm":0.22,"transferStart":0.62,"transferEnd":0.96,"mu":0.49},
+   {"id":"earlier-transfer","samples":197,"duration":0.54,"distance":0.35,"entrySpeed":0.88,"overshoot":0.008,"lateralArm":0.15,"transferStart":0.48,"transferEnd":0.88,"mu":0.73}
+  ],
+  "candidates":[{"driveCap":1.8},{"driveCap":2.4},{"driveCap":3.0},{"driveCap":2.4,"recoveryGain":12},{"driveCap":2.4,"recoveryGain":20}],
+  "batchSize":5,"minImprovement":0.2,"maxHoldoutRegression":0
+ }]
 }
