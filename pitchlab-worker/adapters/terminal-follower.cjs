@@ -3,8 +3,8 @@
 // Independent synthetic tracker: one horizontal coordinate, prescribed
 // normal load and support transfer. All fixtures are generated, not observations.
 function simulate(profile, f) {
-  const {driveCap, recoveryGain} = profile;
-  if (!Number.isFinite(driveCap) || driveCap <= 0 || !Number.isFinite(recoveryGain) || recoveryGain < 0 || recoveryGain > 30) {
+  const {driveCap, recoveryGain, driveSlew = Infinity} = profile;
+  if (!Number.isFinite(driveCap) || driveCap <= 0 || !Number.isFinite(recoveryGain) || recoveryGain < 0 || recoveryGain > 30 || !(driveSlew > 0)) {
     throw new RangeError('invalid forward acceleration cap or recovery gain');
   }
   const {samples, duration, distance, entrySpeed, overshoot, lateralArm, transferStart, transferEnd, mu} = f;
@@ -19,7 +19,7 @@ function simulate(profile, f) {
       + overshoot * 64 * q**3 * (1-q)**3;
   });
   let x = 0, v = entrySpeed;
-  let drive = 0, brake = 0, yawPeak = 0, yawSquared = 0, jerkPeak = 0, oldForce = 0, ok = true;
+  let drive = 0, brake = 0, yawPeak = 0, yawSquared = 0, jerkPeak = 0, positiveRiseRate = 0, oldForce = 0, ok = true;
   for (let k = 1; k < planned.length; k++) {
     const next = Math.min(k+1, samples-1);
     const feed = (planned[next]-planned[k-1])/((next-k+1)*dt);
@@ -27,7 +27,8 @@ function simulate(profile, f) {
     const taper = clamp((1-u)/0.2, 0, 1);
     const target = (feed + recoveryGain*(planned[k]-x-v*dt)) * taper*taper*(3-2*taper);
     const request = (target-v)/dt;
-    const a = clamp(request, -mu*9.81, Math.min(mu*9.81, driveCap));
+    const risingLimit = Math.max(oldForce/mass, 0) + driveSlew*dt;
+    const a = clamp(request, -mu*9.81, Math.min(mu*9.81, driveCap, risingLimit));
     const nextV = v + a*dt;
     x += (v+nextV)*dt/2;
     v = nextV;
@@ -39,10 +40,11 @@ function simulate(profile, f) {
     yawPeak = Math.max(yawPeak, Math.abs(yaw));
     yawSquared += yaw*yaw;
     jerkPeak = Math.max(jerkPeak, Math.abs(force-oldForce)/dt);
+    positiveRiseRate = Math.max(positiveRiseRate, (Math.max(0,force)-Math.max(0,oldForce))/dt);
     oldForce = force;
     ok &&= Number.isFinite(x) && v >= -1e-8 && Math.abs(a) <= mu*9.81+1e-8;
   }
-  return {ok,drive,brake,yawPeak,yawRms:Math.sqrt(yawSquared/(samples-1)),endError:Math.abs(x-distance),endSpeed:Math.abs(v),jerkPeak};
+  return {ok,drive,brake,yawPeak,yawRms:Math.sqrt(yawSquared/(samples-1)),endError:Math.abs(x-distance),endSpeed:Math.abs(v),jerkPeak,positiveRiseRate};
 }
 
 function evaluate(profile, fixture) {
