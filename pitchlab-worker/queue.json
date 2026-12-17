@@ -2,255 +2,142 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "swept-release-gap-curvature-envelope",
-      "adapter": "adapters/swept-release-gap.cjs",
-      "evidence": "Synthetic signed gap of a shoe and a ball over a single time step. All endpoints and gap curvatures are invented; curvature uses m/s^2, time s, gap m. Compare a 1 mm endpoint gate with curvature bounds; loss is the fraction of truly separated intervals unnecessarily locked. Accepting any interval with zero or negative analytic minimum fails a hard guard. The curvature bound is given separately and requires real model validation before use in a game.",
+      "id": "synthetic-leg-reach-height-envelope",
+      "adapter": "adapters/reach-height-envelope.cjs",
+      "evidence": "P05/P06 wholly generated sagittal hip/ankle separations (m), time (s); no private data. Compare raw height correction and smoothed upper bounds. Guard reach, zero boundary displacement/velocity, and generated height budget. Loss is peak correction acceleration (m/s^2) plus weighted integral of lowering (weight 30 s^-3); numerical proxy, not human biomechanics. Full body dynamics and shoe/ball interaction unmodeled.",
       "baseline": {
-        "method": 0,
-        "clearance": 0.001
+        "span": 0
       },
       "training": [
         {
-          "id": "train-asymmetric",
-          "seconds": 0.0020833333333333333,
-          "bound": 480,
-          "intervals": [
-            [
-              0.00016,
-              0.00095,
-              250
-            ],
-            [
-              0.00011999999999999999,
-              0.00014000000000000001,
-              460
-            ],
-            [
-              0.00041999999999999996,
-              0.00065,
-              200
-            ],
-            [
-              0.0001,
-              0.00155,
-              -280
-            ],
-            [
-              0.0004,
-              0.00039,
-              0
-            ],
-            [
-              0.0013,
-              0.0017,
-              100
-            ]
+          "id": "single",
+          "hz": 400,
+          "samples": 360,
+          "reach": 0.92,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 170,
+              "width": 46,
+              "excursion": 0.11,
+              "base": 0.33,
+              "vertical": 0.82
+            }
           ]
         },
         {
-          "id": "train-opening",
-          "seconds": 0.0025,
-          "bound": 620,
-          "intervals": [
-            [
-              0.00013000000000000002,
-              0.0012900000000000001,
-              460
-            ],
-            [
-              0.00020999999999999998,
-              0.00019,
-              600
-            ],
-            [
-              0.00063,
-              0.00078,
-              480
-            ],
-            [
-              -4e-05,
-              0.0008,
-              400
-            ],
-            [
-              0.00067,
-              0.00031,
-              -500
-            ],
-            [
-              0.00124,
-              0.0011799999999999998,
-              -50
-            ]
+          "id": "double",
+          "hz": 480,
+          "samples": 440,
+          "reach": 0.95,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 160,
+              "width": 38,
+              "excursion": 0.17,
+              "base": 0.28,
+              "vertical": 0.85
+            },
+            {
+              "center": 262,
+              "width": 58,
+              "excursion": 0.13,
+              "base": 0.31,
+              "vertical": 0.85
+            }
           ]
         },
         {
-          "id": "train-closing",
-          "seconds": 0.0016666666666666668,
-          "bound": 360,
-          "intervals": [
-            [
-              0.00095,
-              0.00013000000000000002,
-              310
-            ],
-            [
-              8e-05,
-              8e-05,
-              359
-            ],
-            [
-              0.00025,
-              0.00039,
-              -220
-            ],
-            [
-              0.00038,
-              0.00022,
-              340
-            ],
-            [
-              0.0016,
-              0.00111,
-              -80
-            ],
-            [
-              0.00011,
-              0.00031,
-              120
-            ]
+          "id": "shallow",
+          "hz": 360,
+          "samples": 360,
+          "reach": 0.88,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 170,
+              "width": 55,
+              "excursion": 0.1,
+              "base": 0.29,
+              "vertical": 0.8
+            }
           ]
         }
       ],
       "holdout": [
         {
-          "id": "holdout-steep-slope",
-          "seconds": 0.0019230769230769232,
-          "bound": 760,
-          "intervals": [
-            [
-              7.9e-05,
-              0.00121,
-              710
-            ],
-            [
-              0.00016,
-              0.00020999999999999998,
-              750
-            ],
-            [
-              0.0005600000000000001,
-              0.00047,
-              620
-            ],
-            [
-              0.00037,
-              0.00078,
-              -730
-            ],
-            [
-              0.00134,
-              0.00121,
-              700
-            ],
-            [
-              0.0004,
-              -1.2e-05,
-              60
-            ]
+          "id": "offset",
+          "hz": 520,
+          "samples": 440,
+          "reach": 0.91,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 181,
+              "width": 42,
+              "excursion": 0.11,
+              "base": 0.33,
+              "vertical": 0.81
+            },
+            {
+              "center": 235,
+              "width": 54,
+              "excursion": 0.12,
+              "base": 0.3,
+              "vertical": 0.81
+            }
           ]
         },
         {
-          "id": "holdout-flat-slope",
-          "seconds": 0.002197802197802198,
-          "bound": 510,
-          "intervals": [
-            [
-              0.00023,
-              0.00025,
-              490
-            ],
-            [
-              0.00055,
-              0.00057,
-              -330
-            ],
-            [
-              5e-05,
-              8e-05,
-              490
-            ],
-            [
-              0.00079,
-              0.0007700000000000001,
-              130
-            ],
-            [
-              0.00121,
-              0.00128,
-              -500
-            ],
-            [
-              8e-05,
-              0.0005200000000000001,
-              210
-            ]
+          "id": "extended",
+          "hz": 300,
+          "samples": 460,
+          "reach": 0.97,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 220,
+              "width": 87,
+              "excursion": 0.12,
+              "base": 0.32,
+              "vertical": 0.88
+            }
           ]
         },
         {
-          "id": "holdout-late-closure",
-          "seconds": 0.0025974025974025974,
-          "bound": 680,
-          "intervals": [
-            [
-              0.00108,
-              0.00014000000000000001,
-              566
-            ],
-            [
-              0.00013000000000000002,
-              0.00026000000000000003,
-              660
-            ],
-            [
-              0.00051,
-              0.00062,
-              610
-            ],
-            [
-              0.0011899999999999999,
-              0.0014199999999999998,
-              530
-            ],
-            [
-              2.9999999999999997e-05,
-              5e-05,
-              -590
-            ],
-            [
-              0.00087,
-              0.0005899999999999999,
-              650
-            ]
+          "id": "lower",
+          "hz": 450,
+          "samples": 380,
+          "reach": 0.87,
+          "dropBudget": 0.06,
+          "windows": [
+            {
+              "center": 180,
+              "width": 45,
+              "excursion": 0.1,
+              "base": 0.3,
+              "vertical": 0.78
+            }
           ]
         }
       ],
       "candidates": [
         {
-          "method": 1,
-          "clearance": 5e-05
+          "span": 8
         },
         {
-          "method": 2,
-          "clearance": 5e-05
+          "span": 16
         },
         {
-          "method": 2,
-          "clearance": 0.0001
+          "span": 24
+        },
+        {
+          "span": 32
         }
       ],
-      "batchSize": 3,
-      "minImprovement": 0.05,
+      "batchSize": 4,
+      "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
   ]
