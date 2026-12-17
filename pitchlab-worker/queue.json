@@ -4,7 +4,7 @@
   "id":"synthetic-terminal-positive-force-slew",
   "adapter":"adapters/terminal-slew.cjs",
   "evidence":"Synthetic P07/P08/P09 controller study: bound the positive longitudinal force rise against the previous resolved force using a fixed drive cap and recovery gain, leaving negative acceleration unchanged before friction projection. New generated fixtures use different timebases, entry speeds, overshoots and support-transfer windows. No observed data or private implementation. Verify peak braking, peak/RMS proxy yaw, drive and terminal state guards on every fixture.",
-  "baseline":{},
+  "baseline":{"driveSlew":1000},
   "training":[
    {"id":"rising-drive","samples":241,"duration":0.67,"distance":0.43,"entrySpeed":1.0,"overshoot":0.012,"lateralArm":0.18,"transferStart":0.55,"transferEnd":0.90,"mu":0.67},
    {"id":"short-step","samples":201,"duration":0.58,"distance":0.36,"entrySpeed":0.93,"overshoot":0.010,"lateralArm":0.20,"transferStart":0.63,"transferEnd":0.93,"mu":0.71},
