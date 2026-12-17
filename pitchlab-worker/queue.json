@@ -1,20 +1,20 @@
 {
  "schema":1,
  "tasks":[{
-  "id":"synthetic-terminal-follower-drive-limit",
-  "adapter":"adapters/terminal-follower.cjs",
-  "evidence":"Independent artificial P07/P08/P09 terminal follower, one horizontal dimension with fixed normal force and synthetic load transfer. Includes a positive acceleration transient in the prescribed reference and terminal tracking taper. Compare direct forward acceleration limiting with varied feedback gain, keeping the same contact friction, reverse-motion, terminal tracking, peak braking and yaw constraints. No private source code, observations or empirical parameters.",
-  "baseline":{"driveCap":100,"recoveryGain":16},
+  "id":"synthetic-terminal-positive-force-slew",
+  "adapter":"adapters/terminal-slew.cjs",
+  "evidence":"Synthetic P07/P08/P09 controller study: bound the positive longitudinal force rise against the previous resolved force using a fixed drive cap and recovery gain, leaving negative acceleration unchanged before friction projection. New generated fixtures use different timebases, entry speeds, overshoots and support-transfer windows. No observed data or private implementation. Verify peak braking, peak/RMS proxy yaw, drive and terminal state guards on every fixture.",
+  "baseline":{},
   "training":[
-   {"id":"early-kick","samples":211,"duration":0.59,"distance":0.38,"entrySpeed":0.96,"overshoot":0.008,"lateralArm":0.18,"transferStart":0.60,"transferEnd":0.94,"mu":0.72},
-   {"id":"short-recovery","samples":179,"duration":0.49,"distance":0.32,"entrySpeed":0.93,"overshoot":0.009,"lateralArm":0.21,"transferStart":0.57,"transferEnd":0.91,"mu":0.7},
-   {"id":"long-recovery","samples":257,"duration":0.72,"distance":0.48,"entrySpeed":1.06,"overshoot":0.006,"lateralArm":0.14,"transferStart":0.65,"transferEnd":0.97,"mu":0.66}
+   {"id":"rising-drive","samples":241,"duration":0.67,"distance":0.43,"entrySpeed":1.0,"overshoot":0.012,"lateralArm":0.18,"transferStart":0.55,"transferEnd":0.90,"mu":0.67},
+   {"id":"short-step","samples":201,"duration":0.58,"distance":0.36,"entrySpeed":0.93,"overshoot":0.010,"lateralArm":0.20,"transferStart":0.63,"transferEnd":0.93,"mu":0.71},
+   {"id":"late-transfer","samples":281,"duration":0.71,"distance":0.49,"entrySpeed":0.96,"overshoot":0.014,"lateralArm":0.17,"transferStart":0.67,"transferEnd":0.94,"mu":0.64}
   ],
   "holdout":[
-   {"id":"lower-friction","samples":237,"duration":0.65,"distance":0.42,"entrySpeed":0.91,"overshoot":0.007,"lateralArm":0.22,"transferStart":0.62,"transferEnd":0.96,"mu":0.49},
-   {"id":"earlier-transfer","samples":197,"duration":0.54,"distance":0.35,"entrySpeed":0.88,"overshoot":0.008,"lateralArm":0.15,"transferStart":0.48,"transferEnd":0.88,"mu":0.73}
+   {"id":"slow-turf","samples":227,"duration":0.63,"distance":0.41,"entrySpeed":0.87,"overshoot":0.011,"lateralArm":0.22,"transferStart":0.55,"transferEnd":0.89,"mu":0.51},
+   {"id":"early-transfer","samples":267,"duration":0.72,"distance":0.49,"entrySpeed":1.04,"overshoot":0.013,"lateralArm":0.15,"transferStart":0.46,"transferEnd":0.85,"mu":0.69}
   ],
-  "candidates":[{"driveCap":1.8},{"driveCap":2.4},{"driveCap":3.0},{"driveCap":2.4,"recoveryGain":12},{"driveCap":2.4,"recoveryGain":20}],
-  "batchSize":5,"minImprovement":0.2,"maxHoldoutRegression":0
+  "candidates":[{"driveSlew":40},{"driveSlew":80},{"driveSlew":120},{"driveSlew":180},{"driveSlew":240}],
+  "batchSize":5,"minImprovement":5,"maxHoldoutRegression":0
  }]
 }
