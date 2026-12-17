@@ -2,74 +2,152 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-double-support-load-transfer",
-      "adapter": "adapters/double-support-load.cjs",
-      "evidence": "P08/P09 generated normalized total and bilateral forces on a unit support segment. Compare normalized pressure-position RMS under nonnegative forces, unchanged first and last support and no increase in peak vertical force change per sample. No human or Sites data. Per-foot force directions and measured torque are outside this experiment.",
+      "id": "synthetic-airborne-segment-floor-clearance",
+      "adapter": "adapters/airborne-floor-bound.cjs",
+      "evidence": "P06/P07 synthetic cubic heel/toe height (mm over normalized time), analytical cubic extrema as reference. A positive-curvature chord-deficit bound is compared with subdivisions. Guard no accepted interval below a synthetic margin and no lower-bound overestimate. This certifies the generated cubic, not a ball, human motion, or the in-game interpolation.",
       "baseline": {
-        "passes": 0
+        "subdivisions": 1
       },
       "training": [
         {
-          "id": "short",
-          "samples": 12,
-          "pulse": 0.12,
-          "phase": 0.6,
-          "shift": 0.28
+          "id": "low",
+          "curves": [
+            [
+              0.14,
+              -0.61,
+              1.5,
+              -0.42
+            ],
+            [
+              0.1,
+              -0.13,
+              0,
+              0.44
+            ],
+            [
+              0.25,
+              -1.4,
+              1.4,
+              0
+            ]
+          ],
+          "margin": 0.03
         },
         {
-          "id": "offset",
-          "samples": 19,
-          "pulse": 0.18,
-          "phase": 1.3,
-          "shift": -0.42
+          "id": "flat",
+          "curves": [
+            [
+              0.25,
+              -0.8,
+              1.2,
+              0
+            ],
+            [
+              0.08,
+              0.05,
+              -0.05,
+              0
+            ],
+            [
+              0.6,
+              -2.1,
+              2.4,
+              -0.2
+            ]
+          ],
+          "margin": 0.06
         },
         {
-          "id": "medium",
-          "samples": 32,
-          "pulse": 0.1,
-          "phase": 0.2,
-          "shift": 0.35
+          "id": "raised",
+          "curves": [
+            [
+              0.8,
+              -0.9,
+              1.6,
+              0
+            ],
+            [
+              0.11,
+              -0.45,
+              0.85,
+              -0.18
+            ],
+            [
+              1.1,
+              0.34,
+              -0.8,
+              0.4
+            ]
+          ],
+          "margin": 0.03
         }
       ],
       "holdout": [
         {
-          "id": "brief",
-          "samples": 9,
-          "pulse": 0.2,
-          "phase": 0.9,
-          "shift": -0.3
+          "id": "small",
+          "curves": [
+            [
+              0.2,
+              -0.9,
+              2.1,
+              -0.4
+            ],
+            [
+              0.08,
+              -0.11,
+              0,
+              0.68
+            ],
+            [
+              1.05,
+              -4.1,
+              3.2,
+              0.7
+            ]
+          ],
+          "margin": 0.035
         },
         {
-          "id": "long",
-          "samples": 46,
-          "pulse": 0.11,
-          "phase": 1.5,
-          "shift": 0.38
-        },
-        {
-          "id": "neutral",
-          "samples": 25,
-          "pulse": 0.27,
-          "phase": 0.4,
-          "shift": 0.0
+          "id": "late",
+          "curves": [
+            [
+              1.12,
+              -2.5,
+              1.2,
+              0.5
+            ],
+            [
+              0.54,
+              -2.1,
+              2.1,
+              0.15
+            ],
+            [
+              0.21,
+              -0.9,
+              1.6,
+              -0.42
+            ]
+          ],
+          "margin": 0.04
         }
       ],
       "candidates": [
         {
-          "passes": 1
+          "subdivisions": 2
         },
         {
-          "passes": 2
+          "subdivisions": 4
         },
         {
-          "passes": 4
+          "subdivisions": 8
         },
         {
-          "passes": 8
+          "subdivisions": 16
         }
       ],
       "batchSize": 4,
-      "minImprovement": 0.002,
+      "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
   ]
