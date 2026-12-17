@@ -16,3 +16,18 @@ test('reference passes and preserves independent hard guards', () => {
   assert.deepEqual(a, evaluate({}, fixture));
   assert.throws(() => evaluate({driveSlew:-1}, fixture), RangeError);
 });
+test('runner accepts numeric baseline and evaluates a complete batch', () => {
+  const {batch, validateTask} = require('./run.cjs');
+  const task = {
+    id: 'terminal-slew-runner-test', adapter: 'adapters/terminal-slew.cjs',
+    evidence: 'Generated tests with distinct pace and timebase',
+    baseline: {driveSlew:1000}, candidates: [{driveSlew:120}],
+    training: [{...fixture, id:'rise-test'}],
+    holdout: [{...fixture, id:'rise-test-held', samples:213, duration:.64}],
+    batchSize: 1, minImprovement: 5, maxHoldoutRegression: 0,
+  };
+  validateTask(task);
+  const result = batch(task, {evaluate});
+  assert.equal(result.trials.length, 1);
+  assert.equal(result.next, null);
+});
