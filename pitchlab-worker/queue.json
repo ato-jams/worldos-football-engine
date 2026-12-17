@@ -2,142 +2,74 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-leg-reach-height-envelope",
-      "adapter": "adapters/reach-height-envelope.cjs",
-      "evidence": "P05/P06 wholly generated sagittal hip/ankle separations (m), time (s); no private data. Compare raw height correction and smoothed upper bounds. Guard reach, zero boundary displacement/velocity, and generated height budget. Loss is peak correction acceleration (m/s^2) plus weighted integral of lowering (weight 30 s^-3); numerical proxy, not human biomechanics. Full body dynamics and shoe/ball interaction unmodeled.",
+      "id": "synthetic-double-support-load-transfer",
+      "adapter": "adapters/double-support-load.cjs",
+      "evidence": "P08/P09 generated normalized total and bilateral forces on a unit support segment. Compare normalized pressure-position RMS under nonnegative forces, unchanged first and last support and no increase in peak vertical force change per sample. No human or Sites data. Per-foot force directions and measured torque are outside this experiment.",
       "baseline": {
-        "span": 0
+        "passes": 0
       },
       "training": [
         {
-          "id": "single",
-          "hz": 400,
-          "samples": 360,
-          "reach": 0.92,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 170,
-              "width": 46,
-              "excursion": 0.11,
-              "base": 0.33,
-              "vertical": 0.82
-            }
-          ]
+          "id": "short",
+          "samples": 12,
+          "pulse": 0.12,
+          "phase": 0.6,
+          "shift": 0.28
         },
         {
-          "id": "double",
-          "hz": 480,
-          "samples": 440,
-          "reach": 0.95,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 160,
-              "width": 38,
-              "excursion": 0.17,
-              "base": 0.28,
-              "vertical": 0.85
-            },
-            {
-              "center": 262,
-              "width": 58,
-              "excursion": 0.13,
-              "base": 0.31,
-              "vertical": 0.85
-            }
-          ]
+          "id": "offset",
+          "samples": 19,
+          "pulse": 0.18,
+          "phase": 1.3,
+          "shift": -0.42
         },
         {
-          "id": "shallow",
-          "hz": 360,
-          "samples": 360,
-          "reach": 0.88,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 170,
-              "width": 55,
-              "excursion": 0.1,
-              "base": 0.29,
-              "vertical": 0.8
-            }
-          ]
+          "id": "medium",
+          "samples": 32,
+          "pulse": 0.1,
+          "phase": 0.2,
+          "shift": 0.35
         }
       ],
       "holdout": [
         {
-          "id": "offset",
-          "hz": 520,
-          "samples": 440,
-          "reach": 0.91,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 181,
-              "width": 42,
-              "excursion": 0.11,
-              "base": 0.33,
-              "vertical": 0.81
-            },
-            {
-              "center": 235,
-              "width": 54,
-              "excursion": 0.12,
-              "base": 0.3,
-              "vertical": 0.81
-            }
-          ]
+          "id": "brief",
+          "samples": 9,
+          "pulse": 0.2,
+          "phase": 0.9,
+          "shift": -0.3
         },
         {
-          "id": "extended",
-          "hz": 300,
-          "samples": 460,
-          "reach": 0.97,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 220,
-              "width": 87,
-              "excursion": 0.12,
-              "base": 0.32,
-              "vertical": 0.88
-            }
-          ]
+          "id": "long",
+          "samples": 46,
+          "pulse": 0.11,
+          "phase": 1.5,
+          "shift": 0.38
         },
         {
-          "id": "lower",
-          "hz": 450,
-          "samples": 380,
-          "reach": 0.87,
-          "dropBudget": 0.06,
-          "windows": [
-            {
-              "center": 180,
-              "width": 45,
-              "excursion": 0.1,
-              "base": 0.3,
-              "vertical": 0.78
-            }
-          ]
+          "id": "neutral",
+          "samples": 25,
+          "pulse": 0.27,
+          "phase": 0.4,
+          "shift": 0.0
         }
       ],
       "candidates": [
         {
-          "span": 8
+          "passes": 1
         },
         {
-          "span": 16
+          "passes": 2
         },
         {
-          "span": 24
+          "passes": 4
         },
         {
-          "span": 32
+          "passes": 8
         }
       ],
       "batchSize": 4,
-      "minImprovement": 0.01,
+      "minImprovement": 0.002,
       "maxHoldoutRegression": 0
     }
   ]
