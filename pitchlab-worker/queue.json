@@ -2,78 +2,255 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "support-release-translational-jerk-ramp",
-      "adapter": "adapters/support-launch-ramp.cjs",
-      "evidence": "Synthetic 480 Hz one-dimensional unloaded swing; P06–P07 motivation from Sites v0.97. Independent linear vs cosine acceleration ramps with fixed interval, travel and rest boundaries. RMS jerk; hard guards monotone travel, endpoints and synthetic speed/acceleration caps. No measured or private inputs. Adapter SHA-256 4f946f9063d7bd7bc78c16ef37c8301fb2b63865df2029e86f6d988007b2c670.",
+      "id": "swept-release-gap-curvature-envelope",
+      "adapter": "adapters/swept-release-gap.cjs",
+      "evidence": "Synthetic signed gap of a shoe and a ball over a single time step. All endpoints and gap curvatures are invented; curvature uses m/s^2, time s, gap m. Compare a 1 mm endpoint gate with curvature bounds; loss is the fraction of truly separated intervals unnecessarily locked. Accepting any interval with zero or negative analytic minimum fails a hard guard. The curvature bound is given separately and requires real model validation before use in a game.",
       "baseline": {
-        "ramp": 0.045,
-        "cosine": 0
+        "method": 0,
+        "clearance": 0.001
       },
       "training": [
         {
-          "id": "train-0",
-          "samples": 68,
-          "distance": 0.23,
-          "maxSpeed": 5,
-          "maxAcceleration": 130
+          "id": "train-asymmetric",
+          "seconds": 0.0020833333333333333,
+          "bound": 480,
+          "intervals": [
+            [
+              0.00016,
+              0.00095,
+              250
+            ],
+            [
+              0.00011999999999999999,
+              0.00014000000000000001,
+              460
+            ],
+            [
+              0.00041999999999999996,
+              0.00065,
+              200
+            ],
+            [
+              0.0001,
+              0.00155,
+              -280
+            ],
+            [
+              0.0004,
+              0.00039,
+              0
+            ],
+            [
+              0.0013,
+              0.0017,
+              100
+            ]
+          ]
         },
         {
-          "id": "train-1",
-          "samples": 77,
-          "distance": 0.33,
-          "maxSpeed": 5.5,
-          "maxAcceleration": 140
+          "id": "train-opening",
+          "seconds": 0.0025,
+          "bound": 620,
+          "intervals": [
+            [
+              0.00013000000000000002,
+              0.0012900000000000001,
+              460
+            ],
+            [
+              0.00020999999999999998,
+              0.00019,
+              600
+            ],
+            [
+              0.00063,
+              0.00078,
+              480
+            ],
+            [
+              -4e-05,
+              0.0008,
+              400
+            ],
+            [
+              0.00067,
+              0.00031,
+              -500
+            ],
+            [
+              0.00124,
+              0.0011799999999999998,
+              -50
+            ]
+          ]
         },
         {
-          "id": "train-2",
-          "samples": 89,
-          "distance": 0.44,
-          "maxSpeed": 6,
-          "maxAcceleration": 155
+          "id": "train-closing",
+          "seconds": 0.0016666666666666668,
+          "bound": 360,
+          "intervals": [
+            [
+              0.00095,
+              0.00013000000000000002,
+              310
+            ],
+            [
+              8e-05,
+              8e-05,
+              359
+            ],
+            [
+              0.00025,
+              0.00039,
+              -220
+            ],
+            [
+              0.00038,
+              0.00022,
+              340
+            ],
+            [
+              0.0016,
+              0.00111,
+              -80
+            ],
+            [
+              0.00011,
+              0.00031,
+              120
+            ]
+          ]
         }
       ],
       "holdout": [
         {
-          "id": "holdout-0",
-          "samples": 61,
-          "distance": 0.21,
-          "maxSpeed": 5.2,
-          "maxAcceleration": 145
+          "id": "holdout-steep-slope",
+          "seconds": 0.0019230769230769232,
+          "bound": 760,
+          "intervals": [
+            [
+              7.9e-05,
+              0.00121,
+              710
+            ],
+            [
+              0.00016,
+              0.00020999999999999998,
+              750
+            ],
+            [
+              0.0005600000000000001,
+              0.00047,
+              620
+            ],
+            [
+              0.00037,
+              0.00078,
+              -730
+            ],
+            [
+              0.00134,
+              0.00121,
+              700
+            ],
+            [
+              0.0004,
+              -1.2e-05,
+              60
+            ]
+          ]
         },
         {
-          "id": "holdout-1",
-          "samples": 83,
-          "distance": 0.38,
-          "maxSpeed": 6,
-          "maxAcceleration": 145
+          "id": "holdout-flat-slope",
+          "seconds": 0.002197802197802198,
+          "bound": 510,
+          "intervals": [
+            [
+              0.00023,
+              0.00025,
+              490
+            ],
+            [
+              0.00055,
+              0.00057,
+              -330
+            ],
+            [
+              5e-05,
+              8e-05,
+              490
+            ],
+            [
+              0.00079,
+              0.0007700000000000001,
+              130
+            ],
+            [
+              0.00121,
+              0.00128,
+              -500
+            ],
+            [
+              8e-05,
+              0.0005200000000000001,
+              210
+            ]
+          ]
         },
         {
-          "id": "holdout-2",
-          "samples": 96,
-          "distance": 0.52,
-          "maxSpeed": 6.4,
-          "maxAcceleration": 155
+          "id": "holdout-late-closure",
+          "seconds": 0.0025974025974025974,
+          "bound": 680,
+          "intervals": [
+            [
+              0.00108,
+              0.00014000000000000001,
+              566
+            ],
+            [
+              0.00013000000000000002,
+              0.00026000000000000003,
+              660
+            ],
+            [
+              0.00051,
+              0.00062,
+              610
+            ],
+            [
+              0.0011899999999999999,
+              0.0014199999999999998,
+              530
+            ],
+            [
+              2.9999999999999997e-05,
+              5e-05,
+              -590
+            ],
+            [
+              0.00087,
+              0.0005899999999999999,
+              650
+            ]
+          ]
         }
       ],
       "candidates": [
         {
-          "cosine": 1
+          "method": 1,
+          "clearance": 5e-05
         },
         {
-          "cosine": 1,
-          "ramp": 0.075
+          "method": 2,
+          "clearance": 5e-05
         },
         {
-          "cosine": 1,
-          "ramp": 0.1
-        },
-        {
-          "cosine": 0,
-          "ramp": 0.1
+          "method": 2,
+          "clearance": 0.0001
         }
       ],
-      "batchSize": 4,
-      "minImprovement": 1,
+      "batchSize": 3,
+      "minImprovement": 0.05,
       "maxHoldoutRegression": 0
     }
   ]
