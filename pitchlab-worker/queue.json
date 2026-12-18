@@ -1,108 +1,28 @@
 {
   "schema": 1,
-  "tasks": [
-    {
-      "id": "synthetic-terminal-contact-timing-with-swing-guard",
-      "adapter": "adapters/terminal-plant-timing.cjs",
-      "evidence": "P05/P06/P08/P09. Artificial fixed-endpoint swing and prescribed load transfer. Integration target PitchLab v1.09. Identical brake force and transfer curve, early contact only when swing acceleration, nominal yaw and traction guards hold. No observed body data or internal assets.",
-      "baseline": {
-        "leadTicks": 0,
-        "rampFraction": 0
-      },
-      "training": [
-        {
-          "id": "syn-short",
-          "swingTicks": 102,
-          "frames": 212,
-          "dt": 0.0020833333333333333,
-          "travel": 0.39,
-          "mass": 66,
-          "mu": 0.72,
-          "braking": 245,
-          "transferTicks": 66,
-          "leftY": 0.205,
-          "rightY": -0.17
-        },
-        {
-          "id": "syn-mid",
-          "swingTicks": 123,
-          "frames": 233,
-          "dt": 0.0020833333333333333,
-          "travel": 0.46,
-          "mass": 77,
-          "mu": 0.76,
-          "braking": 267,
-          "transferTicks": 76,
-          "leftY": 0.225,
-          "rightY": -0.16
-        },
-        {
-          "id": "syn-long",
-          "swingTicks": 142,
-          "frames": 252,
-          "dt": 0.0020833333333333333,
-          "travel": 0.52,
-          "mass": 84,
-          "mu": 0.68,
-          "braking": 284,
-          "transferTicks": 83,
-          "leftY": 0.25,
-          "rightY": -0.19
-        }
-      ],
-      "holdout": [
-        {
-          "id": "hold-short",
-          "swingTicks": 111,
-          "frames": 221,
-          "dt": 0.0020833333333333333,
-          "travel": 0.4,
-          "mass": 71,
-          "mu": 0.69,
-          "braking": 255,
-          "transferTicks": 71,
-          "leftY": 0.214,
-          "rightY": -0.14
-        },
-        {
-          "id": "hold-long",
-          "swingTicks": 134,
-          "frames": 244,
-          "dt": 0.0020833333333333333,
-          "travel": 0.51,
-          "mass": 88,
-          "mu": 0.73,
-          "braking": 290,
-          "transferTicks": 80,
-          "leftY": 0.246,
-          "rightY": -0.18
-        }
-      ],
-      "candidates": [
-        {
-          "leadTicks": 4,
-          "rampFraction": 0.07
-        },
-        {
-          "leadTicks": 8,
-          "rampFraction": 0.07
-        },
-        {
-          "leadTicks": 12,
-          "rampFraction": 0.07
-        },
-        {
-          "leadTicks": 16,
-          "rampFraction": 0.07
-        },
-        {
-          "leadTicks": 24,
-          "rampFraction": 0.07
-        }
-      ],
-      "batchSize": 5,
-      "minImprovement": 0.01,
-      "maxHoldoutRegression": 0
-    }
-  ]
+  "tasks": [{
+    "id": "synthetic-unilateral-support-release-local-force",
+    "adapter": "adapters/support-release.cjs",
+    "evidence": "P07/P08/P09. Artificial support-only force sequences, with prescribed normal load and lateral traction. Relative to PitchLab v1.10, compare force-domain localization instead of filtering the planned pelvis trajectory. Check impulse, displacement, fixed joins, traction and nominal yaw. No observations or private code.",
+    "baseline": {"width": 0, "penalty": 0},
+    "training": [
+      {"id":"syn-early","mass":70,"mu":0.74,"drive":162,"brake":124,"left":13,"right":11,"frictionSlope":0.16,"arm":0.18},
+      {"id":"syn-heavy","mass":85,"mu":0.68,"drive":200,"brake":150,"left":16,"right":13,"frictionSlope":-0.07,"arm":0.23},
+      {"id":"syn-short","mass":64,"mu":0.66,"drive":177,"brake":107,"left":9,"right":7,"frictionSlope":0.14,"arm":0.13}
+    ],
+    "holdout": [
+      {"id":"hold-long","mass":79,"mu":0.71,"drive":191,"brake":141,"left":21,"right":16,"frictionSlope":0.09,"arm":0.19},
+      {"id":"hold-low-grip","mass":71,"mu":0.56,"drive":155,"brake":133,"left":11,"right":8,"frictionSlope":-0.11,"arm":0.28}
+    ],
+    "candidates": [
+      {"width":4,"penalty":0.15},
+      {"width":6,"penalty":0.15},
+      {"width":8,"penalty":0.15},
+      {"width":10,"penalty":0.15},
+      {"width":8,"penalty":0.55}
+    ],
+    "batchSize":5,
+    "minImprovement":100,
+    "maxHoldoutRegression":0
+  }]
 }
