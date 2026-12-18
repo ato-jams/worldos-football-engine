@@ -2,127 +2,121 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-terminal-stance-gap-and-motion",
-      "adapter": "adapters/support-stance-gap.cjs",
-      "evidence": "P05/P07/P08. Artificial late-swing paths with distinct clearance troughs. Compare anchor narrowing while preserving post-release gap and rigid translation derivative limits. Related to v1.11 terminal stance investigation; no Sites code, source coordinates, or observed calibration.",
+      "id": "synthetic-free-swing-clearance-fixed-plant",
+      "adapter": "adapters/free-swing-clearance.cjs",
+      "evidence": "Artificial P05/P07/P08/P09 late swing fixtures, related to the PitchLab v1.13 fixed-plant clearance design. Geometry, profiles, thresholds and trajectory coefficients are independent synthetic values. No empirical calibration or private Sites material. Compare compact offsets with fixed plant anchors; limits apply to synthetic assays only.",
       "baseline": {
-        "width": 0,
-        "window": 16,
-        "bias": 0
+        "start": 4,
+        "tail": 4,
+        "lateral": 0,
+        "vertical": 0
       },
       "training": [
         {
           "id": "medium",
-          "span": 56,
-          "gapBase": 0.0025,
-          "gapGrowth": 0.08,
-          "lateral": 0.055,
-          "forward": -0.06,
-          "brake": 181,
-          "lever": 0.19,
-          "speed": 2.7,
-          "accel": 115,
-          "jerk": 9500
+          "steps": 62,
+          "trough": 34,
+          "overlap": 0.00031,
+          "normalAngle": -0.22,
+          "floor": 0,
+          "drift": 0.009,
+          "curvature": 3.2e-05
         },
         {
-          "id": "close",
-          "span": 49,
-          "gapBase": 0.0017,
-          "gapGrowth": 0.07,
-          "lateral": 0.06,
-          "forward": -0.07,
-          "brake": 230,
-          "lever": 0.23,
-          "speed": 3.1,
-          "accel": 130,
-          "jerk": 12000
+          "id": "early",
+          "steps": 71,
+          "trough": 25,
+          "overlap": 0.00042,
+          "normalAngle": -0.38,
+          "floor": 0.0002,
+          "drift": 0.013,
+          "curvature": 2.7e-05
         },
         {
-          "id": "short",
-          "span": 46,
-          "gapBase": 0.0029,
-          "gapGrowth": 0.07,
-          "lateral": 0.07,
-          "forward": -0.07,
-          "brake": 155,
-          "lever": 0.25,
-          "speed": 3.3,
-          "accel": 145,
-          "jerk": 12000
+          "id": "late",
+          "steps": 64,
+          "trough": 43,
+          "overlap": 0.00016,
+          "normalAngle": 0.18,
+          "floor": 0.0001,
+          "drift": 0.008,
+          "curvature": 3.4e-05
         }
       ],
       "holdout": [
         {
-          "id": "small-clearance",
-          "span": 53,
-          "gapBase": 0.0015,
-          "gapGrowth": 0.062,
-          "lateral": 0.058,
-          "forward": -0.072,
-          "brake": 235,
-          "lever": 0.25,
-          "speed": 3.2,
-          "accel": 135,
-          "jerk": 11000
+          "id": "late-shallow",
+          "steps": 73,
+          "trough": 46,
+          "overlap": 0.00028,
+          "normalAngle": -0.19,
+          "floor": 0,
+          "drift": 0.0095,
+          "curvature": 2.4e-05
         },
         {
-          "id": "fast",
-          "span": 45,
-          "gapBase": 0.0022,
-          "gapGrowth": 0.087,
-          "lateral": 0.065,
-          "forward": -0.067,
-          "brake": 225,
-          "lever": 0.215,
-          "speed": 3.4,
-          "accel": 150,
-          "jerk": 11000
+          "id": "early-tilted",
+          "steps": 68,
+          "trough": 26,
+          "overlap": 0.00035,
+          "normalAngle": 0.32,
+          "floor": 0,
+          "drift": 0.011,
+          "curvature": 2.6e-05
         }
       ],
       "candidates": [
         {
-          "width": 0.001,
-          "window": 11,
-          "bias": 0
+          "lateral": 0.00035,
+          "vertical": 0,
+          "start": 4,
+          "tail": 4
         },
         {
-          "width": 0.0015,
-          "window": 13,
-          "bias": 0
+          "lateral": 0.00065,
+          "vertical": 0,
+          "start": 4,
+          "tail": 4
         },
         {
-          "width": 0.002,
-          "window": 13,
-          "bias": 0
+          "lateral": 0.0007,
+          "vertical": -0.0002,
+          "start": 4,
+          "tail": 4
         },
         {
-          "width": 0.002,
-          "window": 17,
-          "bias": 0
+          "lateral": 0.00075,
+          "vertical": 0.00015,
+          "start": 4,
+          "tail": 4
         },
         {
-          "width": 0.002,
-          "window": 13,
-          "bias": 5
+          "lateral": 0.001,
+          "vertical": 0,
+          "start": 5,
+          "tail": 5
         },
         {
-          "width": 0.003,
-          "window": 15,
-          "bias": -5
+          "lateral": 0.001,
+          "vertical": -0.0004,
+          "start": 8,
+          "tail": 5
         },
         {
-          "width": 0.009,
-          "window": 17,
-          "bias": 0
+          "lateral": 0.0007,
+          "vertical": 0,
+          "start": 10,
+          "tail": 10
         },
         {
-          "width": 0.003,
-          "window": 6,
-          "bias": 0
+          "lateral": 0.004,
+          "vertical": 0.0004,
+          "start": 9,
+          "tail": 9
         }
       ],
       "batchSize": 8,
-      "minImprovement": 0.05,
+      "minImprovement": 0.0001,
       "maxHoldoutRegression": 0
     }
   ]
