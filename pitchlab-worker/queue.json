@@ -2,99 +2,189 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-linear-pitch-floor-interval",
-      "adapter": "adapters/pitched-floor-interval.cjs",
-      "evidence": "P05/P07/P08 synthetic independent rigid segment: linear vertical translation and pitch, exact derivative extrema vs conservative sine-curvature and monotonic derivative bounds. Metres and radians. No private data or Site geometry.",
+      "id": "synthetic-single-hinge-contact-impulse",
+      "adapter": "adapters/hinge-contact-impulse.cjs",
+      "evidence": "P08 standalone analytic unit-wrench check for a synthetic single rotational degree of freedom. No private geometry, human calibration, archive observations or Sites code.",
       "baseline": {
-        "mode": 0,
-        "segments": 1
+        "mode": 0
       },
       "training": [
         {
-          "id": "rising-tip",
-          "z0": 0.001,
-          "z1": 0.08,
-          "a0": 0,
-          "a1": 0.65,
-          "endpoints": [
-            -0.11,
-            0.07
+          "id": "sagittal-free",
+          "arm": [
+            0.12,
+            0,
+            -0.31
           ],
-          "margin": 0
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "load": 0,
+          "inertia": 1.4,
+          "masses": [
+            50,
+            65
+          ],
+          "closingSpeed": 2.7
         },
         {
-          "id": "crossing",
-          "z0": 0,
-          "z1": 0.05753106463250436,
-          "a0": 0,
-          "a1": 0.5,
-          "endpoints": [
-            -0.12,
-            0.08
+          "id": "oblique-free",
+          "arm": [
+            0.08,
+            0.15,
+            -0.26
           ],
-          "margin": 0
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            -0.8,
+            0.6,
+            0
+          ],
+          "load": 0,
+          "inertia": 1.8,
+          "masses": [
+            85,
+            53
+          ],
+          "closingSpeed": 4.1
         },
         {
-          "id": "falling",
-          "z0": 0.08,
-          "z1": 0.002,
-          "a0": -0.6,
-          "a1": 0,
-          "endpoints": [
-            -0.09,
-            0.12
+          "id": "partly-loaded",
+          "arm": [
+            0.14,
+            0.04,
+            -0.23
           ],
-          "margin": 0
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            -0.6,
+            0.8,
+            0
+          ],
+          "load": 0.45,
+          "inertia": 0.9,
+          "masses": [
+            44,
+            68
+          ],
+          "closingSpeed": 2.3
         }
       ],
       "holdout": [
         {
-          "id": "sign-change",
-          "z0": 0.06,
-          "z1": 0.06,
-          "a0": -0.4,
-          "a1": 0.4,
-          "endpoints": [
-            -0.09,
-            0.12
+          "id": "fully-held",
+          "arm": [
+            0.18,
+            0.3,
+            -0.29
           ],
-          "margin": 0
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "load": 1,
+          "inertia": 1.4,
+          "masses": [
+            77,
+            50
+          ],
+          "closingSpeed": 3.8
         },
         {
-          "id": "flat",
-          "z0": 0,
-          "z1": 0,
-          "a0": 0,
-          "a1": 0,
-          "endpoints": [
-            -0.07,
-            0.09
+          "id": "axis-parallel-to-normal",
+          "arm": [
+            0.06,
+            -0.22,
+            -0.19
           ],
-          "margin": 0
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "load": 0,
+          "inertia": 0.3,
+          "masses": [
+            31,
+            65
+          ],
+          "closingSpeed": 1.2
         },
         {
-          "id": "tight-descent",
-          "z0": 0.055,
-          "z1": 0.01,
-          "a0": 0.5,
-          "a1": 0.05,
-          "endpoints": [
-            -0.1,
-            0.08
+          "id": "diagonal-axis",
+          "arm": [
+            0.36,
+            -0.17,
+            -0.4
           ],
-          "margin": 0
+          "axis": [
+            0.6,
+            0.8,
+            0
+          ],
+          "normal": [
+            0.8,
+            -0.6,
+            0
+          ],
+          "load": 0.15,
+          "inertia": 3,
+          "masses": [
+            59,
+            95
+          ],
+          "closingSpeed": 6
         },
         {
-          "id": "collision",
-          "z0": 0.014,
-          "z1": 0.01,
-          "a0": 0.3,
-          "a1": 0.1,
-          "endpoints": [
-            -0.08,
-            0.13
+          "id": "opposite-approach",
+          "arm": [
+            -0.03,
+            -0.28,
+            -0.16
           ],
-          "margin": 0
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "load": 0.63,
+          "inertia": 2.1,
+          "masses": [
+            90,
+            33
+          ],
+          "closingSpeed": 1.3
         }
       ],
       "candidates": [
@@ -103,23 +193,11 @@
         },
         {
           "mode": 2
-        },
-        {
-          "mode": 1,
-          "segments": 4
-        },
-        {
-          "mode": 2,
-          "segments": 4
-        },
-        {
-          "mode": 2,
-          "segments": 16
         }
       ],
-      "batchSize": 5,
+      "batchSize": 2,
       "minImprovement": 1e-06,
-      "maxHoldoutRegression": 0.0004
+      "maxHoldoutRegression": 0
     }
   ]
 }
