@@ -2,118 +2,186 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-paired-rotation-relative-sweep",
-      "adapter": "adapters/paired-rotation-sweep.cjs",
-      "evidence": "Synthetic coaxial rotating spherical endpoints, with known exact relative minimum. P05/P07/P08 independent test for two moving geometry elements in follow-up to v1.14; different from fixed-axis single moving tip. Illustrative, no Site source or observed inputs.",
+      "id": "synthetic-anisotropic-swept-clearance-reserve",
+      "adapter": "adapters/box-uncertainty-sweep.cjs",
+      "evidence": "Synthetic straight relative sweep with anisotropic position bounds and exact piecewise quadratic minimum. P05/P07/P08 numeric reserve check. Metres, generated training and independent holdouts. No athlete data or Site inputs.",
       "baseline": {
-        "depth": 3,
+        "depth": 4,
         "mode": 0
       },
       "training": [
         {
-          "id": "corotating",
-          "r1": 0.11,
-          "r2": 0.18,
-          "w1": 0.52,
-          "w2": 0.49,
-          "nearest": 0.41,
-          "vz": 0.001,
-          "radii": 0.0699
+          "id": "lateral-face",
+          "from": [
+            -0.09,
+            0.0255,
+            0
+          ],
+          "delta": [
+            0.18,
+            0,
+            0
+          ],
+          "bounds": [
+            0.009,
+            0.002,
+            0.006
+          ],
+          "radius": 0.023,
+          "reserve": 0.0003
         },
         {
-          "id": "counterrotate",
-          "r1": 0.08,
-          "r2": 0.14,
-          "w1": 0.25,
-          "w2": -0.8,
-          "nearest": 0.77,
-          "vz": 0.02,
-          "radii": 0.0598
+          "id": "oblique-face",
+          "from": [
+            0.13,
+            0,
+            0
+          ],
+          "delta": [
+            -0.1,
+            0.2,
+            0
+          ],
+          "bounds": [
+            0.01,
+            0.01,
+            0.001
+          ],
+          "radius": 0.103,
+          "reserve": 0.002
         },
         {
-          "id": "overlap",
-          "r1": 0.09,
-          "r2": 0.15,
-          "w1": 0.67,
-          "w2": 0.6,
-          "nearest": 0.3,
-          "vz": 0.03,
-          "radii": 0.06002
+          "id": "box-entry",
+          "from": [
+            0.03,
+            -0.02,
+            0
+          ],
+          "delta": [
+            -0.095,
+            0.044,
+            0.001
+          ],
+          "bounds": [
+            0.004,
+            0.005,
+            0.006
+          ],
+          "radius": 0.015,
+          "reserve": 0.001
         }
       ],
       "holdout": [
         {
-          "id": "exact-shared",
-          "r1": 0.12,
-          "r2": 0.2,
-          "w1": 1.1,
-          "w2": 1.1,
-          "nearest": 0.86,
-          "vz": 0,
-          "radii": 0.07995
+          "id": "vertical-face",
+          "from": [
+            -0.09,
+            0,
+            0.0401
+          ],
+          "delta": [
+            0.18,
+            0,
+            0
+          ],
+          "bounds": [
+            0.006,
+            0.009,
+            0.003
+          ],
+          "radius": 0.0365,
+          "reserve": 0.0004
         },
         {
-          "id": "narrow-opposite",
-          "r1": 0.11,
-          "r2": 0.15,
-          "w1": 0.7,
-          "w2": -0.7,
-          "nearest": 0.57,
-          "vz": -0.06,
-          "radii": 0.039995
+          "id": "skew-edge",
+          "from": [
+            -0.089,
+            0.022,
+            0.035
+          ],
+          "delta": [
+            0.18,
+            -0.004,
+            0.007
+          ],
+          "bounds": [
+            0.006,
+            0.001,
+            0.006
+          ],
+          "radius": 0.035,
+          "reserve": 0.0005
         },
         {
-          "id": "reverse-overlap",
-          "r1": 0.08,
-          "r2": 0.14,
-          "w1": -0.8,
-          "w2": 0.6,
-          "nearest": 0.09,
-          "vz": -0.02,
-          "radii": 0.06001
+          "id": "below-reserve",
+          "from": [
+            0.025,
+            -0.09,
+            0
+          ],
+          "delta": [
+            0,
+            0.18,
+            0
+          ],
+          "bounds": [
+            0.002,
+            0.005,
+            0.004
+          ],
+          "radius": 0.0228,
+          "reserve": 0.0004
+        },
+        {
+          "id": "stationary",
+          "from": [
+            0.044,
+            0.014,
+            0.008
+          ],
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "bounds": [
+            0.004,
+            0.004,
+            0.003
+          ],
+          "radius": 0.035,
+          "reserve": 0.002
         }
       ],
       "candidates": [
         {
-          "depth": 5,
-          "mode": 0
-        },
-        {
-          "depth": 5,
+          "depth": 0,
           "mode": 1
         },
         {
-          "depth": 5,
+          "depth": 0,
           "mode": 2
         },
         {
-          "depth": 9,
-          "mode": 0
-        },
-        {
-          "depth": 9,
+          "depth": 4,
           "mode": 1
         },
         {
-          "depth": 9,
+          "depth": 4,
           "mode": 2
         },
         {
-          "depth": 13,
-          "mode": 0
-        },
-        {
-          "depth": 13,
+          "depth": 8,
           "mode": 1
         },
         {
-          "depth": 13,
+          "depth": 8,
           "mode": 2
         }
       ],
-      "batchSize": 9,
-      "minImprovement": 0.005,
-      "maxHoldoutRegression": 0.005
+      "batchSize": 6,
+      "minImprovement": 1e-06,
+      "maxHoldoutRegression": 0.001
     }
   ]
 }
