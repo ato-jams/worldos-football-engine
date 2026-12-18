@@ -2,106 +2,102 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-terminal-lateral-support-projection",
-      "adapter": "adapters/lateral-support-plan.cjs",
-      "evidence": "Independent synthetic P05/P07/P08/P09 two-axis endpoint-constrained support moment design. A simple shift can increase lateral forces; this new task searches only feasible low-order lateral trajectory changes, keeping per-case lateral force and speed, nominal yaw RMS, traction and endpoint non-regression. Artificial fixtures, not Sites source or human measurement. Integration target PitchLab v1.08; no private data.",
+      "id": "synthetic-terminal-contact-timing-with-swing-guard",
+      "adapter": "adapters/terminal-plant-timing.cjs",
+      "evidence": "P05/P06/P08/P09. Artificial fixed-endpoint swing and prescribed load transfer. Integration target PitchLab v1.09. Identical brake force and transfer curve, early contact only when swing acceleration, nominal yaw and traction guards hold. No observed body data or internal assets.",
       "baseline": {
-        "step": 0
+        "leadTicks": 0,
+        "rampFraction": 0
       },
       "training": [
         {
-          "id": "short",
-          "duration": 0.66,
-          "steps": 241,
-          "mass": 67,
-          "mu": 0.76,
-          "distance": 0.38,
-          "entrySpeed": 1.06,
-          "lateral": 0.044,
-          "entryLateral": 0.12,
-          "plantX": 0.22,
-          "plantY": 0.25,
-          "transfer": 0.69,
-          "overlap": 0.16
-        },
-        {
-          "id": "long",
-          "duration": 0.78,
-          "steps": 317,
-          "mass": 83,
+          "id": "syn-short",
+          "swingTicks": 102,
+          "frames": 212,
+          "dt": 0.0020833333333333333,
+          "travel": 0.39,
+          "mass": 66,
           "mu": 0.72,
-          "distance": 0.48,
-          "entrySpeed": 1.17,
-          "lateral": 0.047,
-          "entryLateral": 0.1,
-          "plantX": 0.27,
-          "plantY": 0.21,
-          "transfer": 0.63,
-          "overlap": 0.24
+          "braking": 245,
+          "transferTicks": 66,
+          "leftY": 0.205,
+          "rightY": -0.17
         },
         {
-          "id": "middle",
-          "duration": 0.71,
-          "steps": 273,
-          "mass": 76,
-          "mu": 0.69,
-          "distance": 0.43,
-          "entrySpeed": 1.12,
-          "lateral": 0.052,
-          "entryLateral": 0.13,
-          "plantX": 0.23,
-          "plantY": 0.24,
-          "transfer": 0.66,
-          "overlap": 0.2
+          "id": "syn-mid",
+          "swingTicks": 123,
+          "frames": 233,
+          "dt": 0.0020833333333333333,
+          "travel": 0.46,
+          "mass": 77,
+          "mu": 0.76,
+          "braking": 267,
+          "transferTicks": 76,
+          "leftY": 0.225,
+          "rightY": -0.16
+        },
+        {
+          "id": "syn-long",
+          "swingTicks": 142,
+          "frames": 252,
+          "dt": 0.0020833333333333333,
+          "travel": 0.52,
+          "mass": 84,
+          "mu": 0.68,
+          "braking": 284,
+          "transferTicks": 83,
+          "leftY": 0.25,
+          "rightY": -0.19
         }
       ],
       "holdout": [
         {
-          "id": "hold-compact",
-          "duration": 0.62,
-          "steps": 257,
-          "mass": 72,
-          "mu": 0.68,
-          "distance": 0.35,
-          "entrySpeed": 1.02,
-          "lateral": 0.038,
-          "entryLateral": 0.11,
-          "plantX": 0.2,
-          "plantY": 0.23,
-          "transfer": 0.73,
-          "overlap": 0.19
+          "id": "hold-short",
+          "swingTicks": 111,
+          "frames": 221,
+          "dt": 0.0020833333333333333,
+          "travel": 0.4,
+          "mass": 71,
+          "mu": 0.69,
+          "braking": 255,
+          "transferTicks": 71,
+          "leftY": 0.214,
+          "rightY": -0.14
         },
         {
           "id": "hold-long",
-          "duration": 0.81,
-          "steps": 347,
+          "swingTicks": 134,
+          "frames": 244,
+          "dt": 0.0020833333333333333,
+          "travel": 0.51,
           "mass": 88,
-          "mu": 0.74,
-          "distance": 0.5,
-          "entrySpeed": 1.21,
-          "lateral": 0.061,
-          "entryLateral": 0.14,
-          "plantX": 0.3,
-          "plantY": 0.22,
-          "transfer": 0.6,
-          "overlap": 0.25
+          "mu": 0.73,
+          "braking": 290,
+          "transferTicks": 80,
+          "leftY": 0.246,
+          "rightY": -0.18
         }
       ],
       "candidates": [
         {
-          "step": 0.0005
+          "leadTicks": 4,
+          "rampFraction": 0.07
         },
         {
-          "step": 0.001
+          "leadTicks": 8,
+          "rampFraction": 0.07
         },
         {
-          "step": 0.002
+          "leadTicks": 12,
+          "rampFraction": 0.07
         },
         {
-          "step": 0.004
+          "leadTicks": 16,
+          "rampFraction": 0.07
         },
         {
-          "step": 0.008
+          "leadTicks": 24,
+          "rampFraction": 0.07
         }
       ],
       "batchSize": 5,
