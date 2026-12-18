@@ -2,108 +2,118 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-rigid-rotation-swept-clearance",
-      "adapter": "adapters/rotating-sweep.cjs",
-      "evidence": "Synthetic rotating spherical tip and moving axial gap. P05/P07/P08 clearance method validation for PitchLab v1.13 follow-up. Independent analytic truth, illustrative geometry and parameter ranges. Neither Sites code nor observed data.",
+      "id": "synthetic-paired-rotation-relative-sweep",
+      "adapter": "adapters/paired-rotation-sweep.cjs",
+      "evidence": "Synthetic coaxial rotating spherical endpoints, with known exact relative minimum. P05/P07/P08 independent test for two moving geometry elements in follow-up to v1.14; different from fixed-axis single moving tip. Illustrative, no Site source or observed inputs.",
       "baseline": {
-        "depth": 0,
-        "tighten": 0
+        "depth": 3,
+        "mode": 0
       },
       "training": [
         {
-          "id": "off-centre",
-          "radius": 0.14,
-          "targetRadius": 0.18,
-          "range": 0.23,
-          "nearest": 0.27,
-          "vertical": 0.03,
-          "combinedRadii": 0.0398
+          "id": "corotating",
+          "r1": 0.11,
+          "r2": 0.18,
+          "w1": 0.52,
+          "w2": 0.49,
+          "nearest": 0.41,
+          "vz": 0.001,
+          "radii": 0.0699
         },
         {
-          "id": "end-near",
-          "radius": 0.08,
-          "targetRadius": 0.14,
-          "range": 0.3,
-          "nearest": 0.87,
-          "vertical": -0.071,
-          "combinedRadii": 0.0597
+          "id": "counterrotate",
+          "r1": 0.08,
+          "r2": 0.14,
+          "w1": 0.25,
+          "w2": -0.8,
+          "nearest": 0.77,
+          "vz": 0.02,
+          "radii": 0.0598
         },
         {
-          "id": "interior-overlap",
-          "radius": 0.15,
-          "targetRadius": 0.2,
-          "range": 0.48,
-          "nearest": 0.38,
-          "vertical": 0.04,
-          "combinedRadii": 0.0502
+          "id": "overlap",
+          "r1": 0.09,
+          "r2": 0.15,
+          "w1": 0.67,
+          "w2": 0.6,
+          "nearest": 0.3,
+          "vz": 0.03,
+          "radii": 0.06002
         }
       ],
       "holdout": [
         {
-          "id": "thin-positive",
-          "radius": 0.19,
-          "targetRadius": 0.23,
-          "range": 0.54,
-          "nearest": 0.61,
-          "vertical": 0.1,
-          "combinedRadii": 0.03997
+          "id": "exact-shared",
+          "r1": 0.12,
+          "r2": 0.2,
+          "w1": 1.1,
+          "w2": 1.1,
+          "nearest": 0.86,
+          "vz": 0,
+          "radii": 0.07995
         },
         {
-          "id": "rotation-only",
-          "radius": 0.09,
-          "targetRadius": 0.15,
-          "range": 0.8,
-          "nearest": 0.15,
-          "vertical": 0,
-          "combinedRadii": 0.0595
+          "id": "narrow-opposite",
+          "r1": 0.11,
+          "r2": 0.15,
+          "w1": 0.7,
+          "w2": -0.7,
+          "nearest": 0.57,
+          "vz": -0.06,
+          "radii": 0.039995
         },
         {
-          "id": "early-overlap",
-          "radius": 0.15,
-          "targetRadius": 0.19,
-          "range": 0.27,
-          "nearest": 0.21,
-          "vertical": -0.023,
-          "combinedRadii": 0.04001
+          "id": "reverse-overlap",
+          "r1": 0.08,
+          "r2": 0.14,
+          "w1": -0.8,
+          "w2": 0.6,
+          "nearest": 0.09,
+          "vz": -0.02,
+          "radii": 0.06001
         }
       ],
       "candidates": [
         {
-          "depth": 4,
-          "tighten": 0
+          "depth": 5,
+          "mode": 0
         },
         {
-          "depth": 4,
-          "tighten": 1
+          "depth": 5,
+          "mode": 1
         },
         {
-          "depth": 7,
-          "tighten": 0
+          "depth": 5,
+          "mode": 2
         },
         {
-          "depth": 7,
-          "tighten": 1
+          "depth": 9,
+          "mode": 0
         },
         {
-          "depth": 10,
-          "tighten": 0
+          "depth": 9,
+          "mode": 1
         },
         {
-          "depth": 10,
-          "tighten": 1
-        },
-        {
-          "depth": 13,
-          "tighten": 0
+          "depth": 9,
+          "mode": 2
         },
         {
           "depth": 13,
-          "tighten": 1
+          "mode": 0
+        },
+        {
+          "depth": 13,
+          "mode": 1
+        },
+        {
+          "depth": 13,
+          "mode": 2
         }
       ],
-      "batchSize": 8,
-      "minImprovement": 0.01,
-      "maxHoldoutRegression": 0.003
+      "batchSize": 9,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0.005
     }
   ]
 }
