@@ -2,100 +2,110 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-moment-preserving-terminal-force-plan",
-      "adapter": "adapters/moment-slew.cjs",
-      "evidence": "P05/P07/P09 synthetic endpoint-constrained acceleration plan. Paired feedback slew trial failed guards; this different design filters the planned force prior to execution and restores both discrete impulse and displacement moments. Fresh artificial cases (no real observations), fixed terminal velocity and displacement, physical traction, monotonicity and every-case drive/brake/nominal yaw peak and RMS guards. No private implementation.",
+      "id": "synthetic-terminal-lateral-support-projection",
+      "adapter": "adapters/lateral-support-plan.cjs",
+      "evidence": "Independent synthetic P05/P07/P08/P09 two-axis endpoint-constrained support moment design. A simple shift can increase lateral forces; this new task searches only feasible low-order lateral trajectory changes, keeping per-case lateral force and speed, nominal yaw RMS, traction and endpoint non-regression. Artificial fixtures, not Sites source or human measurement. Integration target PitchLab v1.08; no private data.",
       "baseline": {
-        "window": 0
+        "step": 0
       },
       "training": [
         {
           "id": "short",
-          "samples": 207,
-          "duration": 0.59,
-          "distance": 0.4,
-          "entrySpeed": 0.98,
-          "bump": 0.002,
-          "arm": 0.21,
-          "transferStart": 0.53,
-          "transferEnd": 0.88,
-          "mu": 0.75,
-          "mass": 66
+          "duration": 0.66,
+          "steps": 241,
+          "mass": 67,
+          "mu": 0.76,
+          "distance": 0.38,
+          "entrySpeed": 1.06,
+          "lateral": 0.044,
+          "entryLateral": 0.12,
+          "plantX": 0.22,
+          "plantY": 0.25,
+          "transfer": 0.69,
+          "overlap": 0.16
         },
         {
           "id": "long",
-          "samples": 293,
-          "duration": 0.74,
-          "distance": 0.51,
-          "entrySpeed": 1.12,
-          "bump": 0.003,
-          "arm": 0.18,
-          "transferStart": 0.63,
-          "transferEnd": 0.91,
-          "mu": 0.74,
-          "mass": 82
+          "duration": 0.78,
+          "steps": 317,
+          "mass": 83,
+          "mu": 0.72,
+          "distance": 0.48,
+          "entrySpeed": 1.17,
+          "lateral": 0.047,
+          "entryLateral": 0.1,
+          "plantX": 0.27,
+          "plantY": 0.21,
+          "transfer": 0.63,
+          "overlap": 0.24
         },
         {
-          "id": "med",
-          "samples": 241,
-          "duration": 0.68,
-          "distance": 0.45,
-          "entrySpeed": 1.03,
-          "bump": 0.0025,
-          "arm": 0.19,
-          "transferStart": 0.56,
-          "transferEnd": 0.9,
-          "mu": 0.72,
-          "mass": 75
+          "id": "middle",
+          "duration": 0.71,
+          "steps": 273,
+          "mass": 76,
+          "mu": 0.69,
+          "distance": 0.43,
+          "entrySpeed": 1.12,
+          "lateral": 0.052,
+          "entryLateral": 0.13,
+          "plantX": 0.23,
+          "plantY": 0.24,
+          "transfer": 0.66,
+          "overlap": 0.2
         }
       ],
       "holdout": [
         {
-          "id": "hold-short",
-          "samples": 197,
-          "duration": 0.61,
-          "distance": 0.41,
-          "entrySpeed": 1.04,
-          "bump": 0.0018,
-          "arm": 0.23,
-          "transferStart": 0.46,
-          "transferEnd": 0.84,
-          "mu": 0.7,
-          "mass": 71
+          "id": "hold-compact",
+          "duration": 0.62,
+          "steps": 257,
+          "mass": 72,
+          "mu": 0.68,
+          "distance": 0.35,
+          "entrySpeed": 1.02,
+          "lateral": 0.038,
+          "entryLateral": 0.11,
+          "plantX": 0.2,
+          "plantY": 0.23,
+          "transfer": 0.73,
+          "overlap": 0.19
         },
         {
-          "id": "hold-heavy",
-          "samples": 317,
-          "duration": 0.77,
-          "distance": 0.53,
-          "entrySpeed": 1.08,
-          "bump": 0.0028,
-          "arm": 0.15,
-          "transferStart": 0.65,
-          "transferEnd": 0.95,
-          "mu": 0.68,
-          "mass": 86
+          "id": "hold-long",
+          "duration": 0.81,
+          "steps": 347,
+          "mass": 88,
+          "mu": 0.74,
+          "distance": 0.5,
+          "entrySpeed": 1.21,
+          "lateral": 0.061,
+          "entryLateral": 0.14,
+          "plantX": 0.3,
+          "plantY": 0.22,
+          "transfer": 0.6,
+          "overlap": 0.25
         }
       ],
       "candidates": [
         {
-          "window": 0.008
+          "step": 0.0005
         },
         {
-          "window": 0.016
+          "step": 0.001
         },
         {
-          "window": 0.024
+          "step": 0.002
         },
         {
-          "window": 0.032
+          "step": 0.004
         },
         {
-          "window": 0.048
+          "step": 0.008
         }
       ],
       "batchSize": 5,
-      "minImprovement": 10,
+      "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
   ]
