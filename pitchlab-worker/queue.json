@@ -1,28 +1,129 @@
 {
   "schema": 1,
-  "tasks": [{
-    "id": "synthetic-unilateral-support-release-local-force",
-    "adapter": "adapters/support-release.cjs",
-    "evidence": "P07/P08/P09. Artificial support-only force sequences, with prescribed normal load and lateral traction. Relative to PitchLab v1.10, compare force-domain localization instead of filtering the planned pelvis trajectory. Check impulse, displacement, fixed joins, traction and nominal yaw. No observations or private code.",
-    "baseline": {"width": 0, "penalty": 0},
-    "training": [
-      {"id":"syn-early","mass":70,"mu":0.74,"drive":162,"brake":124,"left":13,"right":11,"frictionSlope":0.16,"arm":0.18},
-      {"id":"syn-heavy","mass":85,"mu":0.68,"drive":200,"brake":150,"left":16,"right":13,"frictionSlope":-0.07,"arm":0.23},
-      {"id":"syn-short","mass":64,"mu":0.66,"drive":177,"brake":107,"left":9,"right":7,"frictionSlope":0.14,"arm":0.13}
-    ],
-    "holdout": [
-      {"id":"hold-long","mass":79,"mu":0.71,"drive":191,"brake":141,"left":21,"right":16,"frictionSlope":0.09,"arm":0.19},
-      {"id":"hold-low-grip","mass":71,"mu":0.56,"drive":155,"brake":133,"left":11,"right":8,"frictionSlope":-0.11,"arm":0.28}
-    ],
-    "candidates": [
-      {"width":4,"penalty":0.15},
-      {"width":6,"penalty":0.15},
-      {"width":8,"penalty":0.15},
-      {"width":10,"penalty":0.15},
-      {"width":8,"penalty":0.55}
-    ],
-    "batchSize":5,
-    "minImprovement":100,
-    "maxHoldoutRegression":0
-  }]
+  "tasks": [
+    {
+      "id": "synthetic-terminal-stance-gap-and-motion",
+      "adapter": "adapters/support-stance-gap.cjs",
+      "evidence": "P05/P07/P08. Artificial late-swing paths with distinct clearance troughs. Compare anchor narrowing while preserving post-release gap and rigid translation derivative limits. Related to v1.11 terminal stance investigation; no Sites code, source coordinates, or observed calibration.",
+      "baseline": {
+        "width": 0,
+        "window": 16,
+        "bias": 0
+      },
+      "training": [
+        {
+          "id": "medium",
+          "span": 56,
+          "gapBase": 0.0025,
+          "gapGrowth": 0.08,
+          "lateral": 0.055,
+          "forward": -0.06,
+          "brake": 181,
+          "lever": 0.19,
+          "speed": 2.7,
+          "accel": 115,
+          "jerk": 9500
+        },
+        {
+          "id": "close",
+          "span": 49,
+          "gapBase": 0.0017,
+          "gapGrowth": 0.07,
+          "lateral": 0.06,
+          "forward": -0.07,
+          "brake": 230,
+          "lever": 0.23,
+          "speed": 3.1,
+          "accel": 130,
+          "jerk": 12000
+        },
+        {
+          "id": "short",
+          "span": 46,
+          "gapBase": 0.0029,
+          "gapGrowth": 0.07,
+          "lateral": 0.07,
+          "forward": -0.07,
+          "brake": 155,
+          "lever": 0.25,
+          "speed": 3.3,
+          "accel": 145,
+          "jerk": 12000
+        }
+      ],
+      "holdout": [
+        {
+          "id": "small-clearance",
+          "span": 53,
+          "gapBase": 0.0015,
+          "gapGrowth": 0.062,
+          "lateral": 0.058,
+          "forward": -0.072,
+          "brake": 235,
+          "lever": 0.25,
+          "speed": 3.2,
+          "accel": 135,
+          "jerk": 11000
+        },
+        {
+          "id": "fast",
+          "span": 45,
+          "gapBase": 0.0022,
+          "gapGrowth": 0.087,
+          "lateral": 0.065,
+          "forward": -0.067,
+          "brake": 225,
+          "lever": 0.215,
+          "speed": 3.4,
+          "accel": 150,
+          "jerk": 11000
+        }
+      ],
+      "candidates": [
+        {
+          "width": 0.001,
+          "window": 11,
+          "bias": 0
+        },
+        {
+          "width": 0.0015,
+          "window": 13,
+          "bias": 0
+        },
+        {
+          "width": 0.002,
+          "window": 13,
+          "bias": 0
+        },
+        {
+          "width": 0.002,
+          "window": 17,
+          "bias": 0
+        },
+        {
+          "width": 0.002,
+          "window": 13,
+          "bias": 5
+        },
+        {
+          "width": 0.003,
+          "window": 15,
+          "bias": -5
+        },
+        {
+          "width": 0.009,
+          "window": 17,
+          "bias": 0
+        },
+        {
+          "width": 0.003,
+          "window": 6,
+          "bias": 0
+        }
+      ],
+      "batchSize": 8,
+      "minImprovement": 0.05,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
