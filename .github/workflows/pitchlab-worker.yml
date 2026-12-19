@@ -84,6 +84,7 @@ jobs:
           name: pitchlab-comparison-${{ github.run_id }}
           path: |
             pitchlab-worker-results/report.json
+            pitchlab-worker-results/summary.json
             pitchlab-worker-results/execution.json
           if-no-files-found: error
           overwrite: true
@@ -167,6 +168,7 @@ jobs:
           name: pitchlab-comparison-${{ github.run_id }}
           path: |
             pitchlab-worker-results/report.json
+            pitchlab-worker-results/summary.json
             pitchlab-worker-results/execution.json
           if-no-files-found: error
           overwrite: true

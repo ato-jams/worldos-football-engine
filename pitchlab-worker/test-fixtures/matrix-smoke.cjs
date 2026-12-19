@@ -12,5 +12,7 @@ if(process.argv[2]==='setup'){
 }else if(process.argv[2]==='verify'){
  const expected=batch(task,require(adapter));expected.sourceCommit=sourceCommit();
  assert.deepEqual(JSON.parse(fs.readFileSync('pitchlab-worker-results/report.json')),expected);
+ const summary=JSON.parse(fs.readFileSync('pitchlab-worker-results/summary.json'));
+ assert.deepEqual(summary,require('../summary.cjs').buildSummary(task,expected,{mode:'matrix',shards:2,ranges:[{start:0,end:3},{start:3,end:6}]}));
  console.log('Canonical matrix report == serial baseline/candidate/guard/selection report; exactly 6 distinct CI fixture candidates.');
 }else{throw Error('unknown test command');}
