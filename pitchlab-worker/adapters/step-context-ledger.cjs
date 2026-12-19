@@ -44,8 +44,8 @@ function run(profile,fixture,owner){
   if(row.P09!=='recovered'){checkpoint=null;pendingFinalize=null;rows.push(row);continue;}
   if(!f.units.every(validUnit)||new Set(f.units.map(u=>u.id)).size!==f.units.length||f.units.some((u,i)=>u.order!==i)){row.P10='unknown-units';checkpoint=null;pendingFinalize=null;rows.push(row);continue;}
   const key=digest([context.id,f.recovery,f.units]);
-  if(terminal?.key===key){row.P10=terminal.outcome;row.cursor=f.units.length;rows.push(row);continue;}
-  if(pendingFinalize?.key===key){row.cursor=f.units.length;if(guard('finalize')){terminal=pendingFinalize;pendingFinalize=null;row.P10=terminal.outcome;}else row.P10='unknown-guard-budget';rows.push(row);continue;}
+  if(terminal?.key===key){row.P10=terminal.outcome;row.cursor=terminal.cursor;rows.push(row);continue;}
+  if(pendingFinalize?.key===key){row.cursor=pendingFinalize.cursor;if(guard('finalize')){terminal=pendingFinalize;pendingFinalize=null;row.P10=terminal.outcome;}else row.P10='unknown-guard-budget';rows.push(row);continue;}
   const canResume=profile.resume===1&&f.units.length<=profile.slots;
   if(!canResume||checkpoint?.key!==key)checkpoint={key,cursor:0,verdicts:[]};
   let budget=f.budget,cursor=checkpoint.cursor;
@@ -58,7 +58,7 @@ function run(profile,fixture,owner){
   if(checkpoint.verdicts.includes('reject'))outcome='rejected';
   else if(cursor<f.units.length)row.P10='unknown-budget';
   else outcome=checkpoint.verdicts.includes('unknown')?'unknown-capability':'admitted';
-  if(outcome){pendingFinalize={key,outcome};if(guard('finalize')){terminal=pendingFinalize;pendingFinalize=null;row.P10=outcome;}else row.P10='unknown-guard-budget';}
+  if(outcome){pendingFinalize={key,outcome,cursor};if(guard('finalize')){terminal=pendingFinalize;pendingFinalize=null;row.P10=outcome;}else row.P10='unknown-guard-budget';}
   rows.push(row);
  }
  return {owner,rows,total,consumed,state:{context,checkpoint,terminal}};
