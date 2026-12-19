@@ -71,3 +71,16 @@ test('candidate reduces repeated finite-budget uncertainty without claiming impo
  assert.ok(c.reduce((s,r)=>s+r.proofCalls,0)<b.reduce((s,r)=>s+r.proofCalls,0));
  for(const f of task.holdout)assert.ok(evaluate(candidate,f).loss<=evaluate(base,f).loss);
 });
+
+test('partial observations and micro-load on airborne foot fail closed without throwing',()=>{
+ const f=sample(),s=f.frames[2].support;
+ const air={...s,feet:s.feet.map((x,i)=>i===0?{...x,z:.2,N:.5,shear:[0,0]}:{...x,N:s.mass*9.81-.5})};
+ assert.equal(recoveryEvidence(air).status,'support-witness');
+ for(const frame of f.frames.filter(r=>r.tick>1))frame.options=[{id:'missing',pressure:null,foot:null,velocity:null}];
+ const before=JSON.stringify(f),q=evaluate(candidate,f);
+ assert.ok(q.ok);assert.ok(q.rows.filter(r=>r.tick>1).every(r=>r.P10==='unknown-intrinsic'));
+ assert.equal(JSON.stringify(f),before);
+ const missing=sample();for(const x of missing.frames.filter(r=>r.tick>1))x.support.feet[0]=null;
+ const m=evaluate(candidate,missing);assert.ok(m.ok);
+ assert.ok(m.rows.filter(r=>r.tick>1).every(r=>r.P09==='unknown-support'&&r.P10==='not-entered'));
+});
