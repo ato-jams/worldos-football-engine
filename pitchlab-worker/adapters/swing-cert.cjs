@@ -78,7 +78,7 @@ function inspect(curves,f,m,local){
   const lower=Math.max(0,caps[k]-margin),upper=caps[k]+margin;
   for(let i=0;i<c.length;i++){
    const n=norm2(c[i]);++m.vectorChecks;
-   if(n>lower*lower)safe=false;
+   if(margin>=caps[k]||n>lower*lower)safe=false;
    if((i===0||i===c.length-1)&&n>upper*upper) violation=true;
   }
  });
