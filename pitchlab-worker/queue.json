@@ -2,197 +2,99 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-single-hinge-contact-impulse",
-      "adapter": "adapters/hinge-contact-impulse.cjs",
-      "evidence": "P08 standalone analytic unit-wrench check for a synthetic single rotational degree of freedom. No private geometry, human calibration, archive observations or Sites code.",
+      "id": "synthetic-acceleration-continuous-hermite-bridge",
+      "adapter": "adapters/hermite-accel-bridge.cjs",
+      "evidence": "P05/P07/P09 standalone synthetic 1-D fixed-duration polynomial bridge; estimates of junction acceleration jump, analytic jerk energy and acceleration extrema. No Sites code, empirical fixtures or private calibration; compare mathematically defined endpoint constraints.",
       "baseline": {
-        "mode": 0
+        "match": 0
       },
       "training": [
         {
-          "id": "sagittal-free",
-          "arm": [
-            0.12,
-            0,
-            -0.31
-          ],
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "normal": [
-            -1,
-            0,
-            0
-          ],
-          "load": 0,
-          "inertia": 1.4,
-          "masses": [
-            50,
-            65
-          ],
-          "closingSpeed": 2.7
+          "id": "short-forward",
+          "T": 0.18,
+          "p0": 0,
+          "p1": 0.08,
+          "v0": 0.4,
+          "v1": 0.2,
+          "a0": 18,
+          "a1": 0,
+          "accBudget": 1000
         },
         {
-          "id": "oblique-free",
-          "arm": [
-            0.08,
-            0.15,
-            -0.26
-          ],
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "normal": [
-            -0.8,
-            0.6,
-            0
-          ],
-          "load": 0,
-          "inertia": 1.8,
-          "masses": [
-            85,
-            53
-          ],
-          "closingSpeed": 4.1
+          "id": "long-reverse",
+          "T": 0.32,
+          "p0": 0.8,
+          "p1": 0.15,
+          "v0": -0.7,
+          "v1": -0.2,
+          "a0": -11,
+          "a1": 0,
+          "accBudget": 1000
         },
         {
-          "id": "partly-loaded",
-          "arm": [
-            0.14,
-            0.04,
-            -0.23
-          ],
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "normal": [
-            -0.6,
-            0.8,
-            0
-          ],
-          "load": 0.45,
-          "inertia": 0.9,
-          "masses": [
-            44,
-            68
-          ],
-          "closingSpeed": 2.3
+          "id": "stationary-start",
+          "T": 0.26,
+          "p0": -0.1,
+          "p1": 0.05,
+          "v0": 0,
+          "v1": 0.1,
+          "a0": 6,
+          "a1": 0,
+          "accBudget": 1000
         }
       ],
       "holdout": [
         {
-          "id": "fully-held",
-          "arm": [
-            0.18,
-            0.3,
-            -0.29
-          ],
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "normal": [
-            -1,
-            0,
-            0
-          ],
-          "load": 1,
-          "inertia": 1.4,
-          "masses": [
-            77,
-            50
-          ],
-          "closingSpeed": 3.8
+          "id": "small-deceleration",
+          "T": 0.21,
+          "p0": 0.1,
+          "p1": 0.18,
+          "v0": 0.8,
+          "v1": 0,
+          "a0": -19,
+          "a1": 0,
+          "accBudget": 1000
         },
         {
-          "id": "axis-parallel-to-normal",
-          "arm": [
-            0.06,
-            -0.22,
-            -0.19
-          ],
-          "axis": [
-            1,
-            0,
-            0
-          ],
-          "normal": [
-            1,
-            0,
-            0
-          ],
-          "load": 0,
-          "inertia": 0.3,
-          "masses": [
-            31,
-            65
-          ],
-          "closingSpeed": 1.2
+          "id": "nonzero-final",
+          "T": 0.4,
+          "p0": 1.5,
+          "p1": 1.8,
+          "v0": -0.3,
+          "v1": 0.9,
+          "a0": 8,
+          "a1": 2,
+          "accBudget": 1000
         },
         {
-          "id": "diagonal-axis",
-          "arm": [
-            0.36,
-            -0.17,
-            -0.4
-          ],
-          "axis": [
-            0.6,
-            0.8,
-            0
-          ],
-          "normal": [
-            0.8,
-            -0.6,
-            0
-          ],
-          "load": 0.15,
-          "inertia": 3,
-          "masses": [
-            59,
-            95
-          ],
-          "closingSpeed": 6
+          "id": "short-negative",
+          "T": 0.12,
+          "p0": 0.05,
+          "p1": 0.02,
+          "v0": -0.8,
+          "v1": 0.1,
+          "a0": -12,
+          "a1": -1,
+          "accBudget": 1000
         },
         {
-          "id": "opposite-approach",
-          "arm": [
-            -0.03,
-            -0.28,
-            -0.16
-          ],
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "normal": [
-            1,
-            0,
-            0
-          ],
-          "load": 0.63,
-          "inertia": 2.1,
-          "masses": [
-            90,
-            33
-          ],
-          "closingSpeed": 1.3
+          "id": "zero-initial",
+          "T": 0.3,
+          "p0": 0.12,
+          "p1": 0.24,
+          "v0": 0.1,
+          "v1": 0.3,
+          "a0": 0,
+          "a1": 0,
+          "accBudget": 1000
         }
       ],
       "candidates": [
         {
-          "mode": 1
+          "match": 0.5
         },
         {
-          "mode": 2
+          "match": 1
         }
       ],
       "batchSize": 2,
