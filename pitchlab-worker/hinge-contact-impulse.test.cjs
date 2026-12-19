@@ -2,7 +2,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {evaluate} = require('./adapters/hinge-contact-impulse.cjs');
-const {tasks} = require('./queue.json');
+const {tasks} = require('./fixtures/hinge-contact-impulse.json');
 const task = tasks.find(entry => entry.id === 'synthetic-single-hinge-contact-impulse');
 
 test('single hinge impulse matches a unit-wrench reference under mirrored and held-out fixtures', () => {
