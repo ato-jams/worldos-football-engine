@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {batch,validateTask,prepareBatch,finishBatch,evaluateTrial,evaluateRange,parallelBatch,partition,defaultWorkers,hash}=require('./run.cjs');
-const {createPlan,verifyPlan,aggregate}=require('./dispatch.cjs');
+const {createPlan,verifyPlan,aggregate,readShards}=require('./dispatch.cjs');
 const adapterPath=path.join(__dirname,'test-fixtures/parallel-adapter.cjs'),adapter=require(adapterPath);
 const task=()=>({id:'scheduler-ci',evidence:'Synthetic arithmetic scheduler fixture (not physics evidence)',adapter:'adapters/fixture.cjs',baseline:{x:0,y:2},training:[{id:'train-a',target:8},{id:'train-b',target:6}],holdout:[{id:'hold-b',target:5},{id:'hold-a',target:6}],candidates:Array.from({length:14},(_,i)=>({x:i+1})),batchSize:9,minImprovement:0.1,maxHoldoutRegression:0});
 const src='a'.repeat(40);
@@ -87,4 +87,25 @@ test('lightweight default stays serial; bounded opt-in and measured heavier batc
  assert.equal(defaultWorkers(25,0,''),1);assert.equal(defaultWorkers(3,100,''),1);
  assert.ok(defaultWorkers(25,100,'')>=1&&defaultWorkers(25,100,'')<=4);
  assert.equal(defaultWorkers(2,0,'8'),2);assert.throws(()=>defaultWorkers(5,100,'9'));
+});
+
+test('artifact directory identity rejects missing, duplicate and misplaced filenames',()=>{
+ const fs=require('node:fs'),os=require('node:os'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'pitchlab-shard-test-'));
+ try{
+  for(let i=0;i<2;i++){const d=path.join(dir,'artifact-'+i);fs.mkdirSync(d);fs.writeFileSync(path.join(d,'shard-'+i+'.json'),JSON.stringify({i}));}
+  assert.deepEqual(readShards(dir,'artifact-',2),[{i:0},{i:1}]);
+  fs.writeFileSync(path.join(dir,'artifact-0','shard-1.json'),'{}');
+  assert.throws(()=>readShards(dir,'artifact-',2),/within artifact/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+test('approved adapters preserve results across serial, reordered and isolated evaluation smoke fixtures',async()=>{
+ const queue=require('./queue.json');
+ for(const original of queue.tasks){
+  const t={...original,training:original.training.slice(0,1),holdout:original.holdout.slice(0,1),candidates:original.candidates.length===1?original.candidates:[original.candidates[0],original.candidates.at(-1)],batchSize:Math.min(2,original.candidates.length)};
+  const file=path.join(__dirname,t.adapter),a=require(file);
+  const serial=batch(t,a),parallel=(await parallelBatch(t,file,0,{workers:Math.min(2,t.candidates.length)})).result;
+  assert.deepEqual(serial,parallel,t.id);
+  const reversed=batch({...t,candidates:t.candidates.slice().reverse()},a);
+  assert.deepEqual(serial.trials.map(x=>[x.profile,x.training,x.holdout]),reversed.trials.reverse().map(x=>[x.profile,x.training,x.holdout]),t.id);
+ }
 });

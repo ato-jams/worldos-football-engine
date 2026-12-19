@@ -127,6 +127,7 @@ function workerChunk(task,adapterPath,range,opts){
  });
 }
 async function evaluateRange(task,adapterPath,range,options={}){
+ validateTask(task);
  const adapter=require(adapterPath),count=range.end-range.start;
  if(!Number.isInteger(range.start)||!Number.isInteger(range.end)||range.start<0||range.end>task.candidates.length||count<1)fail('invalid trial range');
  const workers=options.workers??1,timeoutMs=options.timeoutMs??25*60*1000;
@@ -147,6 +148,7 @@ function defaultWorkers(count,baseMs,override=process.env.PITCHLAB_WORKERS){
  return count>=4&&baseMs>=50?Math.min(count,4,os.availableParallelism()):1;
 }
 async function parallelBatch(task,adapterPath,start=0,options={}){
+ validateTask(task);
  const started=performance.now(),p=prepareBatch(task,require(adapterPath),start),baseMs=performance.now()-started;
  const workers=options.workers??defaultWorkers(p.end-p.start,baseMs);
  const raw=await evaluateRange(task,adapterPath,p,{...options,workers});

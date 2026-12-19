@@ -87,9 +87,9 @@ jobs:
         with:
           pattern: ci-shard-${{ github.run_id }}-*
           path: pitchlab-shards
-          merge-multiple: true
       - env:
           PLAN_HASH: ${{ needs.plan.outputs.digest }}
+          SHARD_ARTIFACT_PREFIX: ci-shard-${{ github.run_id }}-
         run: |
           node pitchlab-worker/dispatch.cjs aggregate
           node pitchlab-worker/test-fixtures/matrix-smoke.cjs verify

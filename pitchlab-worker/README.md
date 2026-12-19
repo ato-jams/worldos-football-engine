@@ -26,8 +26,8 @@ Merging a changed approved queue to main starts the worker automatically. For ma
 The canonical report and candidate/holdout rules are identical for serial,
 threaded and distributed execution. Baseline is evaluated once per batch
 (two deterministic evaluations per fixture); candidate ranges do not overlap.
-A central process validates exact index/profile/fixture coverage and computes
-all eligibility, deltas, tie breaks and cursor. Missing, duplicate, malformed,
+Adapters must be pure, process/order-independent functions of their cloned profile and fixture (no mutable globals, time, randomness, I/O or external services). A central process validates exact index/profile/fixture coverage and computes
+all eligibility, deltas, tie breaks and cursor. The adapter smoke is not a proof of purity; reviewers must verify full condition parity for each new adapter. Missing, duplicate, malformed,
 nonfinite, nondeterministic or failed results stop the batch. An effective
 profile (not raw patch key order) is the candidate identity.
 
@@ -49,7 +49,7 @@ profile (not raw patch key order) is the candidate identity.
   calculations whose runner provisioning/artifact overhead dominates. Choose
   the smallest useful shard count based on measured cost and memory. Free
   GitHub hosted capacity, concurrency, time limits and billing still apply.
-- CI tests serial/thread/matrix report equality, worker failures/timeouts,
+- CI tests serial/thread/matrix report equality, representative approved adapter serial/reordered/isolated parity, worker failures/timeouts,
   tampered/missing/duplicate results, baseline/holdout constraints,
   determinism and exact coverage. The separate matrix protocol CI also
   exercises real Actions artifact exchange using a synthetic arithmetic

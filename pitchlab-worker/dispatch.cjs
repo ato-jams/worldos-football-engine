@@ -2,7 +2,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {isDeepStrictEqual}=require('node:util');
-const {prepareBatch,checkPrepared,finishBatch,evaluateRange,parallelBatch,partition,sourceCommit,getQueue,request,publish,saveReport,hash,read}=require('./run.cjs');
+const {validateTask,prepareBatch,checkPrepared,finishBatch,evaluateRange,parallelBatch,partition,sourceCommit,getQueue,request,publish,saveReport,hash,read}=require('./run.cjs');
 const fail=m=>{throw new Error(m)};
 const adapterPath=t=>path.join(__dirname,t.adapter);
 function createPlan(task,adapter,taskIndex,start,source){
@@ -30,6 +30,7 @@ function aggregate(plan,queue,source,digest,results){
 async function prepare(){
  const {queue,taskIndex,start,task}=request();
  if(!task){publish({pending:'false',parallel:'false'});console.log('No approved work. Idle.');return;}
+ validateTask(task);
  if((task.matrixShards??1)<2||Math.min(task.batchSize,task.candidates.length-start)<2){
   const {result,execution}=await parallelBatch(task,adapterPath(task),start);
   saveReport(result,taskIndex,queue,execution);publish({parallel:'false'});return;
@@ -53,12 +54,22 @@ async function shard(){
  fs.writeFileSync(path.join(dir,'shard-'+i+'.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify({shard:i,range,workers,wallMs:performance.now()-start}));
 }
+function readShards(dir,prefix,count){
+ const names=fs.readdirSync(dir).sort(),expected=Array.from({length:count},(_,i)=>prefix?prefix+i:'shard-'+i+'.json').sort();
+ if(!isDeepStrictEqual(names,expected))fail('unexpected/missing shard artifact files');
+ return Array.from({length:count},(_,i)=>{
+  const filename='shard-'+i+'.json';
+  if(!prefix)return read(path.join(dir,filename));
+  const sub=path.join(dir,prefix+i);
+  if(!isDeepStrictEqual(fs.readdirSync(sub),[filename]))fail('unexpected/missing shard file within artifact');
+  return read(path.join(sub,filename));
+ });
+}
 function collect(){
  const plan=read(process.env.PLAN_FILE??'pitchlab-plan.json'),source=sourceCommit(),digest=process.env.PLAN_HASH??'',queue=getQueue();
  verifyPlan(plan,queue,source,digest);
- const dir=process.env.SHARD_DIR??'pitchlab-shards',names=fs.readdirSync(dir).sort(),expected=plan.ranges.map((_,i)=>'shard-'+i+'.json').sort();
- if(!isDeepStrictEqual(names,expected))fail('unexpected/missing shard artifact files');
- const results=names.map(n=>read(path.join(dir,n)));
+ const dir=process.env.SHARD_DIR??'pitchlab-shards',prefix=process.env.SHARD_ARTIFACT_PREFIX??'';
+ const results=readShards(dir,prefix,plan.ranges.length);
  saveReport(aggregate(plan,queue,source,digest,results),plan.taskIndex,queue,{mode:'matrix',shards:plan.ranges.length,ranges:plan.ranges});
 }
 async function main(){
@@ -70,4 +81,4 @@ async function main(){
  }
 }
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
-module.exports={createPlan,verifyPlan,aggregate};
+module.exports={createPlan,verifyPlan,aggregate,readShards};

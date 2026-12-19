@@ -155,11 +155,11 @@ jobs:
         with:
           pattern: pitchlab-shard-${{ github.run_id }}-*
           path: pitchlab-shards
-          merge-multiple: true
       - name: Validate all shards, then publish one result
         id: batch
         env:
           PLAN_HASH: ${{ needs.develop.outputs.plan_hash }}
+          SHARD_ARTIFACT_PREFIX: pitchlab-shard-${{ github.run_id }}-
           REPORT_DIR: pitchlab-worker-results
         run: node pitchlab-worker/dispatch.cjs aggregate
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -174,7 +174,7 @@ jobs:
   continue:
     needs: [develop, aggregate]
     if: >-
-      always() &&
+      always() && !cancelled() &&
       needs.develop.result == 'success' &&
       ((needs.develop.outputs.parallel != 'true' && needs.develop.outputs.pending == 'true') ||
        (needs.aggregate.result == 'success' && needs.aggregate.outputs.pending == 'true')) &&
