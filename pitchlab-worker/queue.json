@@ -7435,7 +7435,7 @@
     {
       "id": "synthetic-explicit-step-context-ledger",
       "adapter": "adapters/step-context-ledger.cjs",
-      "evidence": "Artificial explicit live/shadow step-context ownership, one-time actual event consumption, ordered P08/P09/P10 finalization and independent fail-closed work ledger. No game runtime, human motion data, technique labels, movement generation or physical-feasibility claim.",
+      "evidence": "Artificial explicit live/shadow step-context ownership, one-time actual event consumption, ordered P08/P09/P10 finalization and independent fail-closed guard/work ledgers. No game runtime, human motion data, technique labels, movement generation or physical-feasibility claim.",
       "baseline": {
         "resume": 0,
         "slots": 0
@@ -7670,21 +7670,24 @@
       ],
       "candidates": [
         {
-          "resume": 1
-        },
-        {
-          "slots": 4
-        },
-        {
           "resume": 1,
           "slots": 4
         },
         {
+          "resume": 1,
           "slots": 8
         },
         {
           "resume": 1,
-          "slots": 8
+          "slots": 16
+        },
+        {
+          "resume": 0,
+          "slots": 16
+        },
+        {
+          "resume": 1,
+          "slots": 24
         }
       ],
       "batchSize": 5,
