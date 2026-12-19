@@ -7431,5 +7431,265 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-explicit-step-context-ledger",
+      "adapter": "adapters/step-context-ledger.cjs",
+      "evidence": "Artificial explicit live/shadow step-context ownership, one-time actual event consumption, ordered P08/P09/P10 finalization and independent fail-closed work ledger. No game runtime, human motion data, technique labels, movement generation or physical-feasibility claim.",
+      "baseline": {
+        "resume": 0,
+        "slots": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "seed": 43171,
+          "split": "train",
+          "index": 0,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-02",
+          "seed": 43171,
+          "split": "train",
+          "index": 1,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-03",
+          "seed": 43171,
+          "split": "train",
+          "index": 2,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-04",
+          "seed": 43171,
+          "split": "train",
+          "index": 3,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-05",
+          "seed": 43171,
+          "split": "train",
+          "index": 4,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-06",
+          "seed": 43171,
+          "split": "train",
+          "index": 5,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-07",
+          "seed": 43171,
+          "split": "train",
+          "index": 6,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-08",
+          "seed": 43171,
+          "split": "train",
+          "index": 7,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-09",
+          "seed": 43171,
+          "split": "train",
+          "index": 8,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-10",
+          "seed": 43171,
+          "split": "train",
+          "index": 9,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-11",
+          "seed": 43171,
+          "split": "train",
+          "index": 10,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-12",
+          "seed": 43171,
+          "split": "train",
+          "index": 11,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-13",
+          "seed": 43171,
+          "split": "train",
+          "index": 12,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-14",
+          "seed": 43171,
+          "split": "train",
+          "index": 13,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-15",
+          "seed": 43171,
+          "split": "train",
+          "index": 14,
+          "maxBudget": 4
+        },
+        {
+          "id": "train-16",
+          "seed": 43171,
+          "split": "train",
+          "index": 15,
+          "maxBudget": 4
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 0,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-02",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 1,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-03",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 2,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-04",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 3,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-05",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 4,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-06",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 5,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-07",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 6,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-08",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 7,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-09",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 8,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-10",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 9,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-11",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 10,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-12",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 11,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-13",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 12,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-14",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 13,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-15",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 14,
+          "maxBudget": 4
+        },
+        {
+          "id": "holdout-16",
+          "seed": 91733,
+          "split": "holdout",
+          "index": 15,
+          "maxBudget": 4
+        }
+      ],
+      "candidates": [
+        {
+          "resume": 1
+        },
+        {
+          "slots": 4
+        },
+        {
+          "resume": 1,
+          "slots": 4
+        },
+        {
+          "slots": 8
+        },
+        {
+          "resume": 1,
+          "slots": 8
+        }
+      ],
+      "batchSize": 5,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
