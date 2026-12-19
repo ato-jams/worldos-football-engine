@@ -6,7 +6,8 @@
       "adapter": "adapters/segment-clearance.cjs",
       "evidence": "P05/P07 standalone analytical artificial planar point/disk sweeps. Lipschitz distance bounds, analytical linear and circular extrema. No Sites code, private fixtures or human measurements. Work = signed distance calls, no empirical speed claim.",
       "baseline": {
-        "endpoints": false
+        "endpoints": 0,
+        "adaptive": 0
       },
       "training": [
         {
@@ -187,10 +188,10 @@
       ],
       "candidates": [
         {
-          "endpoints": true
+          "endpoints": 1
         },
         {
-          "adaptive": true
+          "adaptive": 1
         }
       ],
       "batchSize": 2,
