@@ -26,9 +26,9 @@ function run(profile,fixture,owner){
   const row={tick:f.tick,ownership:owner,P08:'none',P09:'not-entered',P10:'not-entered',context:context?.id??null,cursor:0,guardLedger:[],ledger:[],calls:0,consumed};
   let guardBudget=f.guardBudget;
   const guard=phase=>{if(guardBudget<1)return false;const before=guardBudget;guardBudget--;row.guardLedger.push({phase,cost:1,before,after:guardBudget});return true;};
-  if(!guard('event')){row.P08='unknown-guard-budget';for(const e of f.events)if(str(e?.id))blocked.add(e.id);rows.push(row);continue;}
+  if(!guard('event')){row.P08='unknown-guard-budget';for(const e of f.events)if(str(e?.id))blocked.add(e.id);context=null;checkpoint=null;pendingFinalize=null;terminal=null;row.context=null;rows.push(row);continue;}
   const hasReplay=f.events.some(e=>str(e?.id)&&(seen.has(e.id)||blocked.has(e.id)||e.tick!==f.tick));
-  if(hasReplay&&!guard('replay')){row.P08='unknown-guard-budget';for(const e of f.events)if(str(e?.id))blocked.add(e.id);rows.push(row);continue;}
+  if(hasReplay&&!guard('replay')){row.P08='unknown-guard-budget';for(const e of f.events)if(str(e?.id))blocked.add(e.id);context=null;checkpoint=null;pendingFinalize=null;terminal=null;row.context=null;rows.push(row);continue;}
   const unique=new Map();let conflict=false;
   for(const e of f.events){const s=ser(e);if(str(e?.id)&&(unique.has(e.id)&&unique.get(e.id)!==s||seen.has(e.id)&&seen.get(e.id)!==s))conflict=true;if(str(e?.id))unique.set(e.id,s);else conflict=true;}
   const fresh=f.events.filter((e,i,a)=>e?.tick===f.tick&&str(e?.id)&&!seen.has(e.id)&&!blocked.has(e.id)&&a.findIndex(x=>x?.id===e.id)===i);
@@ -76,7 +76,7 @@ function evaluate(profile,recipe){
  const comparable=x=>x&&{...normalize(x),rows:normalize(x).rows.map(r=>({...r,context:r.context?'<owned>':null}))};
  const equal=(a,b)=>ser(comparable(a))===ser(comparable(b));let ok=!!live&&equal(live,shadow)&&equal(live,order)&&equal(live,mirror)&&equal(live,rigid)&&ser(fixture)===input,unresolved=0;
  const limit=recipe.maxBudget;
- if(live)for(const r of live.rows){const phases=r.guardLedger.map(x=>x.phase),rank=phases.map(x=>['event','replay','recovery','finalize'].indexOf(x));ok&&=new Set(phases).size===phases.length&&rank.every((x,i)=>i===0||rank[i-1]<x)&&r.guardLedger.every((x,i)=>x.cost===1&&x.before-x.after===1&&(i===0||r.guardLedger[i-1].after===x.before))&&r.calls<=limit&&r.ledger.every((x,i)=>x.cost===1&&x.before-x.after===1&&(i===0||r.ledger[i-1].after===x.before));if(r.P10==='unknown-budget'||r.P10==='unknown-guard-budget')unresolved++;}
+ if(live)for(const r of live.rows){const phases=r.guardLedger.map(x=>x.phase),rank=phases.map(x=>['event','replay','recovery','finalize'].indexOf(x));ok&&=new Set(phases).size===phases.length&&rank.every((x,i)=>i===0||rank[i-1]<x)&&r.guardLedger.every((x,i)=>x.cost===1&&x.before-x.after===1&&(i===0||r.guardLedger[i-1].after===x.before))&&r.calls<=limit&&r.ledger.every((x,i)=>x.cost===1&&x.before-x.after===1&&(i===0||r.ledger[i-1].after===x.before));if(r.P10==='unknown-budget'||[r.P08,r.P09,r.P10].includes('unknown-guard-budget'))unresolved++;}
  const budgetSum=fixture.frames.reduce((s,f)=>s+f.budget,0);
  return {ok,loss:10*unresolved+(live?.total??1e6)/budgetSum,unresolved,calls:live?.total??0,consumed:live?.consumed??0,liveShadowParity:equal(live,shadow),orderParity:equal(live,order),mirrorParity:equal(live,mirror),rigidParity:equal(live,rigid),rows:live?.rows??[]};
 }
