@@ -1,0 +1,95 @@
+name: PitchLab matrix protocol CI
+
+on:
+  pull_request:
+    paths:
+      - 'pitchlab-worker/run.cjs'
+      - 'pitchlab-worker/dispatch.cjs'
+      - 'pitchlab-worker/parallel.test.cjs'
+      - 'pitchlab-worker/test-fixtures/**'
+      - '.github/workflows/pitchlab-worker.yml'
+      - '.github/workflows/pitchlab-matrix-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.plan.outputs.plan_hash }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: node pitchlab-worker/test-fixtures/matrix-smoke.cjs setup
+      - id: plan
+        run: node pitchlab-worker/dispatch.cjs prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-plan-${{ github.run_id }}
+          path: pitchlab-plan.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  shards:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: node pitchlab-worker/test-fixtures/matrix-smoke.cjs setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ci-plan-${{ github.run_id }}
+      - env:
+          PLAN_HASH: ${{ needs.plan.outputs.digest }}
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: node pitchlab-worker/dispatch.cjs shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-shard-${{ github.run_id }}-${{ matrix.shard }}
+          path: pitchlab-shard/*.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  verify:
+    needs: [plan, shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: node pitchlab-worker/test-fixtures/matrix-smoke.cjs setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ci-plan-${{ github.run_id }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ci-shard-${{ github.run_id }}-*
+          path: pitchlab-shards
+      - env:
+          PLAN_HASH: ${{ needs.plan.outputs.digest }}
+          SHARD_ARTIFACT_PREFIX: ci-shard-${{ github.run_id }}-
+        run: |
+          node pitchlab-worker/dispatch.cjs aggregate
+          node pitchlab-worker/test-fixtures/matrix-smoke.cjs verify
