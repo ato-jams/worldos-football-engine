@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "synthetic-acceleration-continuous-hermite-bridge",
+      "adapter": "adapters/hermite-accel-bridge.cjs",
+      "evidence": "P05/P07/P09 standalone synthetic 1-D fixed-duration polynomial bridge; estimates of junction acceleration jump, analytic jerk energy and acceleration extrema. No Sites code, empirical fixtures or private calibration; compare mathematically defined endpoint constraints.",
+      "baseline": {
+        "match": 0
+      },
+      "training": [
+        {
+          "id": "short-forward",
+          "T": 0.18,
+          "p0": 0,
+          "p1": 0.08,
+          "v0": 0.4,
+          "v1": 0.2,
+          "a0": 18,
+          "a1": 0,
+          "accBudget": 1000
+        },
+        {
+          "id": "long-reverse",
+          "T": 0.32,
+          "p0": 0.8,
+          "p1": 0.15,
+          "v0": -0.7,
+          "v1": -0.2,
+          "a0": -11,
+          "a1": 0,
+          "accBudget": 1000
+        },
+        {
+          "id": "stationary-start",
+          "T": 0.26,
+          "p0": -0.1,
+          "p1": 0.05,
+          "v0": 0,
+          "v1": 0.1,
+          "a0": 6,
+          "a1": 0,
+          "accBudget": 1000
+        }
+      ],
+      "holdout": [
+        {
+          "id": "small-deceleration",
+          "T": 0.21,
+          "p0": 0.1,
+          "p1": 0.18,
+          "v0": 0.8,
+          "v1": 0,
+          "a0": -19,
+          "a1": 0,
+          "accBudget": 1000
+        },
+        {
+          "id": "nonzero-final",
+          "T": 0.4,
+          "p0": 1.5,
+          "p1": 1.8,
+          "v0": -0.3,
+          "v1": 0.9,
+          "a0": 8,
+          "a1": 2,
+          "accBudget": 1000
+        },
+        {
+          "id": "short-negative",
+          "T": 0.12,
+          "p0": 0.05,
+          "p1": 0.02,
+          "v0": -0.8,
+          "v1": 0.1,
+          "a0": -12,
+          "a1": -1,
+          "accBudget": 1000
+        },
+        {
+          "id": "zero-initial",
+          "T": 0.3,
+          "p0": 0.12,
+          "p1": 0.24,
+          "v0": 0.1,
+          "v1": 0.3,
+          "a0": 0,
+          "a1": 0,
+          "accBudget": 1000
+        }
+      ],
+      "candidates": [
+        {
+          "match": 0.5
+        },
+        {
+          "match": 1
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 1e-06,
+      "maxHoldoutRegression": 0
+    }
+  ]
+}
