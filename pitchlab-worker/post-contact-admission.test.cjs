@@ -38,6 +38,7 @@ test('complete distinct rejections, intrinsic uncertainty and finite-budget unkn
  set((s,o,j)=>({velocity:[5,0],duration:.12+j*.001}));
  const early=result(f,base),full=result(f,base,true);
  assert.equal(early.rows[2].P10,'unknown-budget');assert.equal(full.rows[2].P10,'rejected');
+ assert.ok(full.rows[2].proofs.every(x=>x.verdict==='witness-rejected'));assert.equal(full.rows[2].proofs.length,f.frames[2].options.length);
  const unknown=sample();
  for(const s of unknown.frames){const o=s.options[0];s.options=[{...o,pressure:s.support.com,foot:s.support.feet[0].pos,velocity:[s.goal.maxSpeed,0],speedError:.02,duration:.1,error:.004}];}
  const r=result(unknown);
@@ -83,4 +84,21 @@ test('partial observations and micro-load on airborne foot fail closed without t
  const missing=sample();for(const x of missing.frames.filter(r=>r.tick>1))x.support.feet[0]=null;
  const m=evaluate(candidate,missing);assert.ok(m.ok);
  assert.ok(m.rows.filter(r=>r.tick>1).every(r=>r.P09==='unknown-support'&&r.P10==='not-entered'));
+});
+
+test('malformed support shape and combined support/ball violations preserve fail-closed mirror/order classification',()=>{
+ const malformed=sample();
+ for(const frame of malformed.frames.filter(x=>x.tick>1))frame.support.feet={};
+ const result=evaluate(candidate,malformed);assert.ok(result.ok);
+ assert.ok(result.rows.filter(r=>r.tick>1).every(r=>r.P09==='unknown-support'));
+ const f=sample();
+ for(const frame of f.frames.filter(x=>x.tick>1)){
+  frame.support.feet.find(x=>x.id==='left').N=-1;
+  frame.support.ballPos=frame.support.feet.find(x=>x.id==='right').pos.slice();
+ }
+ const paired=evaluate(candidate,f);assert.ok(paired.ok&&paired.orderParity&&paired.mirrorParity);
+ assert.ok(paired.rows.filter(r=>r.tick>1).every(r=>r.P09==='support-witness'&&r.P10==='not-entered'));
+ for(const frame of f.frames.filter(x=>x.tick>1))frame.support.feet.find(x=>x.id==='right').slip=null;
+ const incomplete=evaluate(candidate,f);assert.ok(incomplete.ok&&incomplete.orderParity&&incomplete.mirrorParity);
+ assert.ok(incomplete.rows.filter(r=>r.tick>1).every(r=>r.P09==='unknown-support'&&r.P10==='not-entered'));
 });
