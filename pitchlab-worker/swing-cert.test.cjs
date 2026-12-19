@@ -75,3 +75,18 @@ test('dense independent point evaluation on certified intervals never exceeds pr
   }
  }
 });
+
+test('small short-duration jerk is not a false violation under large translation',()=>{
+ const T=.05,J=9.95e-7,origin=90;
+ const f={...sample,p0:[origin,0,.1],p1:[origin+J*T**3/6,0,.1],
+  v0:[0,0,0],a0:[0,0,0],v1:[J*T*T/2,0,0],a1:[J*T,0,0],
+  hip0:[origin,0,.82],hipV:[0,0,0],jerk:1e-6,T:[T]};
+ // Exactly preserve the double-represented displacement, not a fresh rounded target.
+ const local={...f,p0:[0,0,.1],p1:[f.p1[0]-origin,0,.1],hip0:[0,0,.82]};
+ const globalResult=certify(f,T,0),localResult=certify(local,T,0);
+ assert.equal(globalResult.verdict,'certified');
+ assert.equal(localResult.verdict,'certified');
+ assert.deepEqual(controls(f,T)[3],controls(local,T)[3]);
+ assert.throws(()=>certify(f,T,7),RangeError);
+ assert.throws(()=>certify(f,.01,0),RangeError);
+});
