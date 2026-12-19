@@ -2,196 +2,255 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-sweep-endpoint-cone-certification",
-      "adapter": "adapters/segment-clearance.cjs",
-      "evidence": "P05/P07 standalone analytical artificial planar point/disk sweeps. Lipschitz distance bounds, analytical linear and circular extrema. No Sites code, private fixtures or human measurements. Work = signed distance calls, no empirical speed claim.",
+      "id": "synthetic-landing-velocity-cone-pruning",
+      "adapter": "adapters/landing-reach-pruning.cjs",
+      "evidence": "P05/P07/P09 standalone artificial 1D endpoint-state trajectory search. Bounds integrate velocity cones from both endpoints under fixed scalar acceleration cap. Exact reference uses all continuous quintic acceleration extrema. Loss is number of exact trajectory checks, not runtime or anatomical data. No private code, observations or fixtures.",
       "baseline": {
-        "endpoints": 0,
-        "adaptive": 0
+        "mode": 0
       },
       "training": [
         {
-          "id": "parallel-near",
-          "kind": "line",
-          "start": [
-            -1,
-            0.105
-          ],
-          "delta": [
-            2,
-            0
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "fast-landing",
+          "dx": 0.32,
+          "v0": 1.65,
+          "v1": 0,
+          "a0": -3,
+          "a1": 0,
+          "cap": 20,
+          "T": [
+            0.08,
+            0.12,
+            0.17,
+            0.21,
+            0.27,
+            0.33,
+            0.41,
+            0.5,
+            0.65,
+            0.8,
+            1.1
+          ]
         },
         {
-          "id": "near-end",
-          "kind": "line",
-          "start": [
-            -1,
-            0.16
-          ],
-          "delta": [
-            1,
-            0
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "backstep",
+          "dx": -0.27,
+          "v0": -1.2,
+          "v1": 0,
+          "a0": 2,
+          "a1": 0,
+          "cap": 17,
+          "T": [
+            0.08,
+            0.12,
+            0.17,
+            0.21,
+            0.27,
+            0.33,
+            0.41,
+            0.5,
+            0.65,
+            0.8,
+            1.1
+          ]
         },
         {
-          "id": "grazing-tilt",
-          "kind": "line",
-          "start": [
-            -0.9,
-            0.301
-          ],
-          "delta": [
-            1.7,
-            -0.27
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "displace-reverse",
+          "dx": 0.38,
+          "v0": -0.6,
+          "v1": 0.1,
+          "a0": 2,
+          "a1": 0,
+          "cap": 21,
+          "T": [
+            0.08,
+            0.12,
+            0.17,
+            0.21,
+            0.27,
+            0.33,
+            0.41,
+            0.5,
+            0.65,
+            0.8,
+            1.1
+          ]
         },
         {
-          "id": "arc-near",
-          "kind": "arc",
-          "r": 1,
-          "angle": -1.1,
-          "turn": 2.2,
-          "obstacle": [
-            0.895,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "short-brake",
+          "dx": 0.12,
+          "v0": 2,
+          "v1": 0,
+          "a0": -5,
+          "a1": 0,
+          "cap": 10,
+          "T": [
+            0.08,
+            0.12,
+            0.17,
+            0.21,
+            0.27,
+            0.33,
+            0.41,
+            0.5,
+            0.65,
+            0.8,
+            1.1
+          ]
         },
         {
-          "id": "arc-collision",
-          "kind": "arc",
-          "r": 1,
-          "angle": -0.8,
-          "turn": 2.1,
-          "obstacle": [
-            0.91,
-            0.05
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "low-cap",
+          "dx": 0.16,
+          "v0": 0.7,
+          "v1": -0.2,
+          "a0": 0,
+          "a1": 0,
+          "cap": 1.8,
+          "T": [
+            0.08,
+            0.12,
+            0.17,
+            0.21,
+            0.27,
+            0.33,
+            0.41,
+            0.5,
+            0.65,
+            0.8,
+            1.1
+          ]
         }
       ],
       "holdout": [
         {
-          "id": "near-end-other",
-          "kind": "line",
-          "start": [
+          "id": "opposite-exit",
+          "dx": -0.21,
+          "v0": 1,
+          "v1": -0.3,
+          "a0": -3,
+          "a1": 0,
+          "cap": 18,
+          "T": [
+            0.09,
+            0.14,
+            0.19,
+            0.24,
+            0.29,
+            0.35,
+            0.46,
+            0.62,
+            0.77,
+            0.94
+          ]
+        },
+        {
+          "id": "unreachable",
+          "dx": 0.9,
+          "v0": 5,
+          "v1": -3,
+          "a0": 0,
+          "a1": 0,
+          "cap": 5,
+          "T": [
+            0.025,
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        {
+          "id": "rest-to-rest",
+          "dx": 0.09,
+          "v0": 0,
+          "v1": 0,
+          "a0": 0,
+          "a1": 0,
+          "cap": 7.5,
+          "T": [
+            0.05,
             0.12,
-            -0.1
-          ],
-          "delta": [
-            0.0,
-            1
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+            0.2,
+            0.3,
+            0.4,
+            0.6
+          ]
         },
         {
-          "id": "diagonal",
-          "kind": "line",
-          "start": [
-            -0.7,
-            0.13
-          ],
-          "delta": [
-            1.2,
-            0.03
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "coasting",
+          "dx": 0.165,
+          "v0": 1.5,
+          "v1": 1.5,
+          "a0": 0,
+          "a1": 0,
+          "cap": 4,
+          "T": [
+            0.06,
+            0.09,
+            0.11,
+            0.13,
+            0.15,
+            0.2,
+            0.25
+          ]
         },
         {
-          "id": "crossing",
-          "kind": "line",
-          "start": [
-            -0.8,
-            0.01
-          ],
-          "delta": [
-            1.8,
-            0
-          ],
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "both-endpoints-moving",
+          "dx": -0.3,
+          "v0": -1.3,
+          "v1": -0.9,
+          "a0": 1,
+          "a1": -0.5,
+          "cap": 14,
+          "T": [
+            0.07,
+            0.12,
+            0.19,
+            0.21,
+            0.3,
+            0.4,
+            0.55,
+            0.8
+          ]
         },
         {
-          "id": "short-arc",
-          "kind": "arc",
-          "r": 1,
-          "angle": -0.4,
-          "turn": 0.8,
-          "obstacle": [
-            0.86,
-            0.1
-          ],
-          "radius": 0.1,
-          "margin": 0.002
-        },
-        {
-          "id": "rotate-reverse",
-          "kind": "arc",
-          "r": 1,
-          "angle": 1.0,
-          "turn": -2.4,
-          "obstacle": [
+          "id": "bound-equality",
+          "dx": 0.25,
+          "v0": 1,
+          "v1": 0,
+          "a0": -2,
+          "a1": -2,
+          "cap": 2,
+          "T": [
+            0.499999999,
+            0.5,
+            0.500000001,
+            0.65,
             0.9,
-            -0.29
-          ],
-          "radius": 0.05,
-          "margin": 0.002
+            1.2
+          ]
         },
         {
-          "id": "distant",
-          "kind": "arc",
-          "r": 1,
-          "angle": -0.8,
-          "turn": 1.7,
-          "obstacle": [
-            0,
-            0
-          ],
-          "radius": 0.1,
-          "margin": 0.002
+          "id": "stationary",
+          "dx": 0,
+          "v0": 0,
+          "v1": 0,
+          "a0": 0,
+          "a1": 0,
+          "cap": 9,
+          "T": [
+            0.05,
+            0.1,
+            0.2
+          ]
         }
       ],
       "candidates": [
         {
-          "endpoints": 1
+          "mode": 1
         },
         {
-          "adaptive": 1
+          "mode": 2
         }
       ],
       "batchSize": 2,
