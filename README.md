@@ -23,3 +23,7 @@ node --test
 テストには架空の22人を使います。入力が途中で拒否されたときの状態、同一時刻の二重積算、一時停止・再開・速度変更、前後半の終了を確認します。画面のホストが新しい時刻系列に切り替わるときは `suspend()` を呼びます。
 
 PRには対象のプレーやAPI、再現条件、前後比較、回帰テスト、実測と仮定の区別を書きます。公開リポジトリに置くデータは公開可能なものに限ります。
+
+## PitchLab independent numerical worker
+
+The worker accepts only self-contained public or artificial fixtures and evaluates deterministic baseline/candidate comparisons without game runtime access. The queued explicit step-context study covers state ownership, one-time event consumption, ordered P08/P09/P10 finalization, independent guard/work ledgers, fail-closed counterexamples, and collection/mirror/rigid-transform invariance. Its scope and 32-recipe matrix are documented in [pitchlab-worker/STEP-CONTEXT-LEDGER.md](pitchlab-worker/STEP-CONTEXT-LEDGER.md).
