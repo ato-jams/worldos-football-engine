@@ -14,17 +14,17 @@ This independent worker task studies a small, public, fully artificial state mac
 
 ## Artificial matrix
 
-The fixture contains 16 training and 16 holdout recipes. Both splits include successful paths and counterexamples for conflicting contacts, invalid recovery load, context revision, invalid unit cost, incomplete frames, future events, explicit rejection, and unknown capability. Five candidates vary checkpoint resume and inert capacity controls. The capacity-only candidates are deliberate negative controls.
+The fixture contains 16 training and 16 holdout recipes. Both splits include successful paths and counterexamples for conflicting contacts, invalid recovery load, changed recovery proof, context revision, invalid unit cost, duplicate/gapped unit order, incomplete frames, future events, malformed composite input, explicit rejection, and unknown capability. Five candidates vary checkpoint resume and bounded checkpoint capacity. Insufficient capacity and capacity without resume are deliberate negative controls.
 
 For a complete worker evaluation there are 192 profile/recipe cells (baseline plus five candidates across 32 recipes). Each cell is evaluated twice for determinism and each evaluation runs live, shadow, reordered, mirrored, and rigid-transformed views: 1,920 adapter runs before the separate unit-test repetitions.
 
 ## Limits
 
-Passing this task establishes only the stated software-state and accounting invariants on artificial inputs. It does not establish human feasibility, contact realism, motion quality, game integration, or acceptance of any game change. Candidate adoption remains a separate decision against the source system and its physical guards.
+Passing this task establishes only the stated software-state and accounting invariants on artificial inputs. Ownership/alias checks are limited to the returned state graph of this synthetic adapter; they do not prove isolation in a game runtime. This task does not establish human feasibility, contact realism, motion quality, game integration, or acceptance of any game change. Candidate adoption remains a separate decision against the source system and its physical guards.
 
 Run locally with:
 
 ```bash
 node --test pitchlab-worker/step-context-ledger.test.cjs
-node pitchlab-worker/runner.cjs
+node pitchlab-worker/run.cjs
 ```
