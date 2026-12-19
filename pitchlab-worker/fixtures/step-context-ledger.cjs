@@ -11,15 +11,20 @@ function materialize(r){
  const units=Array.from({length:count},(_,i)=>({id:'u'+String(i).padStart(2,'0'),order:i,phase:phases[Math.min(phases.length-1,Math.floor(i*phases.length/count))],verdict:'pass',cost:1}));
  if(r.index===12)units[units.length-1].verdict='unknown';
  if(r.index===13)units[Math.floor(units.length/2)].verdict='reject';
- const budget=2+Math.floor(u()*3),frames=[{tick:0,complete:true,revision:'r0',goal:'g0',budget,events:[],recovery:{...clone(recovery),complete:false},units:clone(units)}];
- for(let tick=1;tick<=8;tick++)frames.push({tick,complete:true,revision:'r0',goal:'g0',budget,events:tick===1?[clone(event),clone(event)]:tick===2?[clone(event)]:[],recovery:tick<2?{...clone(recovery),complete:false}:clone(recovery),units:clone(units)});
+ const budget=2+Math.floor(u()*3),frames=[{tick:0,complete:true,revision:'r0',goal:'g0',budget,guardBudget:4,events:[],recovery:{...clone(recovery),complete:false},units:clone(units)}];
+ for(let tick=1;tick<=8;tick++)frames.push({tick,complete:true,revision:'r0',goal:'g0',budget,guardBudget:4,events:tick===1?[clone(event),clone(event)]:tick===2?[clone(event)]:[],recovery:tick<2?{...clone(recovery),complete:false}:clone(recovery),units:clone(units)});
+ if(r.index===3)for(const f of frames)f.units.reverse();
+ if(r.index===4)for(const f of frames)f.units[1].order=0;
+ if(r.index===5)for(const f of frames)f.units[1].order=2;
+ if(r.index===6)frames[2].guardBudget=2;
+ if(r.index===7)for(const f of frames)if(f.tick>=4){f.recovery.feet[0].load=.5;f.recovery.feet[1].load=.5;}
  if(r.index===8)frames[1].events=[event,{...event,mass:.5}];
  if(r.index===9)for(const f of frames)if(f.tick>1)f.recovery.feet[0].load=-.1;
  if(r.index===10)frames[5].revision='r1';
  if(r.index===11)frames[5].units[0].cost=2;
  if(r.index===14)frames[5].complete=false;
- if(r.index===15)frames[5].events=[{...event,id:'future',tick:9}];
+ if(r.index===15){frames[5].events=[{...event,id:'future',tick:9}];frames[5].recovery.feet=null;frames[5].units[1].order=0;}
  return {id:r.id,maxBudget:r.maxBudget,frames};
 }
-const task={id:'synthetic-explicit-step-context-ledger',adapter:'adapters/step-context-ledger.cjs',evidence:'Artificial explicit live/shadow step-context ownership, one-time actual event consumption, ordered P08/P09/P10 finalization and independent fail-closed work ledger. No game runtime, human motion data, technique labels, movement generation or physical-feasibility claim.',baseline:{resume:0,slots:0},training:recipes(43171,'train'),holdout:recipes(91733,'holdout'),candidates:[{resume:1},{slots:4},{resume:1,slots:4},{slots:8},{resume:1,slots:8}],batchSize:5,minImprovement:.001,maxHoldoutRegression:0};
+const task={id:'synthetic-explicit-step-context-ledger',adapter:'adapters/step-context-ledger.cjs',evidence:'Artificial explicit live/shadow step-context ownership, one-time actual event consumption, ordered P08/P09/P10 finalization and independent fail-closed guard/work ledgers. No game runtime, human motion data, technique labels, movement generation or physical-feasibility claim.',baseline:{resume:0,slots:0},training:recipes(43171,'train'),holdout:recipes(91733,'holdout'),candidates:[{resume:1,slots:4},{resume:1,slots:8},{resume:1,slots:16},{resume:0,slots:16},{resume:1,slots:24}],batchSize:5,minImprovement:.001,maxHoldoutRegression:0};
 module.exports={task,materialize};
