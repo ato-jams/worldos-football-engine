@@ -32,16 +32,19 @@ function recoveryEvidence(s){
  if(!s||s.complete!==true||s.flatHeight!==true||!v2(s.com)||!v2(s.ballPos)||!v2(s.ballV)||
  !within(s.mass,30,150)||!within(s.mu,0,1.5)||!within(s.patchR,.04,.4)||!within(s.footR,.02,.3)||!within(s.ballR,.05,.3)||
  !Array.isArray(s.feet)||s.feet.length!==2||!s.feet.every(f=>f&&typeof f==='object')||new Set(s.feet.map(f=>f.id)).size!==2)return {status:'unknown-support'};
- let load=0;const active=[];
+ // Validate every foot's evidence first. Aggregate violations before classifying,
+ // so a relabel/reorder cannot hide a second violation or change the verdict.
+ if(!s.feet.every(f=>str(f.id)&&v2(f.pos)&&v2(f.shear)&&v2(f.slip)&&finite(f.N)&&finite(f.z)&&finite(f.vz)))return {status:'unknown-support'};
+ let load=0,supportFault=false,ballFault=false;const active=[];
  for(const f of s.feet){
-  if(!str(f.id)||!v2(f.pos)||!v2(f.shear)||!v2(f.slip)||!finite(f.N)||!finite(f.z)||!finite(f.vz))return {status:'unknown-support'};
-  if(f.N<0||f.z<-.001||norm(f.shear)>s.mu*Math.max(0,f.N)+EPS)return {status:'support-witness'};
+  supportFault||=f.N<0||f.z<-.001||norm(f.shear)>s.mu*Math.max(0,f.N)+EPS;
   load+=f.N;
-  if(f.N>EPS&&(Math.abs(f.z)>.001||Math.abs(f.vz)>.01||norm(f.slip)>.01))return {status:'support-witness'};
+  supportFault||=f.N>EPS&&(Math.abs(f.z)>.001||Math.abs(f.vz)>.01||norm(f.slip)>.01);
   if(f.N>1)active.push(f.pos);
-  if(norm(sub(f.pos,s.ballPos))<s.footR+s.ballR+.015)return {status:'ball-not-separated'};
+  ballFault||=norm(sub(f.pos,s.ballPos))<s.footR+s.ballR+.015;
  }
- if(!active.length||Math.abs(load-s.mass*g)>1e-5||supportMargin(s.com,active,s.patchR)<.015)return {status:'support-witness'};
+ if(supportFault||!active.length||Math.abs(load-s.mass*g)>1e-5||supportMargin(s.com,active,s.patchR)<.015)return {status:'support-witness'};
+ if(ballFault)return {status:'ball-not-separated'};
  return {status:'recovered',active};
 }
 // Exact Lipschitz distance interval bounds for synthetic one-step admission only.
@@ -91,7 +94,7 @@ function processTrace(profile,fixture,oracle=false){
    const e=fresh[0];seen.set(e.id,serial(e));contact={id:e.id,tick:e.tick};contactCount++;contactStatus='witnessed';epoch=null;
   }
   const row={tick:f.tick,P08:contactStatus,P09:'not-entered',P10:'not-entered',contact:contact?.id??null,
-   contactCount,proofCalls:0,witnesses:[],cursor:0,budget:f.budget,cacheEntries:0,keyChanged:false,priorCursor:0};
+   contactCount,proofCalls:0,witnesses:[],proofs:[],cursor:0,budget:f.budget,cacheEntries:0,keyChanged:false,priorCursor:0};
   if(!contact||contactStatus!=='witnessed'||f.tick<=contact.tick){rows.push(row);continue;}
   const recovery=recoveryEvidence(f.support);row.P09=recovery.status;
   if(recovery.status!=='recovered'||f.tick>f.expiry||!f.goal){
@@ -118,7 +121,7 @@ function processTrace(profile,fixture,oracle=false){
    }
    epoch.proofs.push({id,verdict});epoch.cursor++;
   }
-  row.proofCalls=calls;work+=calls;row.cursor=epoch.cursor;row.cacheEntries=epoch.memo.size;
+  row.proofCalls=calls;work+=calls;row.cursor=epoch.cursor;row.cacheEntries=epoch.memo.size;row.proofs=epoch.proofs.slice();
   // A feasible proof subset cannot yet authorize selection of the exact set.
   if(epoch.cursor<f.options.length)row.P10='unknown-budget';
   else if(!f.options.length)row.P10='unknown-empty-domain';
@@ -144,7 +147,7 @@ function transform(fixture,theta=0,shift=[0,0],mirror=false,reverse=false){
    if(Array.isArray(r.support.feet))for(const foot of r.support.feet){if(!foot||typeof foot!=='object')continue;if(v2(foot.pos))foot.pos=pt(foot.pos);if(v2(foot.shear))foot.shear=vf(foot.shear);if(v2(foot.slip))foot.slip=vf(foot.slip);if(mirror)foot.id=foot.id==='left'?'right':foot.id==='right'?'left':foot.id;}
   }
   r.options=r.options.map(o=>({...o,pressure:v2(o.pressure)?pt(o.pressure):o.pressure,foot:v2(o.foot)?pt(o.foot):o.foot,velocity:v2(o.velocity)?vf(o.velocity):o.velocity}));
-  if(reverse){r.events.reverse();r.options.reverse();r.support?.feet?.reverse();}
+  if(reverse){r.events.reverse();r.options.reverse();if(Array.isArray(r.support?.feet))r.support.feet.reverse();}
  }
  return f;
 }
@@ -161,7 +164,7 @@ function evaluate(profile,fixture){
  let unresolved=0,ok=parity(trace,order)&&parity(trace,mirror);
  for(let i=0;i<trace.rows.length;i++){
   const r=trace.rows[i],q=reference.rows[i];
-  ok&&=r.P08===q.P08&&r.P09===q.P09&&r.contact===q.contact&&r.contactCount===q.contactCount&&r.proofCalls<=r.budget&&r.cacheEntries<=profile.cacheSlots&&(!r.keyChanged||r.priorCursor===0);
+  ok&&=r.P08===q.P08&&r.P09===q.P09&&r.contact===q.contact&&r.contactCount===q.contactCount&&r.proofCalls<=r.budget&&r.cacheEntries<=profile.cacheSlots&&(!r.keyChanged||r.priorCursor===0)&&r.proofs.length===r.cursor&&serial(r.proofs)===serial(q.proofs.slice(0,r.cursor));
   if(r.P10==='unknown-budget'){
    ok&&=q.P09==='recovered';
    if(q.P10==='certified'||q.P10==='rejected')unresolved++;
