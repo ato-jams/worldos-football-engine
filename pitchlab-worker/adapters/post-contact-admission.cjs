@@ -37,10 +37,8 @@ function recoveryEvidence(s){
   if(!str(f.id)||!v2(f.pos)||!v2(f.shear)||!v2(f.slip)||!finite(f.N)||!finite(f.z)||!finite(f.vz))return {status:'unknown-support'};
   if(f.N<0||f.z<-.001||norm(f.shear)>s.mu*Math.max(0,f.N)+EPS)return {status:'support-witness'};
   load+=f.N;
-  if(f.N>1){
-   if(Math.abs(f.z)>.001||Math.abs(f.vz)>.01||norm(f.slip)>.01)return {status:'support-witness'};
-   active.push(f.pos);
-  }
+  if(f.N>EPS&&(Math.abs(f.z)>.001||Math.abs(f.vz)>.01||norm(f.slip)>.01))return {status:'support-witness'};
+  if(f.N>1)active.push(f.pos);
   if(norm(sub(f.pos,s.ballPos))<s.footR+s.ballR+.015)return {status:'ball-not-separated'};
  }
  if(!active.length||Math.abs(load-s.mass*g)>1e-5||supportMargin(s.com,active,s.patchR)<.015)return {status:'support-witness'};
@@ -66,7 +64,7 @@ function optionProof(o,s,active,goal){
 function canonical(frame){
  const {events,options,support}=frame;
  return {...frame,events:events.slice().sort((a,b)=>byId(a,b)||lex(serial(a),serial(b))),
-  options:options.slice().sort(byId),support:support?{...support,feet:Array.isArray(support.feet)?support.feet.slice().sort(byId):support.feet}:support};
+  options:options.slice().sort(byId),support:support?{...support,feet:Array.isArray(support.feet)?support.feet.slice().sort((a,b)=>lex(a?.id??'',b?.id??'')||lex(serial(a),serial(b))):support.feet}:support};
 }
 function processTrace(profile,fixture,oracle=false){
  if(!validProfile(profile)||!fixture||!Array.isArray(fixture.frames)||fixture.frames.length<1||fixture.frames.length>24)return null;
@@ -143,9 +141,9 @@ function transform(fixture,theta=0,shift=[0,0],mirror=false,reverse=false){
   if(r.support){
    for(const k of ['com','ballPos'])if(v2(r.support[k]))r.support[k]=pt(r.support[k]);
    if(v2(r.support.ballV))r.support.ballV=vf(r.support.ballV);
-   if(Array.isArray(r.support.feet))for(const foot of r.support.feet){foot.pos=pt(foot.pos);foot.shear=vf(foot.shear);foot.slip=vf(foot.slip);if(mirror)foot.id=foot.id==='left'?'right':foot.id==='right'?'left':foot.id;}
+   if(Array.isArray(r.support.feet))for(const foot of r.support.feet){if(!foot||typeof foot!=='object')continue;if(v2(foot.pos))foot.pos=pt(foot.pos);if(v2(foot.shear))foot.shear=vf(foot.shear);if(v2(foot.slip))foot.slip=vf(foot.slip);if(mirror)foot.id=foot.id==='left'?'right':foot.id==='right'?'left':foot.id;}
   }
-  r.options=r.options.map(o=>({...o,pressure:pt(o.pressure),foot:pt(o.foot),velocity:vf(o.velocity)}));
+  r.options=r.options.map(o=>({...o,pressure:v2(o.pressure)?pt(o.pressure):o.pressure,foot:v2(o.foot)?pt(o.foot):o.foot,velocity:v2(o.velocity)?vf(o.velocity):o.velocity}));
   if(reverse){r.events.reverse();r.options.reverse();r.support?.feet?.reverse();}
  }
  return f;
