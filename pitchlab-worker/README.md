@@ -20,3 +20,41 @@ Run locally:
   node pitchlab-worker/run.cjs
 
 Merging a changed approved queue to main starts the worker automatically. For manual runs, select continuous and start from task_index=0, cursor=0. Set repository variable PITCHLAB_LOOP_ENABLED=false to pause. Each successful nonempty batch that has further work schedules its successor using workflow_dispatch after a 60-second wait. Jobs are serialized; runner queuing can add delay. Source revision stays pinned for the full queue. To stop, set PITCHLAB_LOOP_ENABLED=false and disable/cancel runs; a pending continuation may need cancellation. Failures stop and require inspection; resume from the failed task and cursor after fixing it. GitHub hosted capacity, free-runner acceptable-use limits and billing remain applicable; do not run idle or duplicate work to fill time. Use a self-hosted runner for true continuous computation if desired.
+
+### Bounded parallel execution
+
+The canonical report and candidate/holdout rules are identical for serial,
+threaded and distributed execution. Baseline is evaluated once per batch
+(two deterministic evaluations per fixture); candidate ranges do not overlap.
+A central process validates exact index/profile/fixture coverage and computes
+all eligibility, deltas, tie breaks and cursor. Missing, duplicate, malformed,
+nonfinite, nondeterministic or failed results stop the batch. An effective
+profile (not raw patch key order) is the candidate identity.
+
+- Small arithmetic batches stay serial by default. For batches of at least
+  four candidates with baseline measurement time >=50 ms, use up to four
+  Node worker threads, bounded by available CPU. An explicit
+  `PITCHLAB_WORKERS=1..8` override is available for controlled local testing.
+  Physical timings/losses stay in report.json; scheduler timing is separate
+  in execution.json.
+- For expensive independent work, reviewers may set optional
+  `matrixShards: 2..8` on the approved queue task. The prepare job pins the
+  source/task hash and computes the baseline; nonoverlapping GitHub runner
+  shards execute their assigned indices, with up to four threads per shard.
+  Aggregate checks the plan digest, source, exact shard/fixture coverage and
+  recomputes the canonical report before saving it. Only a successful upload
+  and successful aggregate can trigger the 60-second continuation. A partial
+  final batch never allocates more shards than candidates.
+- Runner matrix is opt-in: do not allocate multiple hosted jobs for cheap
+  calculations whose runner provisioning/artifact overhead dominates. Choose
+  the smallest useful shard count based on measured cost and memory. Free
+  GitHub hosted capacity, concurrency, time limits and billing still apply.
+- CI tests serial/thread/matrix report equality, worker failures/timeouts,
+  tampered/missing/duplicate results, baseline/holdout constraints,
+  determinism and exact coverage. The separate matrix protocol CI also
+  exercises real Actions artifact exchange using a synthetic arithmetic
+  fixture; these fixture comparisons are not development candidates.
+
+Keep the active approved queue pinned. Retry only failed/incomplete work and
+do not count retries as new candidates. Artifact identity is sourceCommit,
+taskHash, start and end; execution.json is diagnostic metadata, not a score.

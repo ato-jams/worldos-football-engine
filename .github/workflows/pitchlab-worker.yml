@@ -43,6 +43,9 @@ jobs:
       task_index: ${{ steps.batch.outputs.task_index }}
       cursor: ${{ steps.batch.outputs.cursor }}
       source_commit: ${{ steps.batch.outputs.source_commit }}
+      parallel: ${{ steps.batch.outputs.parallel }}
+      plan_hash: ${{ steps.batch.outputs.plan_hash }}
+      shards: ${{ steps.batch.outputs.shards }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -62,24 +65,121 @@ jobs:
         with:
           node-version: '24'
       - run: node --test
-      - name: Run one bounded candidate batch
+      - name: Run or partition one bounded candidate batch
         id: batch
         env:
           TASK_INDEX: ${{ inputs.task_index || '0' }}
           CURSOR: ${{ inputs.cursor || '0' }}
           REPORT_DIR: pitchlab-worker-results
-        run: node pitchlab-worker/run.cjs
+        run: |
+          if [[ -f pitchlab-worker/dispatch.cjs ]]; then
+            node pitchlab-worker/dispatch.cjs prepare
+          else
+            node pitchlab-worker/run.cjs
+          fi
       - name: Save reproducible comparison
-        if: steps.batch.outputs.source_commit != ''
+        if: steps.batch.outputs.source_commit != '' && steps.batch.outputs.parallel != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pitchlab-comparison-${{ github.run_id }}
-          path: pitchlab-worker-results/report.json
+          path: |
+            pitchlab-worker-results/report.json
+            pitchlab-worker-results/execution.json
           if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Save pinned matrix plan and baseline
+        if: steps.batch.outputs.parallel == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pitchlab-plan-${{ github.run_id }}
+          path: pitchlab-plan.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  shard:
+    needs: develop
+    if: needs.develop.result == 'success' && needs.develop.outputs.parallel == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(needs.develop.outputs.shards || '[]') }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ needs.develop.outputs.source_commit }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pitchlab-plan-${{ github.run_id }}
+      - name: Compare independent candidate shard
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          PLAN_HASH: ${{ needs.develop.outputs.plan_hash }}
+        run: node pitchlab-worker/dispatch.cjs shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pitchlab-shard-${{ github.run_id }}-${{ matrix.shard }}
+          path: pitchlab-shard/*.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  aggregate:
+    needs: [develop, shard]
+    if: needs.develop.result == 'success' && needs.shard.result == 'success' && needs.develop.outputs.parallel == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pending: ${{ steps.batch.outputs.pending }}
+      task_index: ${{ steps.batch.outputs.task_index }}
+      cursor: ${{ steps.batch.outputs.cursor }}
+      source_commit: ${{ steps.batch.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ needs.develop.outputs.source_commit }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pitchlab-plan-${{ github.run_id }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: pitchlab-shard-${{ github.run_id }}-*
+          path: pitchlab-shards
+          merge-multiple: true
+      - name: Validate all shards, then publish one result
+        id: batch
+        env:
+          PLAN_HASH: ${{ needs.develop.outputs.plan_hash }}
+          REPORT_DIR: pitchlab-worker-results
+        run: node pitchlab-worker/dispatch.cjs aggregate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pitchlab-comparison-${{ github.run_id }}
+          path: |
+            pitchlab-worker-results/report.json
+            pitchlab-worker-results/execution.json
+          if-no-files-found: error
+          overwrite: true
           retention-days: 7
   continue:
-    needs: develop
-    if: needs.develop.result == 'success' && needs.develop.outputs.pending == 'true' && (github.event_name == 'push' || inputs.continuous) && vars.PITCHLAB_LOOP_ENABLED != 'false'
+    needs: [develop, aggregate]
+    if: >-
+      always() &&
+      needs.develop.result == 'success' &&
+      ((needs.develop.outputs.parallel != 'true' && needs.develop.outputs.pending == 'true') ||
+       (needs.aggregate.result == 'success' && needs.aggregate.outputs.pending == 'true')) &&
+      (github.event_name == 'push' || inputs.continuous) &&
+      vars.PITCHLAB_LOOP_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -89,9 +189,9 @@ jobs:
       - name: Wait 60 seconds and schedule next work batch
         env:
           GH_TOKEN: ${{ github.token }}
-          TASK_INDEX: ${{ needs.develop.outputs.task_index }}
-          CURSOR: ${{ needs.develop.outputs.cursor }}
-          SOURCE_COMMIT: ${{ needs.develop.outputs.source_commit }}
+          TASK_INDEX: ${{ needs.aggregate.outputs.task_index || needs.develop.outputs.task_index }}
+          CURSOR: ${{ needs.aggregate.outputs.cursor || needs.develop.outputs.cursor }}
+          SOURCE_COMMIT: ${{ needs.aggregate.outputs.source_commit || needs.develop.outputs.source_commit }}
         run: |
           set -euo pipefail
           sleep 60
