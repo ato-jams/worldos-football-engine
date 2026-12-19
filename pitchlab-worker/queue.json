@@ -7145,5 +7145,292 @@
       "matrixShards": 4
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-post-contact-admission-checkpoint",
+      "adapter": "adapters/post-contact-admission.cjs",
+      "evidence": "Artificial P08/P09/P10 evidence admission state machine. Ball translational impulse evidence, constant-height flat support and separation observation precede finite next-admission candidates. Distance/speed guard intervals give certification, explicit rejection or intrinsic uncertainty; finite budget gives a distinct unknown. Immutable snapshot checkpoint and bounded exact numeric memo only; no full physical movement, contact solver, biomechanical measurement or private game source.",
+      "baseline": {
+        "resume": 0,
+        "cacheSlots": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "seed": 72013,
+          "split": "train",
+          "index": 0
+        },
+        {
+          "id": "train-02",
+          "seed": 72013,
+          "split": "train",
+          "index": 1
+        },
+        {
+          "id": "train-03",
+          "seed": 72013,
+          "split": "train",
+          "index": 2
+        },
+        {
+          "id": "train-04",
+          "seed": 72013,
+          "split": "train",
+          "index": 3
+        },
+        {
+          "id": "train-05",
+          "seed": 72013,
+          "split": "train",
+          "index": 4
+        },
+        {
+          "id": "train-06",
+          "seed": 72013,
+          "split": "train",
+          "index": 5
+        },
+        {
+          "id": "train-07",
+          "seed": 72013,
+          "split": "train",
+          "index": 6
+        },
+        {
+          "id": "train-08",
+          "seed": 72013,
+          "split": "train",
+          "index": 7
+        },
+        {
+          "id": "train-09",
+          "seed": 72013,
+          "split": "train",
+          "index": 8
+        },
+        {
+          "id": "train-10",
+          "seed": 72013,
+          "split": "train",
+          "index": 9
+        },
+        {
+          "id": "train-11",
+          "seed": 72013,
+          "split": "train",
+          "index": 10
+        },
+        {
+          "id": "train-12",
+          "seed": 72013,
+          "split": "train",
+          "index": 11
+        },
+        {
+          "id": "train-13",
+          "seed": 72013,
+          "split": "train",
+          "index": 12
+        },
+        {
+          "id": "train-14",
+          "seed": 72013,
+          "split": "train",
+          "index": 13
+        },
+        {
+          "id": "train-15",
+          "seed": 72013,
+          "split": "train",
+          "index": 14
+        },
+        {
+          "id": "train-16",
+          "seed": 72013,
+          "split": "train",
+          "index": 15
+        },
+        {
+          "id": "train-17",
+          "seed": 72013,
+          "split": "train",
+          "index": 16
+        },
+        {
+          "id": "train-18",
+          "seed": 72013,
+          "split": "train",
+          "index": 17
+        },
+        {
+          "id": "train-19",
+          "seed": 72013,
+          "split": "train",
+          "index": 18
+        },
+        {
+          "id": "train-20",
+          "seed": 72013,
+          "split": "train",
+          "index": 19
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 0
+        },
+        {
+          "id": "holdout-02",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 1
+        },
+        {
+          "id": "holdout-03",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 2
+        },
+        {
+          "id": "holdout-04",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 3
+        },
+        {
+          "id": "holdout-05",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 4
+        },
+        {
+          "id": "holdout-06",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 5
+        },
+        {
+          "id": "holdout-07",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 6
+        },
+        {
+          "id": "holdout-08",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 7
+        },
+        {
+          "id": "holdout-09",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 8
+        },
+        {
+          "id": "holdout-10",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 9
+        },
+        {
+          "id": "holdout-11",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 10
+        },
+        {
+          "id": "holdout-12",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 11
+        },
+        {
+          "id": "holdout-13",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 12
+        },
+        {
+          "id": "holdout-14",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 13
+        },
+        {
+          "id": "holdout-15",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 14
+        },
+        {
+          "id": "holdout-16",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 15
+        },
+        {
+          "id": "holdout-17",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 16
+        },
+        {
+          "id": "holdout-18",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 17
+        },
+        {
+          "id": "holdout-19",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 18
+        },
+        {
+          "id": "holdout-20",
+          "seed": 98179,
+          "split": "holdout",
+          "index": 19
+        }
+      ],
+      "candidates": [
+        {
+          "resume": 1,
+          "cacheSlots": 0
+        },
+        {
+          "resume": 0,
+          "cacheSlots": 4
+        },
+        {
+          "resume": 1,
+          "cacheSlots": 4
+        },
+        {
+          "resume": 0,
+          "cacheSlots": 8
+        },
+        {
+          "resume": 1,
+          "cacheSlots": 8
+        },
+        {
+          "resume": 0,
+          "cacheSlots": 16
+        },
+        {
+          "resume": 1,
+          "cacheSlots": 16
+        }
+      ],
+      "batchSize": 7,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
