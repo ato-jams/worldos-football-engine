@@ -70,3 +70,7 @@ trajectory samples. Use the full report for adoption; summaries never replace
 full physical evidence, Sites regression or actual integration. The counts
 include baseline evaluations as indicated, but exclude CI plumbing tests and
 do not turn candidate counts into development-loop counts.
+
+### Independent post-contact admission checkpoint
+
+See [POST-CONTACT-ADMISSION.md](POST-CONTACT-ADMISSION.md) for the synthetic P08–P10 evidence, finite budget, refusal/unknown distinction and checkpoint parity model. This is bookkeeping and endpoint-admission verification, not full-body motion generation or evidence of Sites adoption.
