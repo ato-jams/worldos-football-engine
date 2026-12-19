@@ -58,3 +58,15 @@ profile (not raw patch key order) is the candidate identity.
 Keep the active approved queue pinned. Retry only failed/incomplete work and
 do not count retries as new candidates. Artifact identity is sourceCommit,
 taskHash, start and end; execution.json is diagnostic metadata, not a score.
+
+### Compact readback and accounting
+
+The comparison artifact also contains `summary.json`, a compact index of all
+candidate profiles, scores, actual guard/holdout rejection reasons, worst
+holdout regression, best index and exact counts of candidate/profile-fixture
+pairs and deterministic repeat calls. The Action step summary and a single
+`PITCHLAB_SUMMARY` log line expose the same triage data without loading all
+trajectory samples. Use the full report for adoption; summaries never replace
+full physical evidence, Sites regression or actual integration. The counts
+include baseline evaluations as indicated, but exclude CI plumbing tests and
+do not turn candidate counts into development-loop counts.

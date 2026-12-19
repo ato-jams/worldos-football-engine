@@ -6,6 +6,8 @@ on:
       - 'pitchlab-worker/run.cjs'
       - 'pitchlab-worker/dispatch.cjs'
       - 'pitchlab-worker/parallel.test.cjs'
+      - 'pitchlab-worker/summary.cjs'
+      - 'pitchlab-worker/summary.test.cjs'
       - 'pitchlab-worker/test-fixtures/**'
       - '.github/workflows/pitchlab-worker.yml'
       - '.github/workflows/pitchlab-matrix-ci.yml'

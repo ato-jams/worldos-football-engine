@@ -6,6 +6,7 @@ const os=require('node:os');
 const {isDeepStrictEqual}=require('node:util');
 const {execFileSync}=require('node:child_process');
 const {Worker,isMainThread,parentPort,workerData}=require('node:worker_threads');
+const {buildSummary,summaryText}=require('./summary.cjs');
 const root=path.resolve(__dirname,'..');
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const fail=m=>{throw new Error(m)};
@@ -180,6 +181,10 @@ function saveReport(result,taskIndex,queue,execution){
  fs.mkdirSync(dest,{recursive:true});
  fs.writeFileSync(path.join(dest,'report.json'),JSON.stringify(result,null,2)+'\n');
  if(execution)fs.writeFileSync(path.join(dest,'execution.json'),JSON.stringify(execution,null,2)+'\n');
+ const summary=buildSummary(queue.tasks[taskIndex],result,execution);
+ fs.writeFileSync(path.join(dest,'summary.json'),JSON.stringify(summary,null,2)+'\n');
+ if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summaryText(summary));
+ console.log('PITCHLAB_SUMMARY '+JSON.stringify(summary));
  const nextTask=result.next===null?taskIndex+1:taskIndex;
  publish({pending:String(nextTask<queue.tasks.length),task_index:nextTask,cursor:result.next??0,source_commit:result.sourceCommit});
  console.log(JSON.stringify({id:result.task,start:result.start,end:result.end,eligible:result.trials.filter(t=>t.eligible).length,nextTask,cursor:result.next??0,execution}));
