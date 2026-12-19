@@ -2,103 +2,199 @@
   "schema": 1,
   "tasks": [
     {
-      "id": "synthetic-acceleration-continuous-hermite-bridge",
-      "adapter": "adapters/hermite-accel-bridge.cjs",
-      "evidence": "P05/P07/P09 standalone synthetic 1-D fixed-duration polynomial bridge; estimates of junction acceleration jump, analytic jerk energy and acceleration extrema. No Sites code, empirical fixtures or private calibration; compare mathematically defined endpoint constraints.",
+      "id": "synthetic-sweep-endpoint-cone-certification",
+      "adapter": "adapters/segment-clearance.cjs",
+      "evidence": "P05/P07 standalone analytical artificial planar point/disk sweeps. Lipschitz distance bounds, analytical linear and circular extrema. No Sites code, private fixtures or human measurements. Work = signed distance calls, no empirical speed claim.",
       "baseline": {
-        "match": 0
+        "endpoints": false
       },
       "training": [
         {
-          "id": "short-forward",
-          "T": 0.18,
-          "p0": 0,
-          "p1": 0.08,
-          "v0": 0.4,
-          "v1": 0.2,
-          "a0": 18,
-          "a1": 0,
-          "accBudget": 1000
+          "id": "parallel-near",
+          "kind": "line",
+          "start": [
+            -1,
+            0.105
+          ],
+          "delta": [
+            2,
+            0
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         },
         {
-          "id": "long-reverse",
-          "T": 0.32,
-          "p0": 0.8,
-          "p1": 0.15,
-          "v0": -0.7,
-          "v1": -0.2,
-          "a0": -11,
-          "a1": 0,
-          "accBudget": 1000
+          "id": "near-end",
+          "kind": "line",
+          "start": [
+            -1,
+            0.16
+          ],
+          "delta": [
+            1,
+            0
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         },
         {
-          "id": "stationary-start",
-          "T": 0.26,
-          "p0": -0.1,
-          "p1": 0.05,
-          "v0": 0,
-          "v1": 0.1,
-          "a0": 6,
-          "a1": 0,
-          "accBudget": 1000
+          "id": "grazing-tilt",
+          "kind": "line",
+          "start": [
+            -0.9,
+            0.301
+          ],
+          "delta": [
+            1.7,
+            -0.27
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
+        },
+        {
+          "id": "arc-near",
+          "kind": "arc",
+          "r": 1,
+          "angle": -1.1,
+          "turn": 2.2,
+          "obstacle": [
+            0.895,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
+        },
+        {
+          "id": "arc-collision",
+          "kind": "arc",
+          "r": 1,
+          "angle": -0.8,
+          "turn": 2.1,
+          "obstacle": [
+            0.91,
+            0.05
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         }
       ],
       "holdout": [
         {
-          "id": "small-deceleration",
-          "T": 0.21,
-          "p0": 0.1,
-          "p1": 0.18,
-          "v0": 0.8,
-          "v1": 0,
-          "a0": -19,
-          "a1": 0,
-          "accBudget": 1000
+          "id": "near-end-other",
+          "kind": "line",
+          "start": [
+            0.12,
+            -0.1
+          ],
+          "delta": [
+            0.0,
+            1
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         },
         {
-          "id": "nonzero-final",
-          "T": 0.4,
-          "p0": 1.5,
-          "p1": 1.8,
-          "v0": -0.3,
-          "v1": 0.9,
-          "a0": 8,
-          "a1": 2,
-          "accBudget": 1000
+          "id": "diagonal",
+          "kind": "line",
+          "start": [
+            -0.7,
+            0.13
+          ],
+          "delta": [
+            1.2,
+            0.03
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         },
         {
-          "id": "short-negative",
-          "T": 0.12,
-          "p0": 0.05,
-          "p1": 0.02,
-          "v0": -0.8,
-          "v1": 0.1,
-          "a0": -12,
-          "a1": -1,
-          "accBudget": 1000
+          "id": "crossing",
+          "kind": "line",
+          "start": [
+            -0.8,
+            0.01
+          ],
+          "delta": [
+            1.8,
+            0
+          ],
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         },
         {
-          "id": "zero-initial",
-          "T": 0.3,
-          "p0": 0.12,
-          "p1": 0.24,
-          "v0": 0.1,
-          "v1": 0.3,
-          "a0": 0,
-          "a1": 0,
-          "accBudget": 1000
+          "id": "short-arc",
+          "kind": "arc",
+          "r": 1,
+          "angle": -0.4,
+          "turn": 0.8,
+          "obstacle": [
+            0.86,
+            0.1
+          ],
+          "radius": 0.1,
+          "margin": 0.002
+        },
+        {
+          "id": "rotate-reverse",
+          "kind": "arc",
+          "r": 1,
+          "angle": 1.0,
+          "turn": -2.4,
+          "obstacle": [
+            0.9,
+            -0.29
+          ],
+          "radius": 0.05,
+          "margin": 0.002
+        },
+        {
+          "id": "distant",
+          "kind": "arc",
+          "r": 1,
+          "angle": -0.8,
+          "turn": 1.7,
+          "obstacle": [
+            0,
+            0
+          ],
+          "radius": 0.1,
+          "margin": 0.002
         }
       ],
       "candidates": [
         {
-          "match": 0.5
+          "endpoints": true
         },
         {
-          "match": 1
+          "adaptive": true
         }
       ],
       "batchSize": 2,
-      "minImprovement": 1e-06,
+      "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
   ]
