@@ -7143,9 +7143,7 @@
       "minImprovement": 0.0001,
       "maxHoldoutRegression": 1e-9,
       "matrixShards": 4
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-post-contact-admission-checkpoint",
       "adapter": "adapters/post-contact-admission.cjs",
@@ -7432,5 +7430,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
