@@ -7429,9 +7429,7 @@
       "batchSize": 7,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-explicit-step-context-ledger",
       "adapter": "adapters/step-context-ledger.cjs",
@@ -7694,5 +7692,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
