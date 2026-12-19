@@ -29,7 +29,7 @@ function aggregate(plan,queue,source,digest,results){
 }
 async function prepare(){
  const {queue,taskIndex,start,task}=request();
- if(!task){publish({pending:'false',parallel:'false'});console.log('No approved work. Idle.');return;}
+ if(!task){publish({pending:'false',parallel:'false',archive:'false'});console.log('No approved work. Idle.');return;}
  validateTask(task);
  if((task.matrixShards??1)<2||Math.min(task.batchSize,task.candidates.length-start)<2){
   const {result,execution}=await parallelBatch(task,adapterPath(task),start);

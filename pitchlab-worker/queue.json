@@ -3547,9 +3547,7 @@
       "batchSize": 24,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 1e-7
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-low-speed-articulated-swing-retiming",
       "adapter": "adapters/low-speed-articulated-swing.cjs",
@@ -7146,5 +7144,6 @@
       "maxHoldoutRegression": 1e-9,
       "matrixShards": 4
     }
-  ]
+  ],
+  "tasks": []
 }

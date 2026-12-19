@@ -161,16 +161,18 @@ function sourceCommit(){
  return sha;
 }
 function getQueue(){
- const queue=read(path.join(__dirname,'queue.json'));
- if(queue.schema!==1||!Array.isArray(queue.tasks))fail('invalid queue');
+ const queue=read(process.env.QUEUE_FILE??path.join(__dirname,'queue.json'));
+ if(queue.schema!==1||!Array.isArray(queue.tasks)||!(queue.completedTasks===undefined||Array.isArray(queue.completedTasks)))fail('invalid queue');
  if(new Set(queue.tasks.map(x=>x.id)).size!==queue.tasks.length)fail('duplicate task ids');
+ const completed=queue.completedTasks??[],ids=[...completed,...queue.tasks].map(x=>x&&x.id);
+ if(ids.some(x=>typeof x!=='string')||new Set(ids).size!==ids.length)fail('duplicate or invalid active/completed task ids');
  return queue;
 }
-function request(){
- const queue=getQueue(),taskIndex=Number(process.env.TASK_INDEX||0),start=Number(process.env.CURSOR||0);
+function selectRequest(queue,taskIndex=0,start=0){
  if(!Number.isInteger(taskIndex)||taskIndex<0||taskIndex>queue.tasks.length)fail('invalid task index');
  return {queue,taskIndex,start,task:queue.tasks[taskIndex]};
 }
+function request(){return selectRequest(getQueue(),Number(process.env.TASK_INDEX||0),Number(process.env.CURSOR||0));}
 function publish(kv){
  const out=process.env.GITHUB_OUTPUT;
  if(out)fs.appendFileSync(out,Object.entries(kv).map(([k,v])=>k+'='+v+'\n').join(''));
@@ -185,9 +187,11 @@ function saveReport(result,taskIndex,queue,execution){
  fs.writeFileSync(path.join(dest,'summary.json'),JSON.stringify(summary,null,2)+'\n');
  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summaryText(summary));
  console.log('PITCHLAB_SUMMARY '+JSON.stringify(summary));
- const nextTask=result.next===null?taskIndex+1:taskIndex;
- publish({pending:String(nextTask<queue.tasks.length),task_index:nextTask,cursor:result.next??0,source_commit:result.sourceCommit});
- console.log(JSON.stringify({id:result.task,start:result.start,end:result.end,eligible:result.trials.filter(t=>t.eligible).length,nextTask,cursor:result.next??0,execution}));
+ const complete=result.next===null;
+ publish({pending:String(!complete),task_index:taskIndex,cursor:result.next??0,source_commit:result.sourceCommit,
+  archive:String(complete),completed_task:complete?result.task:'',completed_task_hash:complete?result.taskHash:''});
+ console.log(JSON.stringify({id:result.task,start:result.start,end:result.end,eligible:result.trials.filter(t=>t.eligible).length,
+  taskIndex,cursor:result.next??0,archive:complete,execution}));
 }
 async function main(){
  const {queue,taskIndex,start,task}=request();
@@ -200,4 +204,4 @@ if(!isMainThread){
  const adapter=require(adapterPath);
  parentPort.postMessage(indices(range.start,range.end).map(i=>evaluateTrial(task,adapter,i)));
 }else if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
-module.exports={batch,validateTask,prepareBatch,checkPrepared,finishBatch,evaluateTrial,evaluateRange,parallelBatch,partition,defaultWorkers,sourceCommit,getQueue,request,publish,saveReport,hash,read};
+module.exports={batch,validateTask,prepareBatch,checkPrepared,finishBatch,evaluateTrial,evaluateRange,parallelBatch,partition,defaultWorkers,sourceCommit,getQueue,selectRequest,request,publish,saveReport,hash,read};

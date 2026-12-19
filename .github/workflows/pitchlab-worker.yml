@@ -46,6 +46,9 @@ jobs:
       parallel: ${{ steps.batch.outputs.parallel }}
       plan_hash: ${{ steps.batch.outputs.plan_hash }}
       shards: ${{ steps.batch.outputs.shards }}
+      archive: ${{ steps.batch.outputs.archive }}
+      completed_task: ${{ steps.batch.outputs.completed_task }}
+      completed_task_hash: ${{ steps.batch.outputs.completed_task_hash }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -141,6 +144,9 @@ jobs:
       task_index: ${{ steps.batch.outputs.task_index }}
       cursor: ${{ steps.batch.outputs.cursor }}
       source_commit: ${{ steps.batch.outputs.source_commit }}
+      archive: ${{ steps.batch.outputs.archive }}
+      completed_task: ${{ steps.batch.outputs.completed_task }}
+      completed_task_hash: ${{ steps.batch.outputs.completed_task_hash }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -173,6 +179,56 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+  archive:
+    needs: [develop, aggregate]
+    if: >-
+      always() && !cancelled() &&
+      needs.develop.result == 'success' &&
+      ((needs.develop.outputs.parallel != 'true' && needs.develop.outputs.archive == 'true') ||
+       (needs.aggregate.result == 'success' && needs.aggregate.outputs.archive == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Archive the exactly completed approved task
+        id: archive
+        env:
+          COMPLETED_TASK: ${{ needs.aggregate.outputs.completed_task || needs.develop.outputs.completed_task }}
+          COMPLETED_TASK_HASH: ${{ needs.aggregate.outputs.completed_task_hash || needs.develop.outputs.completed_task_hash }}
+        run: node pitchlab-worker/archive-queue.cjs
+      - name: Commit queue transition
+        if: steps.archive.outputs.changed == 'true'
+        env:
+          COMPLETED_TASK: ${{ needs.aggregate.outputs.completed_task || needs.develop.outputs.completed_task }}
+        run: |
+          set -euo pipefail
+          git diff --check
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add pitchlab-worker/queue.json
+          if git diff --cached --quiet; then
+            echo 'Expected queue transition is empty.' >&2
+            exit 1
+          fi
+          git commit -m "Archive completed worker task $COMPLETED_TASK"
+          git push origin HEAD:main
+      - name: Schedule the next approved task
+        if: steps.archive.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SOURCE_COMMIT=$(git rev-parse HEAD)
+          gh workflow run pitchlab-worker.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f task_index=0 -f cursor=0 -f source_commit="$SOURCE_COMMIT" -f continuous=true
   continue:
     needs: [develop, aggregate]
     if: >-
