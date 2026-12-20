@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A=require('./observe-only-work-ledger.cjs');
+const recipes=split=>Array.from({length:16},(_,index)=>({id:split+'-'+String(index+1).padStart(2,'0'),split,seed:(split==='train'?67231:190087)+index*7919,index}));
+const training=recipes('train'),holdout=recipes('holdout');
+const baseline={thread:0,precharge:0,retain:0,snapshot:0};
+const best={thread:1,precharge:1,retain:1,snapshot:1};
+const candidates=[{thread:1},{thread:1,precharge:1},{thread:1,precharge:1,retain:1},{thread:1,precharge:1,retain:1,snapshot:1},{thread:0,precharge:1,retain:1,snapshot:1}];
+const profile=patch=>({...baseline,...patch});
+test('best profile preserves domain output and captures exact detached work',()=>{for(const r of [...training,...holdout]){const x=A.evaluate(best,r);assert.equal(x.loss,0,r.id);assert.ok(x.ok&&x.detached&&x.parity);}});
+test('baseline exposes missing nested, post-charge, refundable and alias behavior',()=>{for(const r of [...training,...holdout])assert.ok(A.evaluate(baseline,r).loss>=0);assert.ok([...training,...holdout].some(r=>A.evaluate(baseline,r).loss>0));});
+test('every candidate is deterministic and never mutates its recipe',()=>{for(const r of [...training,...holdout])for(const patch of candidates){const p=profile(patch),before=JSON.stringify(r),a=A.evaluate(p,r),b=A.evaluate(p,r);assert.deepEqual(a,b);assert.equal(JSON.stringify(r),before);assert.ok(a.ok);}});
+test('progressive contract flags improve aggregate loss',()=>{const sums=[baseline,...candidates.map(profile)].map(p=>training.reduce((s,r)=>s+A.evaluate(p,r).loss,0));assert.ok(sums[0]>sums[1]);assert.ok(sums[1]>sums[2]);assert.ok(sums[2]>sums[3]);assert.ok(sums[3]>sums[4]);assert.equal(sums[4],0);assert.ok(sums[5]>0);});
+test('discarded, rejected and exception work remains charged',()=>{for(const index of [3,5,6,7,8,9,10,11,12]){const x=A.evaluate(best,training[index]);assert.equal(x.loss,0);assert.ok(x.ledger.length>0,training[index].id);}});
+test('same local IDs are distinguished by scoped span lineage',()=>{const x=A.evaluate(best,training[13]),same=x.ledger.filter(e=>e.local==='same');assert.equal(same.length,2);assert.notEqual(same[0].span,same[1].span);});
+test('no-work recipe records no domain work',()=>{const x=A.evaluate(best,training[15]);assert.equal(x.loss,0);assert.deepEqual(x.ledger,[]);});
