@@ -8241,9 +8241,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-observe-only-work-ledger-topology",
       "adapter": "adapters/observe-only-work-ledger.cjs",
@@ -8481,5 +8479,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
