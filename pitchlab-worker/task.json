@@ -1,7 +1,7 @@
 {
-  "id": "synthetic-post-impact-discrete-seed-parity",
-  "adapter": "adapters/post-impact-discrete-seed.cjs",
-  "evidence": "Already-public ball-core.cjs split-tick strike with artificial 3D rigid-point foot samples, actual momentum/spin/event checks, both-foot sampled histories and next-tick acceleration guard. Numerical parity of a synthetic state boundary only; no private source, archive, human measurements, anatomical feasibility or gameplay claim.",
+  "id": "synthetic-touchdown-pivot-rate-parity",
+  "adapter": "adapters/touchdown-pivot-rate.cjs",
+  "evidence": "Independent artificial sagittal sole segment in 3D yaw direction, actual consecutive landing sample versus old support rate and zero reset, exact floor-anchor/pivot switch and independent next-tick discrete guard oracle. No game source, archive, human measurements, force or anatomical feasibility.",
   "baseline": {
     "mode": 0
   },
@@ -9,164 +9,164 @@
     {
       "id": "train-01",
       "index": 0,
-      "seed": 829993
+      "seed": 490147
     },
     {
       "id": "train-02",
       "index": 1,
-      "seed": 839202
+      "seed": 499386
     },
     {
       "id": "train-03",
       "index": 2,
-      "seed": 848411
+      "seed": 508625
     },
     {
       "id": "train-04",
       "index": 3,
-      "seed": 857620
+      "seed": 517864
     },
     {
       "id": "train-05",
       "index": 4,
-      "seed": 866829
+      "seed": 527103
     },
     {
       "id": "train-06",
       "index": 5,
-      "seed": 876038
+      "seed": 536342
     },
     {
       "id": "train-07",
       "index": 6,
-      "seed": 885247
+      "seed": 545581
     },
     {
       "id": "train-08",
       "index": 7,
-      "seed": 894456
+      "seed": 554820
     },
     {
       "id": "train-09",
       "index": 8,
-      "seed": 903665
+      "seed": 564059
     },
     {
       "id": "train-10",
       "index": 9,
-      "seed": 912874
+      "seed": 573298
     },
     {
       "id": "train-11",
       "index": 10,
-      "seed": 922083
+      "seed": 582537
     },
     {
       "id": "train-12",
       "index": 11,
-      "seed": 931292
+      "seed": 591776
     },
     {
       "id": "train-13",
       "index": 12,
-      "seed": 940501
+      "seed": 601015
     },
     {
       "id": "train-14",
       "index": 13,
-      "seed": 949710
+      "seed": 610254
     },
     {
       "id": "train-15",
       "index": 14,
-      "seed": 958919
+      "seed": 619493
     },
     {
       "id": "train-16",
       "index": 15,
-      "seed": 968128
+      "seed": 628732
     }
   ],
   "holdout": [
     {
       "id": "holdout-01",
       "index": 0,
-      "seed": 1847731
+      "seed": 928511
     },
     {
       "id": "holdout-02",
       "index": 1,
-      "seed": 1856940
+      "seed": 937750
     },
     {
       "id": "holdout-03",
       "index": 2,
-      "seed": 1866149
+      "seed": 946989
     },
     {
       "id": "holdout-04",
       "index": 3,
-      "seed": 1875358
+      "seed": 956228
     },
     {
       "id": "holdout-05",
       "index": 4,
-      "seed": 1884567
+      "seed": 965467
     },
     {
       "id": "holdout-06",
       "index": 5,
-      "seed": 1893776
+      "seed": 974706
     },
     {
       "id": "holdout-07",
       "index": 6,
-      "seed": 1902985
+      "seed": 983945
     },
     {
       "id": "holdout-08",
       "index": 7,
-      "seed": 1912194
+      "seed": 993184
     },
     {
       "id": "holdout-09",
       "index": 8,
-      "seed": 1921403
+      "seed": 1002423
     },
     {
       "id": "holdout-10",
       "index": 9,
-      "seed": 1930612
+      "seed": 1011662
     },
     {
       "id": "holdout-11",
       "index": 10,
-      "seed": 1939821
+      "seed": 1020901
     },
     {
       "id": "holdout-12",
       "index": 11,
-      "seed": 1949030
+      "seed": 1030140
     },
     {
       "id": "holdout-13",
       "index": 12,
-      "seed": 1958239
+      "seed": 1039379
     },
     {
       "id": "holdout-14",
       "index": 13,
-      "seed": 1967448
+      "seed": 1048618
     },
     {
       "id": "holdout-15",
       "index": 14,
-      "seed": 1976657
+      "seed": 1057857
     },
     {
       "id": "holdout-16",
       "index": 15,
-      "seed": 1985866
+      "seed": 1067096
     }
   ],
   "candidates": [
@@ -175,15 +175,9 @@
     },
     {
       "mode": 2
-    },
-    {
-      "mode": 3
-    },
-    {
-      "mode": 4
     }
   ],
-  "batchSize": 4,
+  "batchSize": 2,
   "minImprovement": 0.001,
   "maxHoldoutRegression": 0
 }
