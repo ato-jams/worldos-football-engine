@@ -14058,5 +14058,512 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-closed-column-mesh-surface-query-parity",
+      "adapter": "adapters/mesh-surface-bridge.cjs",
+      "evidence": "Public synthetic P05–09 closed convex paired-rim triangle mesh; validate full fan/side topology and strict half-plane convexity, derive same-centre inner solid prism and outer AABB for existing polynomial sweep. Fixed pivot-rule premise; no inference of boundary contact from solid overlap. Repeated exact boundary/solid point-distance queries in continuous linear pose and ball clearance; compare original-order full triangle scan, per-triangle conservative AABBs, two deterministic median-split BVH leaf sizes. Same exact distance primitive, original face index tie, same margin, same Lipschitz recursion and finite depth. Independent analytic distance and geometry checks, sampled falsification of clears and strict witness; unknown invalid/uncertain premises. Loss is exact triangle-distance primitive evaluation count, extra bounds/build/wall separately. No private geometry, measurements, dynamics, or production adoption.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "mesh-surf-train-0",
+          "seed": 411207,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-1",
+          "seed": 426998,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-2",
+          "seed": 442789,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-3",
+          "seed": 458580,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-4",
+          "seed": 474371,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-5",
+          "seed": 490162,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-6",
+          "seed": 505953,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-7",
+          "seed": 521744,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-8",
+          "seed": 537535,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-9",
+          "seed": 553326,
+          "index": 9,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-10",
+          "seed": 569117,
+          "index": 10,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-11",
+          "seed": 584908,
+          "index": 11,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-12",
+          "seed": 600699,
+          "index": 12,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-13",
+          "seed": 616490,
+          "index": 13,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-14",
+          "seed": 632281,
+          "index": 14,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-15",
+          "seed": 648072,
+          "index": 15,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-16",
+          "seed": 663863,
+          "index": 16,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-17",
+          "seed": 679654,
+          "index": 17,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-18",
+          "seed": 695445,
+          "index": 18,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-19",
+          "seed": 711236,
+          "index": 19,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-20",
+          "seed": 727027,
+          "index": 20,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-21",
+          "seed": 742818,
+          "index": 21,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-22",
+          "seed": 758609,
+          "index": 22,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-23",
+          "seed": 774400,
+          "index": 23,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-24",
+          "seed": 790191,
+          "index": 24,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-25",
+          "seed": 805982,
+          "index": 25,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-26",
+          "seed": 821773,
+          "index": 26,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-27",
+          "seed": 837564,
+          "index": 27,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-28",
+          "seed": 853355,
+          "index": 28,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-29",
+          "seed": 869146,
+          "index": 29,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-30",
+          "seed": 884937,
+          "index": 30,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-31",
+          "seed": 900728,
+          "index": 31,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-32",
+          "seed": 916519,
+          "index": 32,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-33",
+          "seed": 932310,
+          "index": 33,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-34",
+          "seed": 948101,
+          "index": 34,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-35",
+          "seed": 963892,
+          "index": 35,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-36",
+          "seed": 979683,
+          "index": 36,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-37",
+          "seed": 995474,
+          "index": 37,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-38",
+          "seed": 1011265,
+          "index": 38,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-39",
+          "seed": 1027056,
+          "index": 39,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-40",
+          "seed": 1042847,
+          "index": 40,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-41",
+          "seed": 1058638,
+          "index": 41,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-42",
+          "seed": 1074429,
+          "index": 42,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-43",
+          "seed": 1090220,
+          "index": 43,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-44",
+          "seed": 1106011,
+          "index": 44,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-45",
+          "seed": 1121802,
+          "index": 45,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-46",
+          "seed": 1137593,
+          "index": 46,
+          "family": 0
+        },
+        {
+          "id": "mesh-surf-train-47",
+          "seed": 1153384,
+          "index": 47,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "mesh-surf-hold-0",
+          "seed": 8215711,
+          "index": 140,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-1",
+          "seed": 8233104,
+          "index": 141,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-2",
+          "seed": 8250497,
+          "index": 142,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-3",
+          "seed": 8267890,
+          "index": 143,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-4",
+          "seed": 8285283,
+          "index": 144,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-5",
+          "seed": 8302676,
+          "index": 145,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-6",
+          "seed": 8320069,
+          "index": 146,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-7",
+          "seed": 8337462,
+          "index": 147,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-8",
+          "seed": 8354855,
+          "index": 148,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-9",
+          "seed": 8372248,
+          "index": 149,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-10",
+          "seed": 8389641,
+          "index": 150,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-11",
+          "seed": 8407034,
+          "index": 151,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-12",
+          "seed": 8424427,
+          "index": 152,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-13",
+          "seed": 8441820,
+          "index": 153,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-14",
+          "seed": 8459213,
+          "index": 154,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-15",
+          "seed": 8476606,
+          "index": 155,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-16",
+          "seed": 8493999,
+          "index": 156,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-17",
+          "seed": 8511392,
+          "index": 157,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-18",
+          "seed": 8528785,
+          "index": 158,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-19",
+          "seed": 8546178,
+          "index": 159,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-20",
+          "seed": 8563571,
+          "index": 160,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-21",
+          "seed": 8580964,
+          "index": 161,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-22",
+          "seed": 8598357,
+          "index": 162,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-23",
+          "seed": 8615750,
+          "index": 163,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-24",
+          "seed": 8633143,
+          "index": 164,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-25",
+          "seed": 8650536,
+          "index": 165,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-26",
+          "seed": 8667929,
+          "index": 166,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-27",
+          "seed": 8685322,
+          "index": 167,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-28",
+          "seed": 8702715,
+          "index": 168,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-29",
+          "seed": 8720108,
+          "index": 169,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-30",
+          "seed": 8737501,
+          "index": 170,
+          "family": 1
+        },
+        {
+          "id": "mesh-surf-hold-31",
+          "seed": 8754894,
+          "index": 171,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        }
+      ],
+      "batchSize": 3,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
