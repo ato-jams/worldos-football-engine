@@ -11,13 +11,13 @@ function same(a,b){
  const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&same(a[k],b[k]));
 }
 const nwork=()=>({constraints:0,boxScans:0,boxVertices:0,cornerChecks:0,skips:0,clipCalls:0,vertexEvals:0,intersections:0,skipAuditVertices:0,skipAuditViolations:0,invalid:0,projectionChecks:0});
-function hull(rows){
- const ps=[...rows].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- const chain=ps=>{const h=[];for(const p of ps){while(h.length>=2&&cross(h.at(-2),h.at(-1),p)<=1e-12)h.pop();h.push(p);}return h;};
+function hull(rows,geom){
+ const ps=[...rows].sort((a,b)=>{if(geom)geom.sort++;return a[0]-b[0]||a[1]-b[1];});
+ const chain=ps=>{const h=[];for(const p of ps){while(h.length>=2&&(geom&&(geom.cross++),cross(h.at(-2),h.at(-1),p)<=1e-12))h.pop();h.push(p);}return h;};
  return chain(ps).slice(0,-1).concat(chain(ps.slice().reverse()).slice(0,-1));
 }
-function valid(f){
- return f&&Array.isArray(f.feet)&&f.feet.length===2&&f.feet.every(P=>Array.isArray(P)&&P.length>=3&&P.length<=12&&P.every(vec)&&hull(P).length>=3)&&vec(f.p)&&vec(f.v)&&vec(f.drag)&&vec(f.wanted)&&
+function valid(f,prepared,geom){
+ return f&&Array.isArray(f.feet)&&f.feet.length===2&&(prepared||f.feet.every(P=>Array.isArray(P)&&P.length>=3&&P.length<=12&&P.every(vec)&&hull(P,geom).length>=3))&&vec(f.p)&&vec(f.v)&&vec(f.drag)&&vec(f.wanted)&&
  [f.z,f.zv,f.N,f.m,f.g,f.dz,f.cap,f.dt,f.lo,f.hi,f.margin].every(Number.isFinite)&&
  f.z>=.35&&f.z<=2&&Math.abs(f.zv)<=5&&f.N>=30&&f.N<=2500&&f.m>=30&&f.m<=180&&f.g>=8&&f.g<=12&&Math.abs(f.dz)<=40&&f.cap>=0&&f.cap<=3000&&f.dt>=.001&&f.dt<=.02&&f.lo>=0&&f.hi<=1&&f.lo<=f.hi&&f.margin>=0&&f.margin<=.03;
 }
@@ -43,14 +43,14 @@ function bounds(poly,w){
  for(const p of poly){xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);}
  return [xmin,xmax,ymin,ymax];
 }
-function planes(f){
- const all=hull(f.feet.flat());
+function planes(f,prepared,geom){
+ const all=prepared?prepared.all:hull(f.feet.flat(),geom);
  if(all.length<3)return [];
  const nextZ=f.z+f.zv*f.dt+.5*(f.N/f.m-f.g+f.dz/f.m)*f.dt*f.dt;
  const tau=Math.sqrt(Math.max(.35,nextZ)/f.g);
  const out=[];
  for(let i=0;i<all.length;i++){
-  const a=all[i],b=all[(i+1)%all.length],e=sub(b,a),L=Math.hypot(...e);
+  const a=all[i],b=all[(i+1)%all.length],e=prepared?prepared.edges[i].e:sub(b,a),L=prepared?prepared.edges[i].L:Math.hypot(...e);if(geom&&!prepared)geom.lengths++;
   if(L<1e-12)continue;
   for(const [k,h] of [[.5*f.dt*f.dt,f.dt],[.5*f.dt*f.dt+tau*f.dt,f.dt+tau]]){
    const fn=c=>cross(a,b,[0,1].map(i=>f.p[i]+f.v[i]*h+k*((f.p[i]-c[i])*f.N/f.z+f.drag[i])/f.m))-f.margin*L;
@@ -59,10 +59,10 @@ function planes(f){
  }
  return out;
 }
-function weighted(f){
+function weighted(f,geom){
  const rows=[];
  for(const w of [f.lo,f.hi])for(const a of f.feet[0])for(const b of f.feet[1])rows.push([w*a[0]+(1-w)*b[0],w*a[1]+(1-w)*b[1],w]);
- return hull(rows);
+ return hull(rows,geom);
 }
 function project(poly,f,w){
  if(poly.length<3)return null;
@@ -99,10 +99,10 @@ function project(poly,f,w){
  share=Math.max(f.lo,Math.min(f.hi,share));
  return {cop:best.slice(0,2),share,force:best.slice(0,2).map((c,i)=>(center[i]-c)*f.N/f.z)};
 }
-function solve(f,mode=0,audit=false){
- const w=nwork();
- if(!valid(f)){w.invalid++;return {result:{state:'unknown',reason:'invalid'},w};}
- const init=weighted(f),P=planes(f);
+function solve(f,mode=0,audit=false,preparedToken,geom){
+ const w=nwork(),prepared=resolveGeometry(f,preparedToken,geom);
+ if(!valid(f,prepared,geom)){w.invalid++;return {result:{state:'unknown',reason:'invalid'},w};}
+ const init=weighted(f,geom),P=planes(f,prepared,geom);
  if(init.length<3||!P.length)return {result:{state:'unknown',reason:'degenerate'},w};
  let poly=init,box=null;
  for(const p of P){
@@ -131,23 +131,61 @@ function solve(f,mode=0,audit=false){
 }
 // Independent check of projected feasible result: direct forward integration
 // using force, convex weighted-patch support inequalities, and capture.
-function verify(f,r){
+function verify(f,r,preparedToken,geom){
  if(r.state!=='witness')return {ok:true,residual:0};
- const {cop,share,force}=r,all=hull(f.feet.flat()),guard=[];
+ const prepared=resolveGeometry(f,preparedToken,geom),{cop,share,force}=r,all=prepared?prepared.all:hull(f.feet.flat(),geom),guard=[];
  let res=0;
  guard.push(share>=f.lo-1e-10&&share<=f.hi+1e-10,Math.hypot(...force)<=f.cap+1e-5);
  for(let i=0;i<2;i++)res=Math.max(res,Math.abs(cop[i]-(f.p[i]-force[i]*f.z/f.N)));
  const a=force.map((F,i)=>(F+f.drag[i])/f.m),p=f.p.map((x,i)=>x+f.v[i]*f.dt+.5*a[i]*f.dt**2),v=f.v.map((x,i)=>x+a[i]*f.dt);
  const z=f.z+f.zv*f.dt+.5*(f.N/f.m-f.g+f.dz/f.m)*f.dt**2,tau=Math.sqrt(Math.max(.35,z)/f.g),cap=p.map((x,i)=>x+tau*v[i]);
- for(let i=0;i<all.length;i++){const A=all[i],B=all[(i+1)%all.length],L=Math.hypot(...sub(B,A));guard.push(cross(A,B,p)>=f.margin*L-2e-9,cross(A,B,cap)>=f.margin*L-2e-9);}
+ for(let i=0;i<all.length;i++){const A=all[i],B=all[(i+1)%all.length],L=prepared?prepared.edges[i].L:Math.hypot(...sub(B,A));if(geom&&!prepared)geom.lengths++;guard.push(cross(A,B,p)>=f.margin*L-2e-9,cross(A,B,cap)>=f.margin*L-2e-9);}
  // union of actual outward face normals suffices for Minkowski sum.
- for(const P of f.feet){
-  const H=hull(P);for(let i=0;i<H.length;i++){const e=sub(H[(i+1)%H.length],H[i]),n=[e[1],-e[0]],h=f.feet.map(Q=>Math.max(...Q.map(q=>dot(q,n))));
+ for(const [j,P] of f.feet.entries()){
+  const H=prepared?prepared.parts[j]:hull(P,geom);for(let i=0;i<H.length;i++){const e=sub(H[(i+1)%H.length],H[i]),n=[e[1],-e[0]],h=prepared?prepared.faceMax[j][i]:f.feet.map(Q=>Math.max(...Q.map(q=>{if(geom)geom.dot++;return dot(q,n)})));
    guard.push(dot(cop,n)<=share*h[0]+(1-share)*h[1]+3e-9);
   }
  }
  return {ok:guard.every(Boolean)&&res<1e-9,residual:res};
 }
+// Prepare only immutable, position-independent geometry. The token carries
+// no loads, forces, CoM/capture margins, certification, or solver decisions.
+// Ordered exact feet values are compared on EVERY use, including the verifier.
+// A substituted, stale, nonfinite, reordered or malformed token falls back.
+const preparedGeometry=new WeakMap();
+function prepareGeometry(feet,geom){
+ if(!Array.isArray(feet)||feet.length!==2||!feet.every(P=>Array.isArray(P)&&P.length>=3&&P.length<=12&&P.every(vec)))return null;
+ const snapshot=feet.map(P=>P.map(x=>x.slice()));
+ const parts=snapshot.map(P=>hull(P,geom)),all=hull(snapshot.flat(),geom);
+ if(parts.some(P=>P.length<3)||all.length<3)return null;
+ const edges=all.map((a,i)=>{
+  const e=sub(all[(i+1)%all.length],a);if(geom)geom.lengths++;
+  return {e,L:Math.hypot(...e)};
+ });
+ const faceMax=parts.map(H=>H.map((a,i)=>{
+  const e=sub(H[(i+1)%H.length],a),n=[e[1],-e[0]];
+  return snapshot.map(Q=>Math.max(...Q.map(q=>{if(geom)geom.dot++;return dot(q,n)})));
+ }));
+ const token={};preparedGeometry.set(token,{snapshot,parts,all,edges,faceMax});
+ return Object.freeze(token);
+}
+function resolveGeometry(f,token,geom){
+ const saved=token&&preparedGeometry.get(token);
+ if(!saved||!f||!Array.isArray(f.feet)||f.feet.length!==2)return null;
+ const equal=saved.snapshot.every((P,j)=>{
+  const Q=f.feet[j];
+  return Array.isArray(Q)&&P.length===Q.length&&P.every((p,i)=>{
+   const q=Q[i];
+   return Array.isArray(q)&&q.length===2&&p.every((v,k)=>{
+    if(geom)geom.equals++;
+    return Object.is(v,q[k]);
+   });
+  });
+ });
+ if(geom)geom[equal?'hits':'misses']++;
+ return equal?saved:null;
+}
+function geometryWork(){return {sort:0,cross:0,lengths:0,dot:0,equals:0,hits:0,misses:0};}
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
 function make(rec){
  const r=rng(rec.seed),n=96+(rec.family?rec.index%25:0),theta=(r()-.5)*6.2,c=Math.cos(theta),s=Math.sin(theta),tx=(r()-.5)*(rec.family?20:5),ty=(r()-.5)*(rec.family?18:5);
@@ -189,4 +227,4 @@ function run(rec,mode,audit=true){
  return {ok,loss:referenceEvals>0?(total.vertexEvals+total.cornerChecks)/referenceEvals:1,conditions:tests.length,witness,unknown,mismatch,falsePass,falseReject,guardError,referenceGuardError,residual,referenceEvals,...total};
 }
 function evaluate(profile,fixture){if(profile.mode!==0&&profile.mode!==1)return {ok:false,loss:1};return run(fixture,profile.mode,true);}
-module.exports={solve,verify,make,run,evaluate};
+module.exports={solve,verify,make,run,evaluate,prepareGeometry,geometryWork};
