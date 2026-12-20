@@ -48,7 +48,7 @@ function semantic(r){
 }
 function transform(raw,{mirror=false,angle=0,offset=[0,0],reverse=false}={}){
  const x=clone(raw),c=Math.cos(angle),s=Math.sin(angle),vec=q=>v2(q)?[c*q[0]-s*(mirror?-q[1]:q[1]),s*q[0]+c*(mirror?-q[1]:q[1])]:q,pos=q=>{const z=vec(q);return v2(z)?[z[0]+offset[0],z[1]+offset[1]]:z;},leg=z=>mirror?(z==='L'?'R':z==='R'?'L':z):z;
- for(const e of x.events??[])if(e&&typeof e==='object'){for(const k of ['ballBefore','ballAfter','endBall','shoe','recoil'])e[k]=pos(e[k]);for(const k of ['normal','impulse'])e[k]=vec(e[k]);e.leg=leg(e.leg);}
+ for(const e of x.events??[])if(e&&typeof e==='object'){for(const k of ['endBall','shoe'])e[k]=pos(e[k]);for(const k of ['ballBefore','ballAfter','recoil','normal','impulse'])e[k]=vec(e[k]);e.leg=leg(e.leg);}
  x.plan.expectedLeg=leg(x.plan.expectedLeg);
  if(reverse&&Array.isArray(x.events)){
   const matched=x.events[x.actualEventIndex]?.id===x.actualEventId;
