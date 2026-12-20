@@ -4027,888 +4027,7 @@
             -0.018,
             0
           ],
-          "targetV": [
-            0.32,
-            -0.11500000000000002,
-            0
-          ],
-          "upper": 0.41,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.58,
-          "mu": 0.87,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.205,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-09",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.068,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.112,
-            0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.10600000000000001,
-            0
-          ],
-          "ball": [
-            0.34800000000000003,
-            0.042,
-            0.11
-          ],
-          "ballV": [
-            0.15500000000000003,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.375,
-            0.14,
-            0
-          ],
-          "upper": 0.416,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.595,
-          "mu": 0.9199999999999999,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.211,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-10",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.02,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.16,
-            -0.08299999999999999,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.112,
-            0
-          ],
-          "ball": [
-            0.357,
-            -0.049,
-            0.11
-          ],
-          "ballV": [
-            0.18,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.43,
-            -0.04,
-            0
-          ],
-          "upper": 0.422,
-          "lower": 0.435,
-          "tMin": 0.26,
-          "tMax": 0.61,
-          "mu": 0.72,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.217,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-11",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.032,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.16,
-            0.091,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.11800000000000001,
-            0
-          ],
-          "ball": [
-            0.366,
-            0.05600000000000001,
-            0.11
-          ],
-          "ballV": [
-            0.20500000000000002,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.485,
-            0.065,
-            0
-          ],
-          "upper": 0.428,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.625,
-          "mu": 0.77,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.22299999999999998,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-12",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.044,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.148,
-            -0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.1,
-            0
-          ],
-          "ball": [
-            0.375,
-            -0.035,
-            0.11
-          ],
-          "ballV": [
-            0.08,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.54,
-            -0.09,
-            0
-          ],
-          "upper": 0.41,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.58,
-          "mu": 0.82,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.205,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-13",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.05600000000000001,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.148,
-            0.08299999999999999,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.10600000000000001,
-            0
-          ],
-          "ball": [
-            0.384,
-            0.042,
-            0.11
-          ],
-          "ballV": [
-            0.10500000000000001,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.595,
-            0.11500000000000002,
-            0
-          ],
-          "upper": 0.416,
-          "lower": 0.435,
-          "tMin": 0.26,
-          "tMax": 0.595,
-          "mu": 0.87,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.211,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-14",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.068,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.136,
-            -0.091,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.112,
-            0
-          ],
-          "ball": [
-            0.33,
-            -0.049,
-            0.11
-          ],
-          "ballV": [
-            0.13,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.65,
-            -0.14,
-            0
-          ],
-          "upper": 0.422,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.61,
-          "mu": 0.9199999999999999,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.217,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-15",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.02,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.136,
-            0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.11800000000000001,
-            0
-          ],
-          "ball": [
-            0.339,
-            0.05600000000000001,
-            0.11
-          ],
-          "ballV": [
-            0.15500000000000003,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.7050000000000001,
-            0.04,
-            0
-          ],
-          "upper": 0.428,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.625,
-          "mu": 0.72,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.22299999999999998,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-16",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.032,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.124,
-            -0.08299999999999999,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.1,
-            0
-          ],
-          "ball": [
-            0.34800000000000003,
-            -0.035,
-            0.11
-          ],
-          "ballV": [
-            0.18,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.32,
-            -0.065,
-            0
-          ],
-          "upper": 0.41,
-          "lower": 0.435,
-          "tMin": 0.26,
-          "tMax": 0.58,
-          "mu": 0.77,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.205,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-17",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.044,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.124,
-            0.091,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.10600000000000001,
-            0
-          ],
-          "ball": [
-            0.357,
-            0.042,
-            0.11
-          ],
-          "ballV": [
-            0.20500000000000002,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.375,
-            0.09,
-            0
-          ],
-          "upper": 0.416,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.595,
-          "mu": 0.82,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.211,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-18",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.05600000000000001,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.112,
-            -0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.112,
-            0
-          ],
-          "ball": [
-            0.366,
-            -0.049,
-            0.11
-          ],
-          "ballV": [
-            0.08,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.43,
-            -0.11500000000000002,
-            0
-          ],
-          "upper": 0.422,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.61,
-          "mu": 0.87,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.217,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-19",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.068,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.112,
-            0.08299999999999999,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.11800000000000001,
-            0
-          ],
-          "ball": [
-            0.375,
-            0.05600000000000001,
-            0.11
-          ],
-          "ballV": [
-            0.10500000000000001,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.485,
-            0.14,
-            0
-          ],
-          "upper": 0.428,
-          "lower": 0.435,
-          "tMin": 0.26,
-          "tMax": 0.625,
-          "mu": 0.9199999999999999,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.22299999999999998,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-20",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.02,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.16,
-            -0.091,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.1,
-            0
-          ],
-          "ball": [
-            0.384,
-            -0.035,
-            0.11
-          ],
-          "ballV": [
-            0.13,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.54,
-            -0.04,
-            0
-          ],
-          "upper": 0.41,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.58,
-          "mu": 0.72,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.205,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-21",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.032,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.16,
-            0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.10600000000000001,
-            0
-          ],
-          "ball": [
-            0.33,
-            0.042,
-            0.11
-          ],
-          "ballV": [
-            0.15500000000000003,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.595,
-            0.065,
-            0
-          ],
-          "upper": 0.416,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.595,
-          "mu": 0.77,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.211,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-22",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.044,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.148,
-            -0.08299999999999999,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.112,
-            0
-          ],
-          "ball": [
-            0.339,
-            -0.049,
-            0.11
-          ],
-          "ballV": [
-            0.18,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.65,
-            -0.09,
-            0
-          ],
-          "upper": 0.422,
-          "lower": 0.435,
-          "tMin": 0.26,
-          "tMax": 0.61,
-          "mu": 0.82,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.217,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-23",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.05600000000000001,
-            0.006,
-            0
-          ],
-          "swing": [
-            -0.148,
-            0.091,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            -0.11800000000000001,
-            0
-          ],
-          "ball": [
-            0.34800000000000003,
-            0.05600000000000001,
-            0.11
-          ],
-          "ballV": [
-            0.20500000000000002,
-            0.018,
-            0
-          ],
-          "targetV": [
-            0.7050000000000001,
-            0.11500000000000002,
-            0
-          ],
-          "upper": 0.428,
-          "lower": 0.44,
-          "tMin": 0.27,
-          "tMax": 0.625,
-          "mu": 0.87,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.22299999999999998,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
-          "id": "train-24",
-          "hip": [
-            0,
-            0,
-            0.79
-          ],
-          "hipV": [
-            0.068,
-            -0.006,
-            0
-          ],
-          "swing": [
-            -0.136,
-            -0.075,
-            0.018
-          ],
-          "swingV": [
-            0,
-            0,
-            0
-          ],
-          "stance": [
-            0.01,
-            0.1,
-            0
-          ],
-          "ball": [
-            0.357,
-            -0.035,
-            0.11
-          ],
-          "ballV": [
-            0.08,
-            -0.018,
-            0
-          ],
-          "targetV": [
-            0.32,
-            -0.14,
-            0
-          ],
-          "upper": 0.41,
-          "lower": 0.43,
-          "tMin": 0.25,
-          "tMax": 0.58,
-          "mu": 0.9199999999999999,
-          "mass": 70,
-          "maxLoad": 2.4,
-          "supportHalfX": 0.28,
-          "supportHalfY": 0.205,
-          "footRadius": 0.055,
-          "ballRadius": 0.11
-        },
-        {
+          "targetV": …4748 tokens truncated…      {
           "id": "train-25",
           "hip": [
             0,
@@ -8729,5 +7848,256 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-atomic-work-admission-executor",
+      "adapter": "adapters/atomic-work-admission.cjs",
+      "evidence": "Public artificial atomic executor for exact per-kind finite work admission. It verifies all-or-none preflight and debit, callback-after-debit, non-refundable executed work, typed admitted/rejected-physical/unknown-budget/unknown-capability outcomes, operation-token replay rules and nested shared-ledger behavior. No game source, Sites/archive records, human measurements, technique labels, physical feasibility or runtime adoption claim.",
+      "baseline": {
+        "validate": 0,
+        "atomic": 0,
+        "precharge": 0,
+        "sticky": 0,
+        "typed": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "split": "train",
+          "seed": 71821,
+          "index": 0
+        },
+        {
+          "id": "train-02",
+          "split": "train",
+          "seed": 79740,
+          "index": 1
+        },
+        {
+          "id": "train-03",
+          "split": "train",
+          "seed": 87659,
+          "index": 2
+        },
+        {
+          "id": "train-04",
+          "split": "train",
+          "seed": 95578,
+          "index": 3
+        },
+        {
+          "id": "train-05",
+          "split": "train",
+          "seed": 103497,
+          "index": 4
+        },
+        {
+          "id": "train-06",
+          "split": "train",
+          "seed": 111416,
+          "index": 5
+        },
+        {
+          "id": "train-07",
+          "split": "train",
+          "seed": 119335,
+          "index": 6
+        },
+        {
+          "id": "train-08",
+          "split": "train",
+          "seed": 127254,
+          "index": 7
+        },
+        {
+          "id": "train-09",
+          "split": "train",
+          "seed": 135173,
+          "index": 8
+        },
+        {
+          "id": "train-10",
+          "split": "train",
+          "seed": 143092,
+          "index": 9
+        },
+        {
+          "id": "train-11",
+          "split": "train",
+          "seed": 151011,
+          "index": 10
+        },
+        {
+          "id": "train-12",
+          "split": "train",
+          "seed": 158930,
+          "index": 11
+        },
+        {
+          "id": "train-13",
+          "split": "train",
+          "seed": 166849,
+          "index": 12
+        },
+        {
+          "id": "train-14",
+          "split": "train",
+          "seed": 174768,
+          "index": 13
+        },
+        {
+          "id": "train-15",
+          "split": "train",
+          "seed": 182687,
+          "index": 14
+        },
+        {
+          "id": "train-16",
+          "split": "train",
+          "seed": 190606,
+          "index": 15
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "split": "holdout",
+          "seed": 96317,
+          "index": 0
+        },
+        {
+          "id": "holdout-02",
+          "split": "holdout",
+          "seed": 104236,
+          "index": 1
+        },
+        {
+          "id": "holdout-03",
+          "split": "holdout",
+          "seed": 112155,
+          "index": 2
+        },
+        {
+          "id": "holdout-04",
+          "split": "holdout",
+          "seed": 120074,
+          "index": 3
+        },
+        {
+          "id": "holdout-05",
+          "split": "holdout",
+          "seed": 127993,
+          "index": 4
+        },
+        {
+          "id": "holdout-06",
+          "split": "holdout",
+          "seed": 135912,
+          "index": 5
+        },
+        {
+          "id": "holdout-07",
+          "split": "holdout",
+          "seed": 143831,
+          "index": 6
+        },
+        {
+          "id": "holdout-08",
+          "split": "holdout",
+          "seed": 151750,
+          "index": 7
+        },
+        {
+          "id": "holdout-09",
+          "split": "holdout",
+          "seed": 159669,
+          "index": 8
+        },
+        {
+          "id": "holdout-10",
+          "split": "holdout",
+          "seed": 167588,
+          "index": 9
+        },
+        {
+          "id": "holdout-11",
+          "split": "holdout",
+          "seed": 175507,
+          "index": 10
+        },
+        {
+          "id": "holdout-12",
+          "split": "holdout",
+          "seed": 183426,
+          "index": 11
+        },
+        {
+          "id": "holdout-13",
+          "split": "holdout",
+          "seed": 191345,
+          "index": 12
+        },
+        {
+          "id": "holdout-14",
+          "split": "holdout",
+          "seed": 199264,
+          "index": 13
+        },
+        {
+          "id": "holdout-15",
+          "split": "holdout",
+          "seed": 207183,
+          "index": 14
+        },
+        {
+          "id": "holdout-16",
+          "split": "holdout",
+          "seed": 215102,
+          "index": 15
+        }
+      ],
+      "candidates": [
+        {
+          "validate": 1,
+          "atomic": 0,
+          "precharge": 0,
+          "sticky": 0,
+          "typed": 0
+        },
+        {
+          "validate": 1,
+          "atomic": 1,
+          "precharge": 0,
+          "sticky": 0,
+          "typed": 0
+        },
+        {
+          "validate": 1,
+          "atomic": 1,
+          "precharge": 1,
+          "sticky": 0,
+          "typed": 0
+        },
+        {
+          "validate": 1,
+          "atomic": 1,
+          "precharge": 1,
+          "sticky": 1,
+          "typed": 0
+        },
+        {
+          "validate": 1,
+          "atomic": 1,
+          "precharge": 1,
+          "sticky": 1,
+          "typed": 1
+        }
+      ],
+      "batchSize": 5,
+      "matrixShards": 5,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
+
