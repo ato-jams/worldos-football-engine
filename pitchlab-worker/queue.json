@@ -10138,5 +10138,189 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-touchdown-pivot-rate-parity",
+      "adapter": "adapters/touchdown-pivot-rate.cjs",
+      "evidence": "Independent artificial sagittal sole segment in 3D yaw direction, actual consecutive landing sample versus old support rate and zero reset, exact floor-anchor/pivot switch and independent next-tick discrete guard oracle. No game source, archive, human measurements, force or anatomical feasibility.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "index": 0,
+          "seed": 490147
+        },
+        {
+          "id": "train-02",
+          "index": 1,
+          "seed": 499386
+        },
+        {
+          "id": "train-03",
+          "index": 2,
+          "seed": 508625
+        },
+        {
+          "id": "train-04",
+          "index": 3,
+          "seed": 517864
+        },
+        {
+          "id": "train-05",
+          "index": 4,
+          "seed": 527103
+        },
+        {
+          "id": "train-06",
+          "index": 5,
+          "seed": 536342
+        },
+        {
+          "id": "train-07",
+          "index": 6,
+          "seed": 545581
+        },
+        {
+          "id": "train-08",
+          "index": 7,
+          "seed": 554820
+        },
+        {
+          "id": "train-09",
+          "index": 8,
+          "seed": 564059
+        },
+        {
+          "id": "train-10",
+          "index": 9,
+          "seed": 573298
+        },
+        {
+          "id": "train-11",
+          "index": 10,
+          "seed": 582537
+        },
+        {
+          "id": "train-12",
+          "index": 11,
+          "seed": 591776
+        },
+        {
+          "id": "train-13",
+          "index": 12,
+          "seed": 601015
+        },
+        {
+          "id": "train-14",
+          "index": 13,
+          "seed": 610254
+        },
+        {
+          "id": "train-15",
+          "index": 14,
+          "seed": 619493
+        },
+        {
+          "id": "train-16",
+          "index": 15,
+          "seed": 628732
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "index": 0,
+          "seed": 928511
+        },
+        {
+          "id": "holdout-02",
+          "index": 1,
+          "seed": 937750
+        },
+        {
+          "id": "holdout-03",
+          "index": 2,
+          "seed": 946989
+        },
+        {
+          "id": "holdout-04",
+          "index": 3,
+          "seed": 956228
+        },
+        {
+          "id": "holdout-05",
+          "index": 4,
+          "seed": 965467
+        },
+        {
+          "id": "holdout-06",
+          "index": 5,
+          "seed": 974706
+        },
+        {
+          "id": "holdout-07",
+          "index": 6,
+          "seed": 983945
+        },
+        {
+          "id": "holdout-08",
+          "index": 7,
+          "seed": 993184
+        },
+        {
+          "id": "holdout-09",
+          "index": 8,
+          "seed": 1002423
+        },
+        {
+          "id": "holdout-10",
+          "index": 9,
+          "seed": 1011662
+        },
+        {
+          "id": "holdout-11",
+          "index": 10,
+          "seed": 1020901
+        },
+        {
+          "id": "holdout-12",
+          "index": 11,
+          "seed": 1030140
+        },
+        {
+          "id": "holdout-13",
+          "index": 12,
+          "seed": 1039379
+        },
+        {
+          "id": "holdout-14",
+          "index": 13,
+          "seed": 1048618
+        },
+        {
+          "id": "holdout-15",
+          "index": 14,
+          "seed": 1057857
+        },
+        {
+          "id": "holdout-16",
+          "index": 15,
+          "seed": 1067096
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
