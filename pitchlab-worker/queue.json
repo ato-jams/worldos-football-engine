@@ -14564,5 +14564,512 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-anchored-expanded-query-world-bound",
+      "adapter": "adapters/anchored-query-bound.cjs",
+      "evidence": "Public synthetic necessary condition for entering an expanded local query AABB under isotropic scale, rigid yaw and pitch, sign-selected pitch pivots or free origin. Conservative world-distance bound includes radius/padding and pivot displacement; strict outer reject only. Compare worst-case pivot, angle-tightened sqrt and tightened positive-residual squared forms. Exact reference null/non-null and full returned tuple equality, bounded domain fallback, boundary probes and independent corner check; any mismatches fail hard. Local-query fraction deterministic loss, world work separately; wall/CPU separate microbenchmark. No contact/trajectory/human/production adoption claim.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "anchor-train-0",
+          "seed": 1950731,
+          "index": 70,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-1",
+          "seed": 1969048,
+          "index": 71,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-2",
+          "seed": 1987365,
+          "index": 72,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-3",
+          "seed": 2005682,
+          "index": 73,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-4",
+          "seed": 2023999,
+          "index": 74,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-5",
+          "seed": 2042316,
+          "index": 75,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-6",
+          "seed": 2060633,
+          "index": 76,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-7",
+          "seed": 2078950,
+          "index": 77,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-8",
+          "seed": 2097267,
+          "index": 78,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-9",
+          "seed": 2115584,
+          "index": 79,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-10",
+          "seed": 2133901,
+          "index": 80,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-11",
+          "seed": 2152218,
+          "index": 81,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-12",
+          "seed": 2170535,
+          "index": 82,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-13",
+          "seed": 2188852,
+          "index": 83,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-14",
+          "seed": 2207169,
+          "index": 84,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-15",
+          "seed": 2225486,
+          "index": 85,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-16",
+          "seed": 2243803,
+          "index": 86,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-17",
+          "seed": 2262120,
+          "index": 87,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-18",
+          "seed": 2280437,
+          "index": 88,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-19",
+          "seed": 2298754,
+          "index": 89,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-20",
+          "seed": 2317071,
+          "index": 90,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-21",
+          "seed": 2335388,
+          "index": 91,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-22",
+          "seed": 2353705,
+          "index": 92,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-23",
+          "seed": 2372022,
+          "index": 93,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-24",
+          "seed": 2390339,
+          "index": 94,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-25",
+          "seed": 2408656,
+          "index": 95,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-26",
+          "seed": 2426973,
+          "index": 96,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-27",
+          "seed": 2445290,
+          "index": 97,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-28",
+          "seed": 2463607,
+          "index": 98,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-29",
+          "seed": 2481924,
+          "index": 99,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-30",
+          "seed": 2500241,
+          "index": 100,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-31",
+          "seed": 2518558,
+          "index": 101,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-32",
+          "seed": 2536875,
+          "index": 102,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-33",
+          "seed": 2555192,
+          "index": 103,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-34",
+          "seed": 2573509,
+          "index": 104,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-35",
+          "seed": 2591826,
+          "index": 105,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-36",
+          "seed": 2610143,
+          "index": 106,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-37",
+          "seed": 2628460,
+          "index": 107,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-38",
+          "seed": 2646777,
+          "index": 108,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-39",
+          "seed": 2665094,
+          "index": 109,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-40",
+          "seed": 2683411,
+          "index": 110,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-41",
+          "seed": 2701728,
+          "index": 111,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-42",
+          "seed": 2720045,
+          "index": 112,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-43",
+          "seed": 2738362,
+          "index": 113,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-44",
+          "seed": 2756679,
+          "index": 114,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-45",
+          "seed": 2774996,
+          "index": 115,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-46",
+          "seed": 2793313,
+          "index": 116,
+          "family": 0
+        },
+        {
+          "id": "anchor-train-47",
+          "seed": 2811630,
+          "index": 117,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "anchor-hold-0",
+          "seed": 19304591,
+          "index": 570,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-1",
+          "seed": 19331770,
+          "index": 571,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-2",
+          "seed": 19358949,
+          "index": 572,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-3",
+          "seed": 19386128,
+          "index": 573,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-4",
+          "seed": 19413307,
+          "index": 574,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-5",
+          "seed": 19440486,
+          "index": 575,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-6",
+          "seed": 19467665,
+          "index": 576,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-7",
+          "seed": 19494844,
+          "index": 577,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-8",
+          "seed": 19522023,
+          "index": 578,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-9",
+          "seed": 19549202,
+          "index": 579,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-10",
+          "seed": 19576381,
+          "index": 580,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-11",
+          "seed": 19603560,
+          "index": 581,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-12",
+          "seed": 19630739,
+          "index": 582,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-13",
+          "seed": 19657918,
+          "index": 583,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-14",
+          "seed": 19685097,
+          "index": 584,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-15",
+          "seed": 19712276,
+          "index": 585,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-16",
+          "seed": 19739455,
+          "index": 586,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-17",
+          "seed": 19766634,
+          "index": 587,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-18",
+          "seed": 19793813,
+          "index": 588,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-19",
+          "seed": 19820992,
+          "index": 589,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-20",
+          "seed": 19848171,
+          "index": 590,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-21",
+          "seed": 19875350,
+          "index": 591,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-22",
+          "seed": 19902529,
+          "index": 592,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-23",
+          "seed": 19929708,
+          "index": 593,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-24",
+          "seed": 19956887,
+          "index": 594,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-25",
+          "seed": 19984066,
+          "index": 595,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-26",
+          "seed": 20011245,
+          "index": 596,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-27",
+          "seed": 20038424,
+          "index": 597,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-28",
+          "seed": 20065603,
+          "index": 598,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-29",
+          "seed": 20092782,
+          "index": 599,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-30",
+          "seed": 20119961,
+          "index": 600,
+          "family": 1
+        },
+        {
+          "id": "anchor-hold-31",
+          "seed": 20147140,
+          "index": 601,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        }
+      ],
+      "batchSize": 3,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }

@@ -98,3 +98,7 @@ See [POLYNOMIAL-POSE-SWEEP.md](POLYNOMIAL-POSE-SWEEP.md). For explicit synchroni
 ### Independent closed column mesh bridge
 
 See [MESH-SURFACE-BRIDGE.md](MESH-SURFACE-BRIDGE.md) for a validated restricted convex paired-rim mesh, derived same-centre inscribed solid prism and containing AABB, fixed pivot-rule premise, explicit boundary/solid distinction, and continuous exact-surface query parity under triangle AABB/BVH pruning. No private geometry or human measurements; no claim of production adoption. The loss counts exact triangle distance calls; extra bounds/tree work and wall time are separate.
+
+### Independent anchored expanded-query world enclosure
+
+See [ANCHORED-QUERY-BOUND.md](ANCHORED-QUERY-BOUND.md) for a conservative world-space rejection before the unchanged expanded local query, including sign-selected pitch pivot displacement, domain fallback, strict equality and CPU/wall microbenchmark. Exact null/non-null and downstream tuple parity are mandatory. The loss is retained local-query fraction, not production runtime or physical motion fidelity. Public artificial data only.
