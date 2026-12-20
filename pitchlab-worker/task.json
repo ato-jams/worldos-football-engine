@@ -1,204 +1,172 @@
 {
-  "id": "synthetic-discrete-pva-recovery-prefilter",
-  "adapter": "adapters/discrete-pva-prefilter.cjs",
-  "evidence": "Artificial 3D endpoint-polynomial point paths with discrete finite differences, pre-impact velocity guard, and independent rotating cuboid/sphere sample checks. No human measurement, game source or archive data. Rejection witness only; not continuous/contact/full-body feasibility.",
+  "id": "synthetic-post-impact-discrete-seed-parity",
+  "adapter": "adapters/post-impact-discrete-seed.cjs",
+  "evidence": "Already-public ball-core.cjs split-tick strike with artificial 3D rigid-point foot samples, actual momentum/spin/event checks, both-foot sampled histories and next-tick acceleration guard. Numerical parity of a synthetic state boundary only; no private source, archive, human measurements, anatomical feasibility or gameplay claim.",
   "baseline": {
     "mode": 0
   },
   "training": [
     {
       "id": "train-01",
-      "split": "train",
       "index": 0,
-      "seed": 53941
+      "seed": 829993
     },
     {
       "id": "train-02",
-      "split": "train",
       "index": 1,
-      "seed": 62132
+      "seed": 839202
     },
     {
       "id": "train-03",
-      "split": "train",
       "index": 2,
-      "seed": 70323
+      "seed": 848411
     },
     {
       "id": "train-04",
-      "split": "train",
       "index": 3,
-      "seed": 78514
+      "seed": 857620
     },
     {
       "id": "train-05",
-      "split": "train",
       "index": 4,
-      "seed": 86705
+      "seed": 866829
     },
     {
       "id": "train-06",
-      "split": "train",
       "index": 5,
-      "seed": 94896
+      "seed": 876038
     },
     {
       "id": "train-07",
-      "split": "train",
       "index": 6,
-      "seed": 103087
+      "seed": 885247
     },
     {
       "id": "train-08",
-      "split": "train",
       "index": 7,
-      "seed": 111278
+      "seed": 894456
     },
     {
       "id": "train-09",
-      "split": "train",
       "index": 8,
-      "seed": 119469
+      "seed": 903665
     },
     {
       "id": "train-10",
-      "split": "train",
       "index": 9,
-      "seed": 127660
+      "seed": 912874
     },
     {
       "id": "train-11",
-      "split": "train",
       "index": 10,
-      "seed": 135851
+      "seed": 922083
     },
     {
       "id": "train-12",
-      "split": "train",
       "index": 11,
-      "seed": 144042
+      "seed": 931292
     },
     {
       "id": "train-13",
-      "split": "train",
       "index": 12,
-      "seed": 152233
+      "seed": 940501
     },
     {
       "id": "train-14",
-      "split": "train",
       "index": 13,
-      "seed": 160424
+      "seed": 949710
     },
     {
       "id": "train-15",
-      "split": "train",
       "index": 14,
-      "seed": 168615
+      "seed": 958919
     },
     {
       "id": "train-16",
-      "split": "train",
       "index": 15,
-      "seed": 176806
+      "seed": 968128
     }
   ],
   "holdout": [
     {
       "id": "holdout-01",
-      "split": "holdout",
       "index": 0,
-      "seed": 670321
+      "seed": 1847731
     },
     {
       "id": "holdout-02",
-      "split": "holdout",
       "index": 1,
-      "seed": 678512
+      "seed": 1856940
     },
     {
       "id": "holdout-03",
-      "split": "holdout",
       "index": 2,
-      "seed": 686703
+      "seed": 1866149
     },
     {
       "id": "holdout-04",
-      "split": "holdout",
       "index": 3,
-      "seed": 694894
+      "seed": 1875358
     },
     {
       "id": "holdout-05",
-      "split": "holdout",
       "index": 4,
-      "seed": 703085
+      "seed": 1884567
     },
     {
       "id": "holdout-06",
-      "split": "holdout",
       "index": 5,
-      "seed": 711276
+      "seed": 1893776
     },
     {
       "id": "holdout-07",
-      "split": "holdout",
       "index": 6,
-      "seed": 719467
+      "seed": 1902985
     },
     {
       "id": "holdout-08",
-      "split": "holdout",
       "index": 7,
-      "seed": 727658
+      "seed": 1912194
     },
     {
       "id": "holdout-09",
-      "split": "holdout",
       "index": 8,
-      "seed": 735849
+      "seed": 1921403
     },
     {
       "id": "holdout-10",
-      "split": "holdout",
       "index": 9,
-      "seed": 744040
+      "seed": 1930612
     },
     {
       "id": "holdout-11",
-      "split": "holdout",
       "index": 10,
-      "seed": 752231
+      "seed": 1939821
     },
     {
       "id": "holdout-12",
-      "split": "holdout",
       "index": 11,
-      "seed": 760422
+      "seed": 1949030
     },
     {
       "id": "holdout-13",
-      "split": "holdout",
       "index": 12,
-      "seed": 768613
+      "seed": 1958239
     },
     {
       "id": "holdout-14",
-      "split": "holdout",
       "index": 13,
-      "seed": 776804
+      "seed": 1967448
     },
     {
       "id": "holdout-15",
-      "split": "holdout",
       "index": 14,
-      "seed": 784995
+      "seed": 1976657
     },
     {
       "id": "holdout-16",
-      "split": "holdout",
       "index": 15,
-      "seed": 793186
+      "seed": 1985866
     }
   ],
   "candidates": [
@@ -213,12 +181,9 @@
     },
     {
       "mode": 4
-    },
-    {
-      "mode": 5
     }
   ],
-  "batchSize": 5,
-  "minImprovement": 1,
+  "batchSize": 4,
+  "minImprovement": 0.001,
   "maxHoldoutRegression": 0
 }

@@ -9949,5 +9949,195 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-post-impact-discrete-seed-parity",
+      "adapter": "adapters/post-impact-discrete-seed.cjs",
+      "evidence": "Already-public ball-core.cjs split-tick strike with artificial 3D rigid-point foot samples, actual momentum/spin/event checks, both-foot sampled histories and next-tick acceleration guard. Numerical parity of a synthetic state boundary only; no private source, archive, human measurements, anatomical feasibility or gameplay claim.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "index": 0,
+          "seed": 829993
+        },
+        {
+          "id": "train-02",
+          "index": 1,
+          "seed": 839202
+        },
+        {
+          "id": "train-03",
+          "index": 2,
+          "seed": 848411
+        },
+        {
+          "id": "train-04",
+          "index": 3,
+          "seed": 857620
+        },
+        {
+          "id": "train-05",
+          "index": 4,
+          "seed": 866829
+        },
+        {
+          "id": "train-06",
+          "index": 5,
+          "seed": 876038
+        },
+        {
+          "id": "train-07",
+          "index": 6,
+          "seed": 885247
+        },
+        {
+          "id": "train-08",
+          "index": 7,
+          "seed": 894456
+        },
+        {
+          "id": "train-09",
+          "index": 8,
+          "seed": 903665
+        },
+        {
+          "id": "train-10",
+          "index": 9,
+          "seed": 912874
+        },
+        {
+          "id": "train-11",
+          "index": 10,
+          "seed": 922083
+        },
+        {
+          "id": "train-12",
+          "index": 11,
+          "seed": 931292
+        },
+        {
+          "id": "train-13",
+          "index": 12,
+          "seed": 940501
+        },
+        {
+          "id": "train-14",
+          "index": 13,
+          "seed": 949710
+        },
+        {
+          "id": "train-15",
+          "index": 14,
+          "seed": 958919
+        },
+        {
+          "id": "train-16",
+          "index": 15,
+          "seed": 968128
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "index": 0,
+          "seed": 1847731
+        },
+        {
+          "id": "holdout-02",
+          "index": 1,
+          "seed": 1856940
+        },
+        {
+          "id": "holdout-03",
+          "index": 2,
+          "seed": 1866149
+        },
+        {
+          "id": "holdout-04",
+          "index": 3,
+          "seed": 1875358
+        },
+        {
+          "id": "holdout-05",
+          "index": 4,
+          "seed": 1884567
+        },
+        {
+          "id": "holdout-06",
+          "index": 5,
+          "seed": 1893776
+        },
+        {
+          "id": "holdout-07",
+          "index": 6,
+          "seed": 1902985
+        },
+        {
+          "id": "holdout-08",
+          "index": 7,
+          "seed": 1912194
+        },
+        {
+          "id": "holdout-09",
+          "index": 8,
+          "seed": 1921403
+        },
+        {
+          "id": "holdout-10",
+          "index": 9,
+          "seed": 1930612
+        },
+        {
+          "id": "holdout-11",
+          "index": 10,
+          "seed": 1939821
+        },
+        {
+          "id": "holdout-12",
+          "index": 11,
+          "seed": 1949030
+        },
+        {
+          "id": "holdout-13",
+          "index": 12,
+          "seed": 1958239
+        },
+        {
+          "id": "holdout-14",
+          "index": 13,
+          "seed": 1967448
+        },
+        {
+          "id": "holdout-15",
+          "index": 14,
+          "seed": 1976657
+        },
+        {
+          "id": "holdout-16",
+          "index": 15,
+          "seed": 1985866
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        }
+      ],
+      "batchSize": 4,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
