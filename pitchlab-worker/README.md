@@ -82,3 +82,7 @@ See [PHASE-DURATION-ENVELOPE.md](PHASE-DURATION-ENVELOPE.md) for the finite-cloc
 ### Independent hard-wrench/control hierarchy
 
 See [HARD-WRENCH-HIERARCHY.md](HARD-WRENCH-HIERARCHY.md) for a synthetic instantaneous positive-normal-force pressure hull/disk oracle, physical share slew separate from deadlines and optional capture, zero normal handling, and candidate solution reuse. It does not establish full-body dynamics, risk, recovery or human feasibility.
+
+### Independent terminal landing necessary-condition geometry
+
+See [TERMINAL-LANDING-GEOMETRY.md](TERMINAL-LANDING-GEOMETRY.md) for artificial simultaneous terminal OBB convex-piece unions, defined full-sole normal/plane band, ball center uncertainty, strict sphere/solid and inter-foot overlap proof, conservative unknown, and equivalent geometric pruning. Endpoint-only; no path, body, force, anatomy or production adoption claim.
