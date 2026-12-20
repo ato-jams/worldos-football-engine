@@ -13041,9 +13041,7 @@
       "batchSize": 4,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-continuous-swept-path-envelope",
       "adapter": "adapters/swept-path-geometry.cjs",
@@ -13553,5 +13551,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
