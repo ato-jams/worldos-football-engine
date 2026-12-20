@@ -8480,5 +8480,255 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-observed-work-budget-envelope-v2",
+      "adapter": "adapters/multiresource-budget-envelope.cjs",
+      "evidence": "Public artificial pitchlab-observed-work/v2 aggregate-only budget-envelope validation. Uses only the eight exact observed primitive work kinds, keeps calls separate, never budgets with heterogeneous total, and exercises bounded trace/dropped telemetry, per-kind reserve, resume, recursion and precharge. Unknown observation fails closed. No game source, Sites/archive records, human measurements, technique labels, physical feasibility or runtime adoption claim.",
+      "baseline": {
+        "perKind": 0,
+        "phaseReserve": 0,
+        "resume": 0,
+        "recursiveBound": 0,
+        "precharge": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "split": "train",
+          "seed": 67231,
+          "index": 0
+        },
+        {
+          "id": "train-02",
+          "split": "train",
+          "seed": 75150,
+          "index": 1
+        },
+        {
+          "id": "train-03",
+          "split": "train",
+          "seed": 83069,
+          "index": 2
+        },
+        {
+          "id": "train-04",
+          "split": "train",
+          "seed": 90988,
+          "index": 3
+        },
+        {
+          "id": "train-05",
+          "split": "train",
+          "seed": 98907,
+          "index": 4
+        },
+        {
+          "id": "train-06",
+          "split": "train",
+          "seed": 106826,
+          "index": 5
+        },
+        {
+          "id": "train-07",
+          "split": "train",
+          "seed": 114745,
+          "index": 6
+        },
+        {
+          "id": "train-08",
+          "split": "train",
+          "seed": 122664,
+          "index": 7
+        },
+        {
+          "id": "train-09",
+          "split": "train",
+          "seed": 130583,
+          "index": 8
+        },
+        {
+          "id": "train-10",
+          "split": "train",
+          "seed": 138502,
+          "index": 9
+        },
+        {
+          "id": "train-11",
+          "split": "train",
+          "seed": 146421,
+          "index": 10
+        },
+        {
+          "id": "train-12",
+          "split": "train",
+          "seed": 154340,
+          "index": 11
+        },
+        {
+          "id": "train-13",
+          "split": "train",
+          "seed": 162259,
+          "index": 12
+        },
+        {
+          "id": "train-14",
+          "split": "train",
+          "seed": 170178,
+          "index": 13
+        },
+        {
+          "id": "train-15",
+          "split": "train",
+          "seed": 178097,
+          "index": 14
+        },
+        {
+          "id": "train-16",
+          "split": "train",
+          "seed": 186016,
+          "index": 15
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "split": "holdout",
+          "seed": 190087,
+          "index": 0
+        },
+        {
+          "id": "holdout-02",
+          "split": "holdout",
+          "seed": 198006,
+          "index": 1
+        },
+        {
+          "id": "holdout-03",
+          "split": "holdout",
+          "seed": 205925,
+          "index": 2
+        },
+        {
+          "id": "holdout-04",
+          "split": "holdout",
+          "seed": 213844,
+          "index": 3
+        },
+        {
+          "id": "holdout-05",
+          "split": "holdout",
+          "seed": 221763,
+          "index": 4
+        },
+        {
+          "id": "holdout-06",
+          "split": "holdout",
+          "seed": 229682,
+          "index": 5
+        },
+        {
+          "id": "holdout-07",
+          "split": "holdout",
+          "seed": 237601,
+          "index": 6
+        },
+        {
+          "id": "holdout-08",
+          "split": "holdout",
+          "seed": 245520,
+          "index": 7
+        },
+        {
+          "id": "holdout-09",
+          "split": "holdout",
+          "seed": 253439,
+          "index": 8
+        },
+        {
+          "id": "holdout-10",
+          "split": "holdout",
+          "seed": 261358,
+          "index": 9
+        },
+        {
+          "id": "holdout-11",
+          "split": "holdout",
+          "seed": 269277,
+          "index": 10
+        },
+        {
+          "id": "holdout-12",
+          "split": "holdout",
+          "seed": 277196,
+          "index": 11
+        },
+        {
+          "id": "holdout-13",
+          "split": "holdout",
+          "seed": 285115,
+          "index": 12
+        },
+        {
+          "id": "holdout-14",
+          "split": "holdout",
+          "seed": 293034,
+          "index": 13
+        },
+        {
+          "id": "holdout-15",
+          "split": "holdout",
+          "seed": 300953,
+          "index": 14
+        },
+        {
+          "id": "holdout-16",
+          "split": "holdout",
+          "seed": 308872,
+          "index": 15
+        }
+      ],
+      "candidates": [
+        {
+          "perKind": 1,
+          "phaseReserve": 0,
+          "resume": 0,
+          "recursiveBound": 0,
+          "precharge": 0
+        },
+        {
+          "perKind": 1,
+          "phaseReserve": 1,
+          "resume": 0,
+          "recursiveBound": 0,
+          "precharge": 0
+        },
+        {
+          "perKind": 1,
+          "phaseReserve": 1,
+          "resume": 1,
+          "recursiveBound": 0,
+          "precharge": 0
+        },
+        {
+          "perKind": 1,
+          "phaseReserve": 1,
+          "resume": 1,
+          "recursiveBound": 1,
+          "precharge": 1
+        },
+        {
+          "perKind": 1,
+          "phaseReserve": 1,
+          "resume": 1,
+          "recursiveBound": 1,
+          "precharge": 0
+        }
+      ],
+      "batchSize": 5,
+      "matrixShards": 5,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
