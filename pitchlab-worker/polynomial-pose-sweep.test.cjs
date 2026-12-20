@@ -158,3 +158,16 @@ test('profile parity and actual strict witness oracle, independent holdout geome
  }
  assert.ok(counts.clear>20&&counts.reject>30&&counts.unknown>30);
 });
+
+test('worker measurement is strict JSON, including absent rejection witnesses',()=>{
+ const rec={seed:637915,index:0,family:0};
+ function jsonValue(v){return v===null||typeof v==='boolean'||typeof v==='string'||typeof v==='number'&&Number.isFinite(v)||Array.isArray(v)&&v.every(jsonValue)||v!==null&&typeof v==='object'&&Object.values(v).every(jsonValue);}
+ for(let mode=0;mode<4;mode++){
+  const a=P.evaluate({mode},rec);
+  assert.ok(jsonValue(a));
+  assert.deepEqual(JSON.parse(JSON.stringify(a)),a);
+  assert.ok(a.rows.some(r=>r.result==='clear'&&r.witness===null));
+  assert.ok(a.rows.some(r=>r.result==='unknown'&&r.witness===null));
+  assert.ok(a.rows.some(r=>r.result==='reject'&&Number.isFinite(r.witness)));
+ }
+});
