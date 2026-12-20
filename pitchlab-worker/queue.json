@@ -11659,5 +11659,232 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-variable-cop-com-friction",
+      "adapter": "adapters/variable-cop-com-friction.cjs",
+      "evidence": "Public artificial variable normal share pressure region, common isotropic independent friction disk, prescribed roll/pitch moment, actual-state affine constant-within-step acceleration/trapezoidal COM and fixed-rate capture halfplanes. Project nearest CoP and reconstruct pressure/share witness, comparing independent full pair-vertex polygon/clip/disk oracle with support necessary disjointness and strict identity shortcut plus edge-merged endpoint projection. No private game data, human GRF, general variable-friction/coupled wrench/yaw or whole-body feasibility.",
+      "baseline": {
+        "mode": 0
+      },
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        }
+      ],
+      "training": [
+        {
+          "id": "train-01",
+          "index": 0,
+          "seed": 859327
+        },
+        {
+          "id": "train-02",
+          "index": 1,
+          "seed": 884358
+        },
+        {
+          "id": "train-03",
+          "index": 2,
+          "seed": 909389
+        },
+        {
+          "id": "train-04",
+          "index": 3,
+          "seed": 934420
+        },
+        {
+          "id": "train-05",
+          "index": 4,
+          "seed": 959451
+        },
+        {
+          "id": "train-06",
+          "index": 5,
+          "seed": 984482
+        },
+        {
+          "id": "train-07",
+          "index": 6,
+          "seed": 1009513
+        },
+        {
+          "id": "train-08",
+          "index": 7,
+          "seed": 1034544
+        },
+        {
+          "id": "train-09",
+          "index": 8,
+          "seed": 1059575
+        },
+        {
+          "id": "train-10",
+          "index": 9,
+          "seed": 1084606
+        },
+        {
+          "id": "train-11",
+          "index": 10,
+          "seed": 1109637
+        },
+        {
+          "id": "train-12",
+          "index": 11,
+          "seed": 1134668
+        },
+        {
+          "id": "train-13",
+          "index": 12,
+          "seed": 1159699
+        },
+        {
+          "id": "train-14",
+          "index": 13,
+          "seed": 1184730
+        },
+        {
+          "id": "train-15",
+          "index": 14,
+          "seed": 1209761
+        },
+        {
+          "id": "train-16",
+          "index": 15,
+          "seed": 1234792
+        },
+        {
+          "id": "train-17",
+          "index": 16,
+          "seed": 1259823
+        },
+        {
+          "id": "train-18",
+          "index": 17,
+          "seed": 1284854
+        },
+        {
+          "id": "train-19",
+          "index": 18,
+          "seed": 1309885
+        },
+        {
+          "id": "train-20",
+          "index": 19,
+          "seed": 1334916
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "index": 0,
+          "seed": 2457811
+        },
+        {
+          "id": "holdout-02",
+          "index": 1,
+          "seed": 2482842
+        },
+        {
+          "id": "holdout-03",
+          "index": 2,
+          "seed": 2507873
+        },
+        {
+          "id": "holdout-04",
+          "index": 3,
+          "seed": 2532904
+        },
+        {
+          "id": "holdout-05",
+          "index": 4,
+          "seed": 2557935
+        },
+        {
+          "id": "holdout-06",
+          "index": 5,
+          "seed": 2582966
+        },
+        {
+          "id": "holdout-07",
+          "index": 6,
+          "seed": 2607997
+        },
+        {
+          "id": "holdout-08",
+          "index": 7,
+          "seed": 2633028
+        },
+        {
+          "id": "holdout-09",
+          "index": 8,
+          "seed": 2658059
+        },
+        {
+          "id": "holdout-10",
+          "index": 9,
+          "seed": 2683090
+        },
+        {
+          "id": "holdout-11",
+          "index": 10,
+          "seed": 2708121
+        },
+        {
+          "id": "holdout-12",
+          "index": 11,
+          "seed": 2733152
+        },
+        {
+          "id": "holdout-13",
+          "index": 12,
+          "seed": 2758183
+        },
+        {
+          "id": "holdout-14",
+          "index": 13,
+          "seed": 2783214
+        },
+        {
+          "id": "holdout-15",
+          "index": 14,
+          "seed": 2808245
+        },
+        {
+          "id": "holdout-16",
+          "index": 15,
+          "seed": 2833276
+        },
+        {
+          "id": "holdout-17",
+          "index": 16,
+          "seed": 2858307
+        },
+        {
+          "id": "holdout-18",
+          "index": 17,
+          "seed": 2883338
+        },
+        {
+          "id": "holdout-19",
+          "index": 18,
+          "seed": 2908369
+        },
+        {
+          "id": "holdout-20",
+          "index": 19,
+          "seed": 2933400
+        }
+      ],
+      "batchSize": 3,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
