@@ -14562,9 +14562,7 @@
       "batchSize": 3,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-anchored-expanded-query-world-bound",
       "adapter": "adapters/anchored-query-bound.cjs",
@@ -15071,5 +15069,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
