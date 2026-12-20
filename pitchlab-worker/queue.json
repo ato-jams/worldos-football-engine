@@ -9474,9 +9474,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-c1-boundary-continuity",
       "adapter": "adapters/c1-boundary-continuity.cjs",
@@ -9726,5 +9724,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
