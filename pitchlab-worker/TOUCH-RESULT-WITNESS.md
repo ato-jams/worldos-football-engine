@@ -5,11 +5,11 @@ This worker task uses only public, generated numbers. It does not import game fi
 ## Contract
 
 - A result binds the actual contact by both immutable event ID and current event index. Duplicate IDs, mismatches, missing fields, nonfinite values, invalid subtick time, inconsistent impulse, or malformed vectors fail closed.
-- One internal, nonzero-impulse event can be owned once only when its plan token and contact leg match the active plan. A replay, replaced/consumed plan, external contact, other-leg contact, or zero impulse is never plan-owned.
+- One internal, nonzero-impulse event can be owned once only when its plan token and contact leg match the active plan. The API records the claim in an explicit ownership ledger before returning success; a second call with the same ledger is rejected without caller-side plan mutation. A replay, replaced/consumed plan, malformed ledger, external contact, other-leg contact, or zero impulse is never plan-owned.
 - The witness snapshots tick plus subtick fraction, leg/source/token, shoe and recoil positions, contact-before/contact-after/end ball states, normal, and impulse.
 - Returned results and nested vectors are deeply frozen. Later mutation or reordering of the source event graph cannot change them.
 - Results remain deterministic under event enumeration reversal, left/right reflection, and rigid rotation/translation.
-- Every evaluation has an explicit four-view capture/audit budget; budget overflow fails closed.
+- Every evaluation has an explicit four-view capture/audit budget. Work is charged before a view runs; insufficient budget returns `unknown-budget` without executing excess views.
 
 ## Matrix
 
