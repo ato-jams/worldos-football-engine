@@ -12534,5 +12534,515 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-terminal-landing-nonoverlap-prefilter",
+      "adapter": "adapters/terminal-landing-geometry.cjs",
+      "evidence": "Public artificial terminal convex-piece unions of full-dimensional OBBs, simultaneous known pose and planar full sole constraint; assigned ground normal/face band, spherical ball center uncertainty, finite toe/heel geometry, strict contact separation certification at a single instant. SAT and local distance guards use fail-closed near-boundary unknown, no swept path, force, support acquisition, actual ball dynamics, anatomical feasibility, private game source or observations. Candidate geometry shortcuts are verified against exhaustive support corner oracle and independent halfspace/triangle unit tests.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "terminal-train-0",
+          "seed": 41311,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-1",
+          "seed": 49230,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-2",
+          "seed": 57149,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-3",
+          "seed": 65068,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-4",
+          "seed": 72987,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-5",
+          "seed": 80906,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-6",
+          "seed": 88825,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-7",
+          "seed": 96744,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-8",
+          "seed": 104663,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-9",
+          "seed": 112582,
+          "index": 9,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-10",
+          "seed": 120501,
+          "index": 10,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-11",
+          "seed": 128420,
+          "index": 11,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-12",
+          "seed": 136339,
+          "index": 12,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-13",
+          "seed": 144258,
+          "index": 13,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-14",
+          "seed": 152177,
+          "index": 14,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-15",
+          "seed": 160096,
+          "index": 15,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-16",
+          "seed": 168015,
+          "index": 16,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-17",
+          "seed": 175934,
+          "index": 17,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-18",
+          "seed": 183853,
+          "index": 18,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-19",
+          "seed": 191772,
+          "index": 19,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-20",
+          "seed": 199691,
+          "index": 20,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-21",
+          "seed": 207610,
+          "index": 21,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-22",
+          "seed": 215529,
+          "index": 22,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-23",
+          "seed": 223448,
+          "index": 23,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-24",
+          "seed": 231367,
+          "index": 24,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-25",
+          "seed": 239286,
+          "index": 25,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-26",
+          "seed": 247205,
+          "index": 26,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-27",
+          "seed": 255124,
+          "index": 27,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-28",
+          "seed": 263043,
+          "index": 28,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-29",
+          "seed": 270962,
+          "index": 29,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-30",
+          "seed": 278881,
+          "index": 30,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-31",
+          "seed": 286800,
+          "index": 31,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-32",
+          "seed": 294719,
+          "index": 32,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-33",
+          "seed": 302638,
+          "index": 33,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-34",
+          "seed": 310557,
+          "index": 34,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-35",
+          "seed": 318476,
+          "index": 35,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-36",
+          "seed": 326395,
+          "index": 36,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-37",
+          "seed": 334314,
+          "index": 37,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-38",
+          "seed": 342233,
+          "index": 38,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-39",
+          "seed": 350152,
+          "index": 39,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-40",
+          "seed": 358071,
+          "index": 40,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-41",
+          "seed": 365990,
+          "index": 41,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-42",
+          "seed": 373909,
+          "index": 42,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-43",
+          "seed": 381828,
+          "index": 43,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-44",
+          "seed": 389747,
+          "index": 44,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-45",
+          "seed": 397666,
+          "index": 45,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-46",
+          "seed": 405585,
+          "index": 46,
+          "family": 0
+        },
+        {
+          "id": "terminal-train-47",
+          "seed": 413504,
+          "index": 47,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "terminal-hold-0",
+          "seed": 823127,
+          "index": 0,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-1",
+          "seed": 831046,
+          "index": 1,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-2",
+          "seed": 838965,
+          "index": 2,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-3",
+          "seed": 846884,
+          "index": 3,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-4",
+          "seed": 854803,
+          "index": 4,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-5",
+          "seed": 862722,
+          "index": 5,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-6",
+          "seed": 870641,
+          "index": 6,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-7",
+          "seed": 878560,
+          "index": 7,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-8",
+          "seed": 886479,
+          "index": 8,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-9",
+          "seed": 894398,
+          "index": 9,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-10",
+          "seed": 902317,
+          "index": 10,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-11",
+          "seed": 910236,
+          "index": 11,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-12",
+          "seed": 918155,
+          "index": 12,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-13",
+          "seed": 926074,
+          "index": 13,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-14",
+          "seed": 933993,
+          "index": 14,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-15",
+          "seed": 941912,
+          "index": 15,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-16",
+          "seed": 949831,
+          "index": 16,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-17",
+          "seed": 957750,
+          "index": 17,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-18",
+          "seed": 965669,
+          "index": 18,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-19",
+          "seed": 973588,
+          "index": 19,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-20",
+          "seed": 981507,
+          "index": 20,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-21",
+          "seed": 989426,
+          "index": 21,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-22",
+          "seed": 997345,
+          "index": 22,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-23",
+          "seed": 1005264,
+          "index": 23,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-24",
+          "seed": 1013183,
+          "index": 24,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-25",
+          "seed": 1021102,
+          "index": 25,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-26",
+          "seed": 1029021,
+          "index": 26,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-27",
+          "seed": 1036940,
+          "index": 27,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-28",
+          "seed": 1044859,
+          "index": 28,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-29",
+          "seed": 1052778,
+          "index": 29,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-30",
+          "seed": 1060697,
+          "index": 30,
+          "family": 1
+        },
+        {
+          "id": "terminal-hold-31",
+          "seed": 1068616,
+          "index": 31,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        }
+      ],
+      "batchSize": 4,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
