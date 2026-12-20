@@ -16,7 +16,7 @@ function validEvent(e){
 function empty(reason){return {recorded:false,impulseSuccess:false,planOwned:false,reason,eventId:null,eventIndex:null,ownershipKey:null,witness:null};}
 function capture(profile,raw,ledger){
  if(!validProfile(profile)||!raw||!Array.isArray(raw.events)||!raw.plan||!text(raw.actualEventId)||!Number.isInteger(raw.actualEventIndex))return freeze(empty('invalid-input'));
- if(profile.strict&&(!(ledger instanceof Set)||[...ledger].some(x=>!text(x))||!text(raw.plan.token)||!['L','R'].includes(raw.plan.expectedLeg)||typeof raw.plan.consumed!=='boolean'||!Array.isArray(raw.consumedEventIds)||raw.consumedEventIds.some(x=>!text(x))||new Set(raw.consumedEventIds).size!==raw.consumedEventIds.length))return freeze(empty('invalid-context'));
+ if(profile.strict&&(!(ledger instanceof Set)||[...ledger].some(x=>!text(x))))return freeze(empty('invalid-context'));
  let e;
  if(profile.bind){
   if(raw.actualEventIndex<0||raw.actualEventIndex>=raw.events.length||raw.events.some((x,i)=>!x||x.index!==i||!text(x.id))||new Set(raw.events.map(x=>x.id)).size!==raw.events.length)return freeze(empty('event-identity'));
@@ -24,14 +24,16 @@ function capture(profile,raw,ledger){
   if(!e||e.id!==raw.actualEventId||e.index!==raw.actualEventIndex||raw.events.filter(x=>x?.id===raw.actualEventId).length!==1)return freeze(empty('event-identity'));
  }else e=raw.events.find(x=>x?.id===raw.actualEventId)??raw.events[raw.actualEventIndex];
  if(!e)return freeze(empty('event-missing'));
+ if(ledger instanceof Set&&ledger.has(e.id))return freeze(empty('event-quarantined'));
+ if(ledger instanceof Set)ledger.add(e.id);
+ if(profile.strict&&(!text(raw.plan.token)||!['L','R'].includes(raw.plan.expectedLeg)||typeof raw.plan.consumed!=='boolean'||!Array.isArray(raw.consumedEventIds)||raw.consumedEventIds.some(x=>!text(x))||new Set(raw.consumedEventIds).size!==raw.consumedEventIds.length))return freeze(empty('invalid-context'));
  if(profile.strict&&!validEvent(e))return freeze(empty('invalid-witness'));
  const J=norm(e.impulse),impulseSuccess=finite(J)&&J>1e-8;
- const consumed=raw.consumedEventIds?.includes?.(e.id)||ledger?.has?.(e.id)===true;
+ const consumed=raw.consumedEventIds?.includes?.(e.id)===true;
  const eligible=e.source==='internal'&&impulseSuccess&&e.leg===raw.plan.expectedLeg&&e.planToken===raw.plan.token&&raw.plan.consumed!==true&&!consumed;
  const planOwned=profile.strict?eligible:impulseSuccess;
  const witness={tick:e.tick,t:e.t,leg:e.leg,source:e.source,planToken:e.planToken,ballBefore:e.ballBefore,ballAfter:e.ballAfter,endBall:e.endBall,shoe:e.shoe,recoil:e.recoil,normal:e.normal,impulse:e.impulse};
  const out={recorded:true,impulseSuccess,planOwned,reason:planOwned?'owned':!impulseSuccess?'zero-impulse':e.source==='external'?'external':e.leg!==raw.plan.expectedLeg?'other-leg':e.planToken!==raw.plan.token?'plan-token':consumed||raw.plan.consumed===true?'already-consumed':'not-owned',eventId:e.id,eventIndex:e.index,ownershipKey:planOwned?raw.plan.token+':'+e.id+':'+e.index:null,witness:profile.copy?clone(witness):witness};
- if(planOwned&&ledger instanceof Set)ledger.add(e.id);
  return profile.freeze?freeze(out):out;
 }
 function mutate(raw){
@@ -58,7 +60,8 @@ function transform(raw,{mirror=false,angle=0,offset=[0,0],reverse=false}={}){
 function evaluate(profile,recipe){
  const raw=Array.isArray(recipe?.events)?clone(recipe):require('../fixtures/touch-result-witness.cjs').materialize(recipe);
  if(!raw)return {ok:false,loss:1e6,reason:'invalid-input'};
- const original=ser(raw),allViews=[raw,transform(raw,{reverse:true}),transform(raw,{mirror:true,reverse:true}),transform(raw,{angle:.731,offset:[2.4,-1.7],reverse:true})],limit=Number.isInteger(recipe?.maxViews)&&recipe.maxViews>=0?recipe.maxViews:0,views=allViews.slice(0,Math.min(limit,allViews.length));
+ if(!Number.isInteger(recipe?.maxViews)||recipe.maxViews<0)return {ok:true,loss:1e3,violations:1,parity:false,views:0,actualCalls:0,withinBudget:false,stable:true,frozen:true,contract:false,recorded:false,impulseSuccess:false,planOwned:false,reason:'unknown-capability'};
+ const original=ser(raw),allViews=[raw,transform(raw,{reverse:true}),transform(raw,{mirror:true,reverse:true}),transform(raw,{angle:.731,offset:[2.4,-1.7],reverse:true})],limit=recipe.maxViews,views=allViews.slice(0,Math.min(limit,allViews.length));
  const rows=[];let violations=0;
  for(const view of views){
   const input=clone(view),result=capture(profile,input,new Set()),before=ser(result),expect=view.expect;
