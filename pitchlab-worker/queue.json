@@ -7693,5 +7693,281 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-immutable-touch-result-witness",
+      "adapter": "adapters/touch-result-witness.cjs",
+      "evidence": "Public artificial immutable TouchResult witness: exact actual-event ID/index, one-time plan ownership, subtick contact state, no delayed alias mutation, and fail-closed zero-impulse/external/other-leg/malformed cases. No game code, private material, human measurements, technique labels or physical-feasibility claim.",
+      "baseline": {
+        "copy": 0,
+        "freeze": 0,
+        "bind": 0,
+        "strict": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "seed": 52691,
+          "split": "train",
+          "index": 0,
+          "maxViews": 4
+        },
+        {
+          "id": "train-02",
+          "seed": 52691,
+          "split": "train",
+          "index": 1,
+          "maxViews": 4
+        },
+        {
+          "id": "train-03",
+          "seed": 52691,
+          "split": "train",
+          "index": 2,
+          "maxViews": 4
+        },
+        {
+          "id": "train-04",
+          "seed": 52691,
+          "split": "train",
+          "index": 3,
+          "maxViews": 4
+        },
+        {
+          "id": "train-05",
+          "seed": 52691,
+          "split": "train",
+          "index": 4,
+          "maxViews": 4
+        },
+        {
+          "id": "train-06",
+          "seed": 52691,
+          "split": "train",
+          "index": 5,
+          "maxViews": 4
+        },
+        {
+          "id": "train-07",
+          "seed": 52691,
+          "split": "train",
+          "index": 6,
+          "maxViews": 4
+        },
+        {
+          "id": "train-08",
+          "seed": 52691,
+          "split": "train",
+          "index": 7,
+          "maxViews": 4
+        },
+        {
+          "id": "train-09",
+          "seed": 52691,
+          "split": "train",
+          "index": 8,
+          "maxViews": 4
+        },
+        {
+          "id": "train-10",
+          "seed": 52691,
+          "split": "train",
+          "index": 9,
+          "maxViews": 4
+        },
+        {
+          "id": "train-11",
+          "seed": 52691,
+          "split": "train",
+          "index": 10,
+          "maxViews": 4
+        },
+        {
+          "id": "train-12",
+          "seed": 52691,
+          "split": "train",
+          "index": 11,
+          "maxViews": 4
+        },
+        {
+          "id": "train-13",
+          "seed": 52691,
+          "split": "train",
+          "index": 12,
+          "maxViews": 4
+        },
+        {
+          "id": "train-14",
+          "seed": 52691,
+          "split": "train",
+          "index": 13,
+          "maxViews": 4
+        },
+        {
+          "id": "train-15",
+          "seed": 52691,
+          "split": "train",
+          "index": 14,
+          "maxViews": 4
+        },
+        {
+          "id": "train-16",
+          "seed": 52691,
+          "split": "train",
+          "index": 15,
+          "maxViews": 4
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 0,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-02",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 1,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-03",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 2,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-04",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 3,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-05",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 4,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-06",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 5,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-07",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 6,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-08",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 7,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-09",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 8,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-10",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 9,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-11",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 10,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-12",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 11,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-13",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 12,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-14",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 13,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-15",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 14,
+          "maxViews": 4
+        },
+        {
+          "id": "holdout-16",
+          "seed": 88411,
+          "split": "holdout",
+          "index": 15,
+          "maxViews": 4
+        }
+      ],
+      "candidates": [
+        {
+          "copy": 1,
+          "freeze": 0,
+          "bind": 0,
+          "strict": 0
+        },
+        {
+          "copy": 1,
+          "freeze": 1,
+          "bind": 0,
+          "strict": 0
+        },
+        {
+          "copy": 1,
+          "freeze": 1,
+          "bind": 1,
+          "strict": 0
+        },
+        {
+          "copy": 1,
+          "freeze": 1,
+          "bind": 1,
+          "strict": 1
+        },
+        {
+          "copy": 1,
+          "freeze": 0,
+          "bind": 1,
+          "strict": 1
+        }
+      ],
+      "batchSize": 5,
+      "matrixShards": 5,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
