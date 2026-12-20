@@ -15068,9 +15068,7 @@
       "batchSize": 3,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-ground-ball-tube-angular-lipschitz",
       "adapter": "adapters/ground-tube-lipschitz.cjs",
@@ -15494,5 +15492,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
