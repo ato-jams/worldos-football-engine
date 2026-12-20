@@ -45086,9 +45086,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-prepared-support-prefix-geometry",
       "adapter": "adapters/prepared-support-prefix.cjs",
@@ -45397,5 +45395,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
