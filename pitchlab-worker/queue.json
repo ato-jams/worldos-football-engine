@@ -12023,9 +12023,7 @@
       "batchSize": 5,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-hard-wrench-control-hierarchy",
       "adapter": "adapters/hard-wrench-hierarchy.cjs",
@@ -12535,5 +12533,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
