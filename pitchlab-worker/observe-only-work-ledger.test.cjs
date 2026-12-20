@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const A=require('./observe-only-work-ledger.cjs');
+const A=require('./adapters/observe-only-work-ledger.cjs');
 const recipes=split=>Array.from({length:16},(_,index)=>({id:split+'-'+String(index+1).padStart(2,'0'),split,seed:(split==='train'?67231:190087)+index*7919,index}));
 const training=recipes('train'),holdout=recipes('holdout');
 const baseline={thread:0,precharge:0,retain:0,snapshot:0};
