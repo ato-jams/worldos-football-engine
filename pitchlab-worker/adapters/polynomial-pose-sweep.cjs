@@ -178,7 +178,7 @@ function evaluate({mode},rec){
  if(![0,1,2,3].includes(mode)||!Number.isSafeInteger(rec.seed)||!Number.isInteger(rec.index)||![0,1].includes(rec.family))return {ok:false,loss:1e9};
  const rows=Array.from({length:12},(_,view)=>{
   const f=fixture(rec,view),depth=rec.family?4:3,ref=certify(f,depth,0),trial=mode?certify(f,depth,mode):ref;
-  return {view,oracle:ref.kind,result:trial.kind,oracleReason:ref.reason,reason:trial.reason,oracleWitness:ref.witness,witness:trial.witness,
+  return {view,oracle:ref.kind,result:trial.kind,oracleReason:ref.reason,reason:trial.reason,oracleWitness:ref.witness??null,witness:trial.witness??null,
    falseReject:Number(trial.kind==='reject'&&ref.kind!=='reject'),falseClear:Number(trial.kind==='clear'&&ref.kind!=='clear'),mismatch:Number(trial.kind!==ref.kind),oracleWork:ref.w,trialWork:trial.w};
  });
  const sum=k=>rows.reduce((s,r)=>s+r[k],0),c=k=>rows.reduce((s,r)=>s+cost(r[k]),0);
