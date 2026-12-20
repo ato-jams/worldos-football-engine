@@ -7691,9 +7691,7 @@
       "batchSize": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-immutable-touch-result-witness",
       "adapter": "adapters/touch-result-witness.cjs",
@@ -7969,5 +7967,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
