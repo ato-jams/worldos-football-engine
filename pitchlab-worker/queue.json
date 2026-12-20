@@ -9947,9 +9947,7 @@
       "batchSize": 5,
       "minImprovement": 1,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-post-impact-discrete-seed-parity",
       "adapter": "adapters/post-impact-discrete-seed.cjs",
@@ -10139,5 +10137,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
