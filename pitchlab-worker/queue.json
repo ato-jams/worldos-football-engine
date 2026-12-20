@@ -9225,9 +9225,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-continuous-grid-budget-owner-transaction",
       "adapter": "adapters/continuous-grid-budget-owner.cjs",
@@ -9477,6 +9475,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
-
