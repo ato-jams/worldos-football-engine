@@ -30290,9 +30290,7 @@
       "batchSize": 1,
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-curvature-projection-parabola",
       "adapter": "adapters/curvature-projection-parabola.cjs",
@@ -36683,5 +36681,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
