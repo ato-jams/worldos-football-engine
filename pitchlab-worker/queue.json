@@ -10988,9 +10988,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-com-capture-joint-projection-prefilter",
       "adapter": "adapters/capture-joint-reachability.cjs",
@@ -11214,5 +11212,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
