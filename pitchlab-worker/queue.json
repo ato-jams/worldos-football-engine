@@ -45396,5 +45396,218 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-dynamic-support-terminal-envelope",
+      "adapter": "adapters/dynamic-support-terminal-envelope.cjs",
+      "evidence": "Independent synthetic P05/P09 necessary terminal COM and capture directional rejection for prescribed time-dependent support (unload/single/reload) and positive actual-form discrete lambda=N/(m*z), bounded drag, terminal tau. Direct weighted pair enumeration versus mathematically equivalent factorized directional extrema and exact positive-transition forward relaxation. Compare ordered masks, interval tolerance, false rejection/unprune, sampled direct vector containment, small exhaustive control corners, invalid and near-threshold cases. Loss is operation proxy with unchanged support/time/load/drag premises; not full motion, contact, physical feasibility, measured human evidence or production adoption. Independently seeded training/holdout families. No private data or source.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "dynamic-terminal-train-1",
+          "family": 0,
+          "index": 0,
+          "seed": 792541
+        },
+        {
+          "id": "dynamic-terminal-train-2",
+          "family": 0,
+          "index": 1,
+          "seed": 1076054
+        },
+        {
+          "id": "dynamic-terminal-train-3",
+          "family": 0,
+          "index": 2,
+          "seed": 1359567
+        },
+        {
+          "id": "dynamic-terminal-train-4",
+          "family": 0,
+          "index": 3,
+          "seed": 1643080
+        },
+        {
+          "id": "dynamic-terminal-train-5",
+          "family": 0,
+          "index": 4,
+          "seed": 1926593
+        },
+        {
+          "id": "dynamic-terminal-train-6",
+          "family": 0,
+          "index": 5,
+          "seed": 2210106
+        },
+        {
+          "id": "dynamic-terminal-train-7",
+          "family": 0,
+          "index": 6,
+          "seed": 2493619
+        },
+        {
+          "id": "dynamic-terminal-train-8",
+          "family": 0,
+          "index": 7,
+          "seed": 2777132
+        },
+        {
+          "id": "dynamic-terminal-train-9",
+          "family": 0,
+          "index": 8,
+          "seed": 3060645
+        },
+        {
+          "id": "dynamic-terminal-train-10",
+          "family": 0,
+          "index": 9,
+          "seed": 3344158
+        },
+        {
+          "id": "dynamic-terminal-train-11",
+          "family": 0,
+          "index": 10,
+          "seed": 3627671
+        },
+        {
+          "id": "dynamic-terminal-train-12",
+          "family": 0,
+          "index": 11,
+          "seed": 3911184
+        },
+        {
+          "id": "dynamic-terminal-train-13",
+          "family": 0,
+          "index": 12,
+          "seed": 4194697
+        },
+        {
+          "id": "dynamic-terminal-train-14",
+          "family": 0,
+          "index": 13,
+          "seed": 4478210
+        },
+        {
+          "id": "dynamic-terminal-train-15",
+          "family": 0,
+          "index": 14,
+          "seed": 4761723
+        },
+        {
+          "id": "dynamic-terminal-train-16",
+          "family": 0,
+          "index": 15,
+          "seed": 5045236
+        }
+      ],
+      "holdout": [
+        {
+          "id": "dynamic-terminal-holdout-1",
+          "family": 1,
+          "index": 100,
+          "seed": 71364521
+        },
+        {
+          "id": "dynamic-terminal-holdout-2",
+          "family": 1,
+          "index": 101,
+          "seed": 73514364
+        },
+        {
+          "id": "dynamic-terminal-holdout-3",
+          "family": 1,
+          "index": 102,
+          "seed": 75664207
+        },
+        {
+          "id": "dynamic-terminal-holdout-4",
+          "family": 1,
+          "index": 103,
+          "seed": 77814050
+        },
+        {
+          "id": "dynamic-terminal-holdout-5",
+          "family": 1,
+          "index": 104,
+          "seed": 79963893
+        },
+        {
+          "id": "dynamic-terminal-holdout-6",
+          "family": 1,
+          "index": 105,
+          "seed": 82113736
+        },
+        {
+          "id": "dynamic-terminal-holdout-7",
+          "family": 1,
+          "index": 106,
+          "seed": 84263579
+        },
+        {
+          "id": "dynamic-terminal-holdout-8",
+          "family": 1,
+          "index": 107,
+          "seed": 86413422
+        },
+        {
+          "id": "dynamic-terminal-holdout-9",
+          "family": 1,
+          "index": 108,
+          "seed": 88563265
+        },
+        {
+          "id": "dynamic-terminal-holdout-10",
+          "family": 1,
+          "index": 109,
+          "seed": 90713108
+        },
+        {
+          "id": "dynamic-terminal-holdout-11",
+          "family": 1,
+          "index": 110,
+          "seed": 92862951
+        },
+        {
+          "id": "dynamic-terminal-holdout-12",
+          "family": 1,
+          "index": 111,
+          "seed": 95012794
+        },
+        {
+          "id": "dynamic-terminal-holdout-13",
+          "family": 1,
+          "index": 112,
+          "seed": 97162637
+        },
+        {
+          "id": "dynamic-terminal-holdout-14",
+          "family": 1,
+          "index": 113,
+          "seed": 99312480
+        },
+        {
+          "id": "dynamic-terminal-holdout-15",
+          "family": 1,
+          "index": 114,
+          "seed": 101462323
+        },
+        {
+          "id": "dynamic-terminal-holdout-16",
+          "family": 1,
+          "index": 115,
+          "seed": 103612166
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
