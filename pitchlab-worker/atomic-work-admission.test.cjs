@@ -5,8 +5,9 @@ const {task,materialize,KINDS}=require('./fixtures/atomic-work-admission.cjs');
 const manifest=require('./task.json'),queue=require('./queue.json');
 const profile=patch=>({...task.baseline,...patch}),best=profile(task.candidates[4]),all=[...task.training,...task.holdout];
 
-test('fixture task, standalone manifest and active queue item agree exactly',()=>{
- assert.deepEqual(manifest,task);assert.deepEqual(queue.tasks,[task]);
+test('fixture task remains archived exactly after the active task advances',()=>{
+ assert.notDeepEqual(manifest,task);assert.deepEqual(queue.tasks,[manifest]);
+ assert.deepEqual(queue.completedTasks.find(item=>item.id===task.id),task);
 });
 test('full atomic typed executor matches independent reference for all 32 recipes',()=>{
  for(const recipe of all){const x=A.evaluate(best,recipe);assert.equal(x.loss,0,recipe.id);assert.ok(x.ok&&x.parity);}
