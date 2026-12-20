@@ -11885,5 +11885,146 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-coupled-phase-duration-envelope",
+      "adapter": "adapters/phase-duration-envelope.cjs",
+      "evidence": "Public artificial PVA point-only endpoint polynomial and finite-difference speed/acceleration with known clock, fixed normalized feasible share intervals and finite load slew. A two-foot equal-width rectangular CoP geometry creates one subset of intervals. Exact independent forward reachable interval plus backward witness and direct polynomial point samples. No human measurement, game runtime, private material-point correspondence or contact/recovery success; time-varying CoP/share and unknown clock or point premises decline reusable bounds.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "phase-train-0",
+          "seed": 182491,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "phase-train-1",
+          "seed": 190410,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "phase-train-2",
+          "seed": 198329,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "phase-train-3",
+          "seed": 206248,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "phase-train-4",
+          "seed": 214167,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "phase-train-5",
+          "seed": 222086,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "phase-train-6",
+          "seed": 230005,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "phase-train-7",
+          "seed": 237924,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "phase-train-8",
+          "seed": 245843,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "phase-train-9",
+          "seed": 253762,
+          "index": 9,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "phase-hold-0",
+          "seed": 912539,
+          "index": 0,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-1",
+          "seed": 926536,
+          "index": 1,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-2",
+          "seed": 940533,
+          "index": 2,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-3",
+          "seed": 954530,
+          "index": 3,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-4",
+          "seed": 968527,
+          "index": 4,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-5",
+          "seed": 982524,
+          "index": 5,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-6",
+          "seed": 996521,
+          "index": 6,
+          "family": 1
+        },
+        {
+          "id": "phase-hold-7",
+          "seed": 1010518,
+          "index": 7,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        },
+        {
+          "mode": 5
+        }
+      ],
+      "batchSize": 5,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }

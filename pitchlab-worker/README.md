@@ -74,3 +74,7 @@ do not turn candidate counts into development-loop counts.
 ### Independent post-contact admission checkpoint
 
 See [POST-CONTACT-ADMISSION.md](POST-CONTACT-ADMISSION.md) for the synthetic P08–P10 evidence, finite budget, refusal/unknown distinction and checkpoint parity model. This is bookkeeping and endpoint-admission verification, not full-body motion generation or evidence of Sites adoption.
+
+### Independent candidate phase duration
+
+See [PHASE-DURATION-ENVELOPE.md](PHASE-DURATION-ENVELOPE.md) for the finite-clock candidate duration search using fixed normalized load-share intervals, a rate-limited scalar witness, and sampled PVA material-point guards. It does not establish physical motion, launch/contact/recovery, or human feasibility. Use only where the timing and material-point premises match the full controller.
