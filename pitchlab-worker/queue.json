@@ -13043,5 +13043,515 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-continuous-swept-path-envelope",
+      "adapter": "adapters/swept-path-geometry.cjs",
+      "evidence": "Public artificial no-new-contact path guard: synchronized piecewise-linear nominal centers and fixed nominal OBB axes, certified inner/outer geometry, bounded continuous center/rotation deviations; exact continuous point/solid squared-distance active sets, simultaneous moving-solid SAT intervals and floor extrema. Unknown for missing premise/tangency/mixed uncertainty. Independent triangle-distance convex minimization, four-dimensional halfspace intersection and adversarial bounded pose perturbations. Geometry only, not dynamics, prescribed contact, force, recovery, anatomy, observed evidence or private game data.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "swept-train-0",
+          "seed": 16027,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "swept-train-1",
+          "seed": 26000,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "swept-train-2",
+          "seed": 35973,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "swept-train-3",
+          "seed": 45946,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "swept-train-4",
+          "seed": 55919,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "swept-train-5",
+          "seed": 65892,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "swept-train-6",
+          "seed": 75865,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "swept-train-7",
+          "seed": 85838,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "swept-train-8",
+          "seed": 95811,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "swept-train-9",
+          "seed": 105784,
+          "index": 9,
+          "family": 0
+        },
+        {
+          "id": "swept-train-10",
+          "seed": 115757,
+          "index": 10,
+          "family": 0
+        },
+        {
+          "id": "swept-train-11",
+          "seed": 125730,
+          "index": 11,
+          "family": 0
+        },
+        {
+          "id": "swept-train-12",
+          "seed": 135703,
+          "index": 12,
+          "family": 0
+        },
+        {
+          "id": "swept-train-13",
+          "seed": 145676,
+          "index": 13,
+          "family": 0
+        },
+        {
+          "id": "swept-train-14",
+          "seed": 155649,
+          "index": 14,
+          "family": 0
+        },
+        {
+          "id": "swept-train-15",
+          "seed": 165622,
+          "index": 15,
+          "family": 0
+        },
+        {
+          "id": "swept-train-16",
+          "seed": 175595,
+          "index": 16,
+          "family": 0
+        },
+        {
+          "id": "swept-train-17",
+          "seed": 185568,
+          "index": 17,
+          "family": 0
+        },
+        {
+          "id": "swept-train-18",
+          "seed": 195541,
+          "index": 18,
+          "family": 0
+        },
+        {
+          "id": "swept-train-19",
+          "seed": 205514,
+          "index": 19,
+          "family": 0
+        },
+        {
+          "id": "swept-train-20",
+          "seed": 215487,
+          "index": 20,
+          "family": 0
+        },
+        {
+          "id": "swept-train-21",
+          "seed": 225460,
+          "index": 21,
+          "family": 0
+        },
+        {
+          "id": "swept-train-22",
+          "seed": 235433,
+          "index": 22,
+          "family": 0
+        },
+        {
+          "id": "swept-train-23",
+          "seed": 245406,
+          "index": 23,
+          "family": 0
+        },
+        {
+          "id": "swept-train-24",
+          "seed": 255379,
+          "index": 24,
+          "family": 0
+        },
+        {
+          "id": "swept-train-25",
+          "seed": 265352,
+          "index": 25,
+          "family": 0
+        },
+        {
+          "id": "swept-train-26",
+          "seed": 275325,
+          "index": 26,
+          "family": 0
+        },
+        {
+          "id": "swept-train-27",
+          "seed": 285298,
+          "index": 27,
+          "family": 0
+        },
+        {
+          "id": "swept-train-28",
+          "seed": 295271,
+          "index": 28,
+          "family": 0
+        },
+        {
+          "id": "swept-train-29",
+          "seed": 305244,
+          "index": 29,
+          "family": 0
+        },
+        {
+          "id": "swept-train-30",
+          "seed": 315217,
+          "index": 30,
+          "family": 0
+        },
+        {
+          "id": "swept-train-31",
+          "seed": 325190,
+          "index": 31,
+          "family": 0
+        },
+        {
+          "id": "swept-train-32",
+          "seed": 335163,
+          "index": 32,
+          "family": 0
+        },
+        {
+          "id": "swept-train-33",
+          "seed": 345136,
+          "index": 33,
+          "family": 0
+        },
+        {
+          "id": "swept-train-34",
+          "seed": 355109,
+          "index": 34,
+          "family": 0
+        },
+        {
+          "id": "swept-train-35",
+          "seed": 365082,
+          "index": 35,
+          "family": 0
+        },
+        {
+          "id": "swept-train-36",
+          "seed": 375055,
+          "index": 36,
+          "family": 0
+        },
+        {
+          "id": "swept-train-37",
+          "seed": 385028,
+          "index": 37,
+          "family": 0
+        },
+        {
+          "id": "swept-train-38",
+          "seed": 395001,
+          "index": 38,
+          "family": 0
+        },
+        {
+          "id": "swept-train-39",
+          "seed": 404974,
+          "index": 39,
+          "family": 0
+        },
+        {
+          "id": "swept-train-40",
+          "seed": 414947,
+          "index": 40,
+          "family": 0
+        },
+        {
+          "id": "swept-train-41",
+          "seed": 424920,
+          "index": 41,
+          "family": 0
+        },
+        {
+          "id": "swept-train-42",
+          "seed": 434893,
+          "index": 42,
+          "family": 0
+        },
+        {
+          "id": "swept-train-43",
+          "seed": 444866,
+          "index": 43,
+          "family": 0
+        },
+        {
+          "id": "swept-train-44",
+          "seed": 454839,
+          "index": 44,
+          "family": 0
+        },
+        {
+          "id": "swept-train-45",
+          "seed": 464812,
+          "index": 45,
+          "family": 0
+        },
+        {
+          "id": "swept-train-46",
+          "seed": 474785,
+          "index": 46,
+          "family": 0
+        },
+        {
+          "id": "swept-train-47",
+          "seed": 484758,
+          "index": 47,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "swept-hold-0",
+          "seed": 2039181,
+          "index": 100,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-1",
+          "seed": 2052904,
+          "index": 101,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-2",
+          "seed": 2066627,
+          "index": 102,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-3",
+          "seed": 2080350,
+          "index": 103,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-4",
+          "seed": 2094073,
+          "index": 104,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-5",
+          "seed": 2107796,
+          "index": 105,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-6",
+          "seed": 2121519,
+          "index": 106,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-7",
+          "seed": 2135242,
+          "index": 107,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-8",
+          "seed": 2148965,
+          "index": 108,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-9",
+          "seed": 2162688,
+          "index": 109,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-10",
+          "seed": 2176411,
+          "index": 110,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-11",
+          "seed": 2190134,
+          "index": 111,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-12",
+          "seed": 2203857,
+          "index": 112,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-13",
+          "seed": 2217580,
+          "index": 113,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-14",
+          "seed": 2231303,
+          "index": 114,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-15",
+          "seed": 2245026,
+          "index": 115,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-16",
+          "seed": 2258749,
+          "index": 116,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-17",
+          "seed": 2272472,
+          "index": 117,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-18",
+          "seed": 2286195,
+          "index": 118,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-19",
+          "seed": 2299918,
+          "index": 119,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-20",
+          "seed": 2313641,
+          "index": 120,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-21",
+          "seed": 2327364,
+          "index": 121,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-22",
+          "seed": 2341087,
+          "index": 122,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-23",
+          "seed": 2354810,
+          "index": 123,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-24",
+          "seed": 2368533,
+          "index": 124,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-25",
+          "seed": 2382256,
+          "index": 125,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-26",
+          "seed": 2395979,
+          "index": 126,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-27",
+          "seed": 2409702,
+          "index": 127,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-28",
+          "seed": 2423425,
+          "index": 128,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-29",
+          "seed": 2437148,
+          "index": 129,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-30",
+          "seed": 2450871,
+          "index": 130,
+          "family": 1
+        },
+        {
+          "id": "swept-hold-31",
+          "seed": 2464594,
+          "index": 131,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        }
+      ],
+      "batchSize": 4,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
