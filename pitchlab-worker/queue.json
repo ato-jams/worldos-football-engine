@@ -10765,9 +10765,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-com-support-contact-disk-prefilter",
       "adapter": "adapters/com-support-reach-intersection.cjs",
@@ -10991,5 +10989,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
