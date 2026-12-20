@@ -1,7 +1,7 @@
 {
-  "id": "synthetic-boundary-velocity-envelope-prefilter",
-  "adapter": "adapters/boundary-velocity-envelope.cjs",
-  "evidence": "Artificial fixed discrete point boundary velocities and displacement. Necessary centered acceleration moment and exact projected speed/acceleration envelope before path creation; unknown boundaries fall through to independent candidate finite-difference checks. No private game source, archive records, human measurements, force, full-body feasibility or adoption claim.",
+  "id": "synthetic-angular-braking-overshoot-prefilter",
+  "adapter": "adapters/angular-braking-distance.cjs",
+  "evidence": "Artificial scalar unwrapped angle, actual angular velocity, bounded slew and fixed discrete semi-implicit update. Necessary braking excursion lower bound before exact candidate rollout; unknown premises or numerical uncertainty fall through. No private game source, archive, human limits, force, full-body feasibility or game adoption.",
   "baseline": {
     "mode": 0
   },
@@ -17,204 +17,204 @@
     {
       "id": "train-01",
       "index": 0,
-      "seed": 782341
+      "seed": 408113
     },
     {
       "id": "train-02",
       "index": 1,
-      "seed": 802154
+      "seed": 425862
     },
     {
       "id": "train-03",
       "index": 2,
-      "seed": 821967
+      "seed": 443611
     },
     {
       "id": "train-04",
       "index": 3,
-      "seed": 841780
+      "seed": 461360
     },
     {
       "id": "train-05",
       "index": 4,
-      "seed": 861593
+      "seed": 479109
     },
     {
       "id": "train-06",
       "index": 5,
-      "seed": 881406
+      "seed": 496858
     },
     {
       "id": "train-07",
       "index": 6,
-      "seed": 901219
+      "seed": 514607
     },
     {
       "id": "train-08",
       "index": 7,
-      "seed": 921032
+      "seed": 532356
     },
     {
       "id": "train-09",
       "index": 8,
-      "seed": 940845
+      "seed": 550105
     },
     {
       "id": "train-10",
       "index": 9,
-      "seed": 960658
+      "seed": 567854
     },
     {
       "id": "train-11",
       "index": 10,
-      "seed": 980471
+      "seed": 585603
     },
     {
       "id": "train-12",
       "index": 11,
-      "seed": 1000284
+      "seed": 603352
     },
     {
       "id": "train-13",
       "index": 12,
-      "seed": 1020097
+      "seed": 621101
     },
     {
       "id": "train-14",
       "index": 13,
-      "seed": 1039910
+      "seed": 638850
     },
     {
       "id": "train-15",
       "index": 14,
-      "seed": 1059723
+      "seed": 656599
     },
     {
       "id": "train-16",
       "index": 15,
-      "seed": 1079536
+      "seed": 674348
     },
     {
       "id": "train-17",
       "index": 16,
-      "seed": 1099349
+      "seed": 692097
     },
     {
       "id": "train-18",
       "index": 17,
-      "seed": 1119162
+      "seed": 709846
     },
     {
       "id": "train-19",
       "index": 18,
-      "seed": 1138975
+      "seed": 727595
     },
     {
       "id": "train-20",
       "index": 19,
-      "seed": 1158788
+      "seed": 745344
     }
   ],
   "holdout": [
     {
       "id": "holdout-01",
       "index": 0,
-      "seed": 1620089
+      "seed": 1249811
     },
     {
       "id": "holdout-02",
       "index": 1,
-      "seed": 1639902
+      "seed": 1267560
     },
     {
       "id": "holdout-03",
       "index": 2,
-      "seed": 1659715
+      "seed": 1285309
     },
     {
       "id": "holdout-04",
       "index": 3,
-      "seed": 1679528
+      "seed": 1303058
     },
     {
       "id": "holdout-05",
       "index": 4,
-      "seed": 1699341
+      "seed": 1320807
     },
     {
       "id": "holdout-06",
       "index": 5,
-      "seed": 1719154
+      "seed": 1338556
     },
     {
       "id": "holdout-07",
       "index": 6,
-      "seed": 1738967
+      "seed": 1356305
     },
     {
       "id": "holdout-08",
       "index": 7,
-      "seed": 1758780
+      "seed": 1374054
     },
     {
       "id": "holdout-09",
       "index": 8,
-      "seed": 1778593
+      "seed": 1391803
     },
     {
       "id": "holdout-10",
       "index": 9,
-      "seed": 1798406
+      "seed": 1409552
     },
     {
       "id": "holdout-11",
       "index": 10,
-      "seed": 1818219
+      "seed": 1427301
     },
     {
       "id": "holdout-12",
       "index": 11,
-      "seed": 1838032
+      "seed": 1445050
     },
     {
       "id": "holdout-13",
       "index": 12,
-      "seed": 1857845
+      "seed": 1462799
     },
     {
       "id": "holdout-14",
       "index": 13,
-      "seed": 1877658
+      "seed": 1480548
     },
     {
       "id": "holdout-15",
       "index": 14,
-      "seed": 1897471
+      "seed": 1498297
     },
     {
       "id": "holdout-16",
       "index": 15,
-      "seed": 1917284
+      "seed": 1516046
     },
     {
       "id": "holdout-17",
       "index": 16,
-      "seed": 1937097
+      "seed": 1533795
     },
     {
       "id": "holdout-18",
       "index": 17,
-      "seed": 1956910
+      "seed": 1551544
     },
     {
       "id": "holdout-19",
       "index": 18,
-      "seed": 1976723
+      "seed": 1569293
     },
     {
       "id": "holdout-20",
       "index": 19,
-      "seed": 1996536
+      "seed": 1587042
     }
   ],
   "batchSize": 2,
