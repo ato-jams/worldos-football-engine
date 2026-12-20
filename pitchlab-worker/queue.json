@@ -14056,9 +14056,7 @@
       "batchSize": 3,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-closed-column-mesh-surface-query-parity",
       "adapter": "adapters/mesh-surface-bridge.cjs",
@@ -14565,5 +14563,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
