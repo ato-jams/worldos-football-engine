@@ -8478,9 +8478,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-observed-work-budget-envelope-v2",
       "adapter": "adapters/multiresource-budget-envelope.cjs",
@@ -8730,5 +8728,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
