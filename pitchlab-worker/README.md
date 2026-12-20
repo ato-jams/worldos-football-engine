@@ -86,3 +86,7 @@ See [HARD-WRENCH-HIERARCHY.md](HARD-WRENCH-HIERARCHY.md) for a synthetic instant
 ### Independent terminal landing necessary-condition geometry
 
 See [TERMINAL-LANDING-GEOMETRY.md](TERMINAL-LANDING-GEOMETRY.md) for artificial simultaneous terminal OBB convex-piece unions, defined full-sole normal/plane band, ball center uncertainty, strict sphere/solid and inter-foot overlap proof, conservative unknown, and equivalent geometric pruning. Endpoint-only; no path, body, force, anatomy or production adoption claim.
+
+### Independent continuous swept-path necessary-condition geometry
+
+See [CONTINUOUS-SWEPT-PATH-GEOMETRY.md](CONTINUOUS-SWEPT-PATH-GEOMETRY.md) for continuous no-new-contact intervals, exact piecewise-quadratic sphere distance and synchronized moving OBB SAT time intervals, certified inner/outer and position/rotation bounds, conservative unknown and equivalent pruning. No trajectory, force, recovery, biological feasibility or production adoption claim.
