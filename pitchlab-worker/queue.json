@@ -8976,9 +8976,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-goal-owner-terminal-support-transaction",
       "adapter": "adapters/goal-owner-terminal-support.cjs",
@@ -9228,5 +9226,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
