@@ -1,7 +1,7 @@
 {
-  "id": "synthetic-weighted-cop-force-projection",
-  "adapter": "adapters/weighted-cop-force-projection.cjs",
-  "evidence": "Artificial coplanar convex sole patches with prescribed normal force shares, known roll/pitch moment, weighted Minkowski CoP polygon and aggregate isotropic friction disk. Nearest total horizontal force projection with exact geometric comparison and constructive per-foot pressure/shear decomposition under independent shear/pressure assumption. No private game source, archive, human GRF, coupled yaw/moment/whole-body feasibility or game adoption.",
+  "id": "synthetic-variable-load-cop-interval",
+  "adapter": "adapters/variable-load-cop-interval.cjs",
+  "evidence": "Public artificial prescribed CoP and two coplanar convex pressure patches, known total normal load, per-foot normal caps, previous load share and slew interval. Exact feasible variable share interval and nearest requested share, independently checked with lifted convex mixture enumeration and pair-vertex cross-section hull, plus pressure witnesses. No private game source/data, human GRF, friction, coupled wrench/yaw, or whole-body feasibility/adoption claim.",
   "baseline": {
     "mode": 0
   },
@@ -17,204 +17,204 @@
     {
       "id": "train-01",
       "index": 0,
-      "seed": 708113
+      "seed": 426137
     },
     {
       "id": "train-02",
       "index": 1,
-      "seed": 732292
+      "seed": 458560
     },
     {
       "id": "train-03",
       "index": 2,
-      "seed": 756471
+      "seed": 490983
     },
     {
       "id": "train-04",
       "index": 3,
-      "seed": 780650
+      "seed": 523406
     },
     {
       "id": "train-05",
       "index": 4,
-      "seed": 804829
+      "seed": 555829
     },
     {
       "id": "train-06",
       "index": 5,
-      "seed": 829008
+      "seed": 588252
     },
     {
       "id": "train-07",
       "index": 6,
-      "seed": 853187
+      "seed": 620675
     },
     {
       "id": "train-08",
       "index": 7,
-      "seed": 877366
+      "seed": 653098
     },
     {
       "id": "train-09",
       "index": 8,
-      "seed": 901545
+      "seed": 685521
     },
     {
       "id": "train-10",
       "index": 9,
-      "seed": 925724
+      "seed": 717944
     },
     {
       "id": "train-11",
       "index": 10,
-      "seed": 949903
+      "seed": 750367
     },
     {
       "id": "train-12",
       "index": 11,
-      "seed": 974082
+      "seed": 782790
     },
     {
       "id": "train-13",
       "index": 12,
-      "seed": 998261
+      "seed": 815213
     },
     {
       "id": "train-14",
       "index": 13,
-      "seed": 1022440
+      "seed": 847636
     },
     {
       "id": "train-15",
       "index": 14,
-      "seed": 1046619
+      "seed": 880059
     },
     {
       "id": "train-16",
       "index": 15,
-      "seed": 1070798
+      "seed": 912482
     },
     {
       "id": "train-17",
       "index": 16,
-      "seed": 1094977
+      "seed": 944905
     },
     {
       "id": "train-18",
       "index": 17,
-      "seed": 1119156
+      "seed": 977328
     },
     {
       "id": "train-19",
       "index": 18,
-      "seed": 1143335
+      "seed": 1009751
     },
     {
       "id": "train-20",
       "index": 19,
-      "seed": 1167514
+      "seed": 1042174
     }
   ],
   "holdout": [
     {
       "id": "holdout-01",
       "index": 0,
-      "seed": 1657193
+      "seed": 2041273
     },
     {
       "id": "holdout-02",
       "index": 1,
-      "seed": 1681372
+      "seed": 2073696
     },
     {
       "id": "holdout-03",
       "index": 2,
-      "seed": 1705551
+      "seed": 2106119
     },
     {
       "id": "holdout-04",
       "index": 3,
-      "seed": 1729730
+      "seed": 2138542
     },
     {
       "id": "holdout-05",
       "index": 4,
-      "seed": 1753909
+      "seed": 2170965
     },
     {
       "id": "holdout-06",
       "index": 5,
-      "seed": 1778088
+      "seed": 2203388
     },
     {
       "id": "holdout-07",
       "index": 6,
-      "seed": 1802267
+      "seed": 2235811
     },
     {
       "id": "holdout-08",
       "index": 7,
-      "seed": 1826446
+      "seed": 2268234
     },
     {
       "id": "holdout-09",
       "index": 8,
-      "seed": 1850625
+      "seed": 2300657
     },
     {
       "id": "holdout-10",
       "index": 9,
-      "seed": 1874804
+      "seed": 2333080
     },
     {
       "id": "holdout-11",
       "index": 10,
-      "seed": 1898983
+      "seed": 2365503
     },
     {
       "id": "holdout-12",
       "index": 11,
-      "seed": 1923162
+      "seed": 2397926
     },
     {
       "id": "holdout-13",
       "index": 12,
-      "seed": 1947341
+      "seed": 2430349
     },
     {
       "id": "holdout-14",
       "index": 13,
-      "seed": 1971520
+      "seed": 2462772
     },
     {
       "id": "holdout-15",
       "index": 14,
-      "seed": 1995699
+      "seed": 2495195
     },
     {
       "id": "holdout-16",
       "index": 15,
-      "seed": 2019878
+      "seed": 2527618
     },
     {
       "id": "holdout-17",
       "index": 16,
-      "seed": 2044057
+      "seed": 2560041
     },
     {
       "id": "holdout-18",
       "index": 17,
-      "seed": 2068236
+      "seed": 2592464
     },
     {
       "id": "holdout-19",
       "index": 18,
-      "seed": 2092415
+      "seed": 2624887
     },
     {
       "id": "holdout-20",
       "index": 19,
-      "seed": 2116594
+      "seed": 2657310
     }
   ],
   "batchSize": 2,
