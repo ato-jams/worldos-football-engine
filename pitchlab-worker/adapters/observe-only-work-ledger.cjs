@@ -24,7 +24,7 @@ function graph(recipe,view){
   [unit('body','body',[unit('collision','collision',[leaf('recovery','recovery','exception')])])],
   [unit('body','body',[leaf('00-return','candidate','early'),leaf('99-must-not-run','candidate')])],
   [unit('root','body',[leaf('same'),leaf('same')])],
-  [unit('root','body',[leaf('live-ledger')])],
+  [unit('root','body',[Object.assign(leaf('aliased-payload'),{meta:{marker:'initial'}})])],
   [unit('unknown-'+split+'-'+(seed%17),'capability',[],'unknown')],
  ];
  let roots=clone(cases[index]);
@@ -45,7 +45,7 @@ function execute(roots,profile){
  function visit(node,parentPath,ordinal,parentLedger){
   if(node.outcome==='unknown'){domain.status='unknown-capability';return {failure:false,stop:false};}
   const path=parentPath+'/'+ordinal+':'+node.local,own=profile.thread?parentLedger:{entries:[]},checkpoint=own.entries.length;
-  const entry={span:path,local:node.local,phase:node.phase};
+  const entry={span:path,local:node.local,phase:node.phase,...(node.meta?{meta:node.meta}:{})};
   if(profile.precharge)own.entries.push(entry);
   calls.push(path);
   if(node.local.startsWith('winner'))domain.selected='winner';
@@ -72,7 +72,7 @@ function oracle(roots){
  function visit(node,parentPath,ordinal){
   if(node.outcome==='unknown'){domain.status='unknown-capability';return {failure:false,stop:false};}
   const path=parentPath+'/'+ordinal+':'+node.local;
-  entries.push({span:path,local:node.local,phase:node.phase});calls.push(path);
+  entries.push({span:path,local:node.local,phase:node.phase,...(node.meta?{meta:clone(node.meta)}:{})});calls.push(path);
   if(node.local.startsWith('winner'))domain.selected='winner';
   let failure=false,stop=false;
   for(const [i,child] of ordered(node.children).entries()){
@@ -91,6 +91,8 @@ function oracle(roots){
 function run(profile,recipe,view){
  const roots=graph(recipe,view),x=execute(roots,profile),before=stable(x.domain);
  const snapshot=profile.snapshot?deepFreeze(clone(x.root)):x.root,snapBefore=stable(snapshot);
+ const mutate=n=>{if(n.meta)n.meta.marker='post-run-mutation';for(const c of n.children)mutate(c);};
+ for(const root of roots)mutate(root);
  x.root.entries.push({span:'mutation',local:'mutation',phase:'diagnostic'});
  const detached=stable(snapshot)===snapBefore&&Object.isFrozen(snapshot)&&Object.isFrozen(snapshot.entries)&&snapshot.entries.every(Object.isFrozen);
  return {domain:x.domain,domainStable:stable(x.domain)===before,snapshot,detached};
