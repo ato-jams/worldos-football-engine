@@ -10136,9 +10136,7 @@
       "batchSize": 4,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-touchdown-pivot-rate-parity",
       "adapter": "adapters/touchdown-pivot-rate.cjs",
@@ -10322,5 +10320,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
