@@ -13550,9 +13550,7 @@
       "batchSize": 4,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-polynomial-pose-to-swept-envelope",
       "adapter": "adapters/polynomial-pose-sweep.cjs",
@@ -14059,5 +14057,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
