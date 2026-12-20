@@ -1,0 +1,13 @@
+# Curvature projection: endpoint-specific lower envelope
+
+Self-contained artificial rigid-triangle local-coordinate continuous clearance study; no game runtime, human data, real geometry, private source or new physical claims. This adapter evaluates a mathematical subproblem corresponding to a curvature-based continuous swept-clearance guard. It does not decide full shoe/ball contact, support, ball-branch validity or post-contact recovery.
+
+For each normalized interval with endpoint projected distances a,b relative to the midpoint nearest point on the fixed triangle, curvature norm bound C and interval duration dt, write k=C*dt²/2. Projection validation is the same midpoint nearest-point support plane test. Linear interpolation error bounds the projected path by
+
+    (1-u)*a + u*b - k*u*(1-u), 0<=u<=1.
+
+Baseline uses the valid but coarser bound min(a,b)-k/4. Candidate minimizes the entire convex lower envelope. If d=|a-b| >= k (incl. zero curvature), minimum is min(a,b); otherwise min(a,b)-k/4*((k-d)/k)^2. Subtract the same 2*roundoff and sphere radius after minimization. Require strict positive lower gap, midpoint dist > radius+roundoff, projection sanity, depth 12 and bounded sample count; uncertainty remains unknown, not a contact or collision verdict. The candidate cannot lower the exact baseline bound.
+
+Fixtures are artificial normalized three-dimensional cubic relative-center paths with varied plane rotations, ball radii, unit scales and clocks. The supported scope guarantees the planar projection stays strictly interior to one triangle; analytic extrema of the separate signed-normal cubic independently identify continuous minimum distance (no dense-sample truth assumptions). Unsupported/outside scope or falsified curvature returns no verdict. This does not validate actual integrated ball acceleration, moving-frame derivative bounds, edge exits, multi-triangle/multi-foot interaction or measured human feasibility. Exact/near endpoint touch, interior tangency, crossing, penetration and branch transitions are included. Different holdout seeds, clock ranges and geometry draws are retained.
+
+One profile against baseline, 520 training /390 holdout, no false clears or lost baseline clears, per-fixture no sample/loss regression. Report eligible candidates, probe count, retained false unknowns (true continuous clearance unknown to conservative classifier), additional clearance certificates, unsupported cases, all actual sample counts, CI wall time. Objective samples + fixed per-case fallback budget for an unknown supported state; this is a work proxy, not a measured game speedup. No corpus data or full engine changes. 
