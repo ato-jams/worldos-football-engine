@@ -44742,9 +44742,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-finite-normal-capture-existence",
       "adapter": "adapters/normal-capture-existence.cjs",
@@ -45089,5 +45087,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
