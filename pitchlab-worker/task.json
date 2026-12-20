@@ -1,9 +1,9 @@
 {
-  "id": "synthetic-goal-owner-terminal-support-transaction",
-  "adapter": "adapters/goal-owner-terminal-support.cjs",
-  "evidence": "Public artificial owner-scoped terminal support transaction. It verifies draft isolation, finite-budget preflight, exact owner/revision/event/leg binding, atomic landing-only collision-shoe commit, replay quarantine and bit-exact legacy contact state on unknown or rejected paths. No game source, Sites/archive records, human measurements, technique labels, physical feasibility or runtime adoption claim.",
+  "id": "synthetic-continuous-grid-budget-owner-transaction",
+  "adapter": "adapters/continuous-grid-budget-owner.cjs",
+  "evidence": "Public artificial continuous target-velocity and fixed-eight special-case support transaction. It validates label-free continuous vector planning, exact per-kind finite-budget preflight, owner/revision/event/leg binding, physical guard separation, atomic owner-shoe-only commit and replay quarantine under mirror and rigid transforms. No game source, Sites/archive records, human measurements, technique labels, human feasibility or runtime adoption claim.",
   "baseline": {
-    "draft": 0,
+    "continuous": 0,
     "preflight": 0,
     "owner": 0,
     "atomic": 0,
@@ -13,97 +13,97 @@
     {
       "id": "train-01",
       "split": "train",
-      "seed": 81721,
+      "seed": 33191,
       "index": 0
     },
     {
       "id": "train-02",
       "split": "train",
-      "seed": 89640,
+      "seed": 41070,
       "index": 1
     },
     {
       "id": "train-03",
       "split": "train",
-      "seed": 97559,
+      "seed": 48949,
       "index": 2
     },
     {
       "id": "train-04",
       "split": "train",
-      "seed": 105478,
+      "seed": 56828,
       "index": 3
     },
     {
       "id": "train-05",
       "split": "train",
-      "seed": 113397,
+      "seed": 64707,
       "index": 4
     },
     {
       "id": "train-06",
       "split": "train",
-      "seed": 121316,
+      "seed": 72586,
       "index": 5
     },
     {
       "id": "train-07",
       "split": "train",
-      "seed": 129235,
+      "seed": 80465,
       "index": 6
     },
     {
       "id": "train-08",
       "split": "train",
-      "seed": 137154,
+      "seed": 88344,
       "index": 7
     },
     {
       "id": "train-09",
       "split": "train",
-      "seed": 145073,
+      "seed": 96223,
       "index": 8
     },
     {
       "id": "train-10",
       "split": "train",
-      "seed": 152992,
+      "seed": 104102,
       "index": 9
     },
     {
       "id": "train-11",
       "split": "train",
-      "seed": 160911,
+      "seed": 111981,
       "index": 10
     },
     {
       "id": "train-12",
       "split": "train",
-      "seed": 168830,
+      "seed": 119860,
       "index": 11
     },
     {
       "id": "train-13",
       "split": "train",
-      "seed": 176749,
+      "seed": 127739,
       "index": 12
     },
     {
       "id": "train-14",
       "split": "train",
-      "seed": 184668,
+      "seed": 135618,
       "index": 13
     },
     {
       "id": "train-15",
       "split": "train",
-      "seed": 192587,
+      "seed": 143497,
       "index": 14
     },
     {
       "id": "train-16",
       "split": "train",
-      "seed": 200506,
+      "seed": 151376,
       "index": 15
     }
   ],
@@ -111,131 +111,131 @@
     {
       "id": "holdout-01",
       "split": "holdout",
-      "seed": 106317,
+      "seed": 73117,
       "index": 0
     },
     {
       "id": "holdout-02",
       "split": "holdout",
-      "seed": 114236,
+      "seed": 80996,
       "index": 1
     },
     {
       "id": "holdout-03",
       "split": "holdout",
-      "seed": 122155,
+      "seed": 88875,
       "index": 2
     },
     {
       "id": "holdout-04",
       "split": "holdout",
-      "seed": 130074,
+      "seed": 96754,
       "index": 3
     },
     {
       "id": "holdout-05",
       "split": "holdout",
-      "seed": 137993,
+      "seed": 104633,
       "index": 4
     },
     {
       "id": "holdout-06",
       "split": "holdout",
-      "seed": 145912,
+      "seed": 112512,
       "index": 5
     },
     {
       "id": "holdout-07",
       "split": "holdout",
-      "seed": 153831,
+      "seed": 120391,
       "index": 6
     },
     {
       "id": "holdout-08",
       "split": "holdout",
-      "seed": 161750,
+      "seed": 128270,
       "index": 7
     },
     {
       "id": "holdout-09",
       "split": "holdout",
-      "seed": 169669,
+      "seed": 136149,
       "index": 8
     },
     {
       "id": "holdout-10",
       "split": "holdout",
-      "seed": 177588,
+      "seed": 144028,
       "index": 9
     },
     {
       "id": "holdout-11",
       "split": "holdout",
-      "seed": 185507,
+      "seed": 151907,
       "index": 10
     },
     {
       "id": "holdout-12",
       "split": "holdout",
-      "seed": 193426,
+      "seed": 159786,
       "index": 11
     },
     {
       "id": "holdout-13",
       "split": "holdout",
-      "seed": 201345,
+      "seed": 167665,
       "index": 12
     },
     {
       "id": "holdout-14",
       "split": "holdout",
-      "seed": 209264,
+      "seed": 175544,
       "index": 13
     },
     {
       "id": "holdout-15",
       "split": "holdout",
-      "seed": 217183,
+      "seed": 183423,
       "index": 14
     },
     {
       "id": "holdout-16",
       "split": "holdout",
-      "seed": 225102,
+      "seed": 191302,
       "index": 15
     }
   ],
   "candidates": [
     {
-      "draft": 1,
+      "continuous": 1,
       "preflight": 0,
       "owner": 0,
       "atomic": 0,
       "replay": 0
     },
     {
-      "draft": 1,
+      "continuous": 1,
       "preflight": 1,
       "owner": 0,
       "atomic": 0,
       "replay": 0
     },
     {
-      "draft": 1,
+      "continuous": 1,
       "preflight": 1,
       "owner": 1,
       "atomic": 0,
       "replay": 0
     },
     {
-      "draft": 1,
+      "continuous": 1,
       "preflight": 1,
       "owner": 1,
       "atomic": 1,
       "replay": 0
     },
     {
-      "draft": 1,
+      "continuous": 1,
       "preflight": 1,
       "owner": 1,
       "atomic": 1,
@@ -247,4 +247,3 @@
   "minImprovement": 0.001,
   "maxHoldoutRegression": 0
 }
-
