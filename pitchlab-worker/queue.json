@@ -11883,9 +11883,7 @@
       "batchSize": 3,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-coupled-phase-duration-envelope",
       "adapter": "adapters/phase-duration-envelope.cjs",
@@ -12026,5 +12024,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
