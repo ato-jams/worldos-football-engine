@@ -3,11 +3,34 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('./adapters/atomic-work-admission.cjs');
 const {task,materialize,KINDS}=require('./fixtures/atomic-work-admission.cjs');
 const manifest=require('./task.json'),queue=require('./queue.json');
+const {hash}=require('./run.cjs'),{validateQueue,archiveTask}=require('./archive-queue.cjs');
 const profile=patch=>({...task.baseline,...patch}),best=profile(task.candidates[4]),all=[...task.training,...task.holdout];
 
-test('fixture task remains archived exactly after the active task advances',()=>{
- assert.notDeepEqual(manifest,task);assert.deepEqual(queue.tasks,[manifest]);
- assert.deepEqual(queue.completedTasks.find(item=>item.id===task.id),task);
+function assertManifestState(m,q){
+ validateQueue(q);
+ const done=q.completedTasks.filter(item=>item.id===m.id);
+ if(q.tasks.length===1){
+  assert.deepEqual(q.tasks,[m]);assert.equal(done.length,0);
+ }else{
+  assert.equal(q.tasks.length,0);assert.equal(done.length,1);
+  assert.equal(hash(done[0]),hash(m));assert.deepEqual(done[0],m);
+ }
+}
+test('fixture stays archived exactly and manifest matches either active or completed queue task',()=>{
+ assert.notDeepEqual(manifest,task);assertManifestState(manifest,queue);
+ const completed=queue.completedTasks.filter(item=>item.id===task.id);
+ assert.equal(completed.length,1);assert.deepEqual(completed[0],task);
+});
+test('manifest assertion verifies active and hash-checked archived states and rejects stale or duplicate identities',()=>{
+ const before={...queue,tasks:[structuredClone(manifest)],completedTasks:queue.completedTasks.filter(x=>x.id!==manifest.id)};
+ assertManifestState(manifest,before);
+ const after=archiveTask(before,manifest.id,hash(manifest));
+ assert.equal(after.changed,true);assertManifestState(manifest,after.queue);
+ assert.equal(archiveTask(after.queue,manifest.id,hash(manifest)).changed,false);
+ assert.throws(()=>assertManifestState(manifest,{...before,tasks:[]}));
+ assert.throws(()=>assertManifestState(manifest,{...before,tasks:[{...manifest,minImprovement:manifest.minImprovement+1}]}));
+ assert.throws(()=>assertManifestState(manifest,{...after.queue,completedTasks:after.queue.completedTasks.map(x=>x.id===manifest.id?{...x,minImprovement:x.minImprovement+1}:x)}));
+ assert.throws(()=>assertManifestState(manifest,{...before,completedTasks:[...before.completedTasks,manifest]}));
 });
 test('full atomic typed executor matches independent reference for all 32 recipes',()=>{
  for(const recipe of all){const x=A.evaluate(best,recipe);assert.equal(x.loss,0,recipe.id);assert.ok(x.ok&&x.parity);}

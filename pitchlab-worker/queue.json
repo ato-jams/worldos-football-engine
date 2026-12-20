@@ -9725,5 +9725,230 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-discrete-pva-recovery-prefilter",
+      "adapter": "adapters/discrete-pva-prefilter.cjs",
+      "evidence": "Artificial 3D endpoint-polynomial point paths with discrete finite differences, pre-impact velocity guard, and independent rotating cuboid/sphere sample checks. No human measurement, game source or archive data. Rejection witness only; not continuous/contact/full-body feasibility.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "split": "train",
+          "index": 0,
+          "seed": 53941
+        },
+        {
+          "id": "train-02",
+          "split": "train",
+          "index": 1,
+          "seed": 62132
+        },
+        {
+          "id": "train-03",
+          "split": "train",
+          "index": 2,
+          "seed": 70323
+        },
+        {
+          "id": "train-04",
+          "split": "train",
+          "index": 3,
+          "seed": 78514
+        },
+        {
+          "id": "train-05",
+          "split": "train",
+          "index": 4,
+          "seed": 86705
+        },
+        {
+          "id": "train-06",
+          "split": "train",
+          "index": 5,
+          "seed": 94896
+        },
+        {
+          "id": "train-07",
+          "split": "train",
+          "index": 6,
+          "seed": 103087
+        },
+        {
+          "id": "train-08",
+          "split": "train",
+          "index": 7,
+          "seed": 111278
+        },
+        {
+          "id": "train-09",
+          "split": "train",
+          "index": 8,
+          "seed": 119469
+        },
+        {
+          "id": "train-10",
+          "split": "train",
+          "index": 9,
+          "seed": 127660
+        },
+        {
+          "id": "train-11",
+          "split": "train",
+          "index": 10,
+          "seed": 135851
+        },
+        {
+          "id": "train-12",
+          "split": "train",
+          "index": 11,
+          "seed": 144042
+        },
+        {
+          "id": "train-13",
+          "split": "train",
+          "index": 12,
+          "seed": 152233
+        },
+        {
+          "id": "train-14",
+          "split": "train",
+          "index": 13,
+          "seed": 160424
+        },
+        {
+          "id": "train-15",
+          "split": "train",
+          "index": 14,
+          "seed": 168615
+        },
+        {
+          "id": "train-16",
+          "split": "train",
+          "index": 15,
+          "seed": 176806
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "split": "holdout",
+          "index": 0,
+          "seed": 670321
+        },
+        {
+          "id": "holdout-02",
+          "split": "holdout",
+          "index": 1,
+          "seed": 678512
+        },
+        {
+          "id": "holdout-03",
+          "split": "holdout",
+          "index": 2,
+          "seed": 686703
+        },
+        {
+          "id": "holdout-04",
+          "split": "holdout",
+          "index": 3,
+          "seed": 694894
+        },
+        {
+          "id": "holdout-05",
+          "split": "holdout",
+          "index": 4,
+          "seed": 703085
+        },
+        {
+          "id": "holdout-06",
+          "split": "holdout",
+          "index": 5,
+          "seed": 711276
+        },
+        {
+          "id": "holdout-07",
+          "split": "holdout",
+          "index": 6,
+          "seed": 719467
+        },
+        {
+          "id": "holdout-08",
+          "split": "holdout",
+          "index": 7,
+          "seed": 727658
+        },
+        {
+          "id": "holdout-09",
+          "split": "holdout",
+          "index": 8,
+          "seed": 735849
+        },
+        {
+          "id": "holdout-10",
+          "split": "holdout",
+          "index": 9,
+          "seed": 744040
+        },
+        {
+          "id": "holdout-11",
+          "split": "holdout",
+          "index": 10,
+          "seed": 752231
+        },
+        {
+          "id": "holdout-12",
+          "split": "holdout",
+          "index": 11,
+          "seed": 760422
+        },
+        {
+          "id": "holdout-13",
+          "split": "holdout",
+          "index": 12,
+          "seed": 768613
+        },
+        {
+          "id": "holdout-14",
+          "split": "holdout",
+          "index": 13,
+          "seed": 776804
+        },
+        {
+          "id": "holdout-15",
+          "split": "holdout",
+          "index": 14,
+          "seed": 784995
+        },
+        {
+          "id": "holdout-16",
+          "split": "holdout",
+          "index": 15,
+          "seed": 793186
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        },
+        {
+          "mode": 5
+        }
+      ],
+      "batchSize": 5,
+      "minImprovement": 1,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
