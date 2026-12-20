@@ -10542,9 +10542,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-angular-braking-overshoot-prefilter",
       "adapter": "adapters/angular-braking-distance.cjs",
@@ -10768,5 +10766,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
