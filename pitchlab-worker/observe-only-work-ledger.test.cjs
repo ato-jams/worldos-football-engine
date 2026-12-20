@@ -1,0 +1,18 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A=require('./adapters/observe-only-work-ledger.cjs');
+const recipes=split=>Array.from({length:16},(_,index)=>({id:split+'-'+String(index+1).padStart(2,'0'),split,seed:(split==='train'?67231:190087)+index*7919,index}));
+const training=recipes('train'),holdout=recipes('holdout'),all=[...training,...holdout];
+const baseline={thread:0,precharge:0,retain:0,snapshot:0},best={thread:1,precharge:1,retain:1,snapshot:1};
+const candidates=[{thread:1},{thread:1,precharge:1},{thread:1,precharge:1,retain:1},{thread:1,precharge:1,retain:1,snapshot:1},{thread:0,precharge:1,retain:1,snapshot:1}];
+const profile=patch=>({...baseline,...patch});
+test('best profile matches an independent structural oracle',()=>{for(const r of all){const x=A.evaluate(best,r);assert.equal(x.loss,0,r.id);assert.ok(x.ok&&x.detached&&x.parity);}});
+test('training and holdout topologies are independent and holdout seed is active',()=>{for(let i=0;i<16;i++)assert.notDeepEqual(A.graph(training[i],0),A.graph(holdout[i],0));const changed={...holdout[0],seed:holdout[0].seed+1};assert.notDeepEqual(A.graph(holdout[0],0),A.graph(changed,0));});
+test('every candidate is deterministic and never mutates its recipe',()=>{for(const r of all)for(const patch of candidates){const p=profile(patch),before=JSON.stringify(r),a=A.evaluate(p,r),b=A.evaluate(p,r);assert.deepEqual(a,b);assert.equal(JSON.stringify(r),before);assert.ok(a.ok);}});
+test('only the full observed contract reaches zero without flag penalties',()=>{const sums=[baseline,...candidates.map(profile)].map(p=>training.reduce((s,r)=>s+A.evaluate(p,r).loss,0));assert.ok(sums[0]>0,sums);assert.equal(sums[4],0);for(const i of [1,2,3,5])assert.ok(sums[i]>0,sums);assert.ok(sums[2]>sums[3],sums);assert.ok(sums[3]>sums[4],sums);});
+test('exact precharge order is body collision recovery',()=>{const x=A.evaluate(best,training[1]);assert.deepEqual(x.ledger.map(e=>e.phase),['body','collision','recovery']);});
+test('discarded rejected and exception work remains charged',()=>{for(const index of [3,5,6,7,8,9,10,11]){const x=A.evaluate(best,training[index]);assert.equal(x.loss,0);assert.ok(x.ledger.length>0,training[index].id);}});
+test('early return prevents later sibling work',()=>{const x=A.evaluate(best,training[12]);assert.equal(x.domain.status,'early-return');assert.ok(x.ledger.some(e=>e.local.startsWith('00-return')));assert.ok(!x.ledger.some(e=>e.local.startsWith('99-must-not-run')));});
+test('same local IDs are distinguished by scoped span lineage',()=>{const x=A.evaluate(best,training[13]),same=x.ledger.filter(e=>e.local==='same');assert.equal(same.length,2);assert.notEqual(same[0].span,same[1].span);});
+test('aliased payload is detached before live input mutation',()=>{const safe=A.evaluate(best,training[14]),entry=safe.ledger.find(e=>e.local==='aliased-payload');assert.deepEqual(entry.meta,{marker:'initial'});assert.ok(Object.isFrozen(entry.meta));const unsafe=A.evaluate({...best,snapshot:0},training[14]);assert.ok(unsafe.loss>0);assert.equal(unsafe.ledger.find(e=>e.local==='aliased-payload').meta.marker,'post-run-mutation');});
+test('unknown capability records no work',()=>{for(const r of [training[15],holdout[15]]){const x=A.evaluate(best,r);assert.equal(x.loss,0);assert.equal(x.domain.status,'unknown-capability');assert.deepEqual(x.domain.calls,[]);assert.deepEqual(x.ledger,[]);}});
