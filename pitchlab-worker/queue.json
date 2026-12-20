@@ -43070,9 +43070,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-static-boot-gap-cache",
       "adapter": "adapters/static-boot-gap-cache.cjs",
@@ -44101,5 +44099,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
