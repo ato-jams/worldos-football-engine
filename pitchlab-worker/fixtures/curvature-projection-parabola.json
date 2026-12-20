@@ -1,0 +1,6390 @@
+{
+  "id": "synthetic-curvature-projection-parabola",
+  "adapter": "adapters/curvature-projection-parabola.cjs",
+  "evidence": "Public artificial rigid triangle interior-projection cubic path; exact cubic-extrema oracle for continuous clearance, tangent/near-tangent, opening/closing, budget/unsupported. Same midpoint closest-triangle plane, projected endpoint distances, curvature error, radius and scale-roundoff margin. Compare constant worst curvature subtraction with valid quadratic lower-envelope minimum. Unsupported outside patch, transitions and invalid curvature are unknown; no gameplay, anatomy, true body/ball path or full contact proof. Loss is probe count plus fixed unknown fallback penalty. Independent worker only.",
+  "baseline": {
+    "mode": 0
+  },
+  "training": [
+    {
+      "id": "train-1",
+      "family": 0,
+      "index": 0,
+      "scenario": "opening",
+      "seed": 3116469210
+    },
+    {
+      "id": "train-2",
+      "family": 0,
+      "index": 1,
+      "scenario": "closing",
+      "seed": 1475937675
+    },
+    {
+      "id": "train-3",
+      "family": 0,
+      "index": 2,
+      "scenario": "tangent",
+      "seed": 4130373436
+    },
+    {
+      "id": "train-4",
+      "family": 0,
+      "index": 3,
+      "scenario": "near-tangent",
+      "seed": 2489841901
+    },
+    {
+      "id": "train-5",
+      "family": 0,
+      "index": 4,
+      "scenario": "penetration",
+      "seed": 849310366
+    },
+    {
+      "id": "train-6",
+      "family": 0,
+      "index": 5,
+      "scenario": "linear",
+      "seed": 3503746127
+    },
+    {
+      "id": "train-7",
+      "family": 0,
+      "index": 6,
+      "scenario": "cubic",
+      "seed": 1863214592
+    },
+    {
+      "id": "train-8",
+      "family": 0,
+      "index": 7,
+      "scenario": "endpoint-touch",
+      "seed": 222683057
+    },
+    {
+      "id": "train-9",
+      "family": 0,
+      "index": 8,
+      "scenario": "endpoint-near",
+      "seed": 2877118818
+    },
+    {
+      "id": "train-10",
+      "family": 0,
+      "index": 9,
+      "scenario": "cross-plane",
+      "seed": 1236587283
+    },
+    {
+      "id": "train-11",
+      "family": 0,
+      "index": 10,
+      "scenario": "unsupported",
+      "seed": 3891023044
+    },
+    {
+      "id": "train-12",
+      "family": 0,
+      "index": 11,
+      "scenario": "outside",
+      "seed": 2250491509
+    },
+    {
+      "id": "train-13",
+      "family": 0,
+      "index": 12,
+      "scenario": "invalid-curvature",
+      "seed": 609959974
+    },
+    {
+      "id": "train-14",
+      "family": 0,
+      "index": 13,
+      "scenario": "opening",
+      "seed": 3264395735
+    },
+    {
+      "id": "train-15",
+      "family": 0,
+      "index": 14,
+      "scenario": "closing",
+      "seed": 1623864200
+    },
+    {
+      "id": "train-16",
+      "family": 0,
+      "index": 15,
+      "scenario": "tangent",
+      "seed": 4278299961
+    },
+    {
+      "id": "train-17",
+      "family": 0,
+      "index": 16,
+      "scenario": "near-tangent",
+      "seed": 2637768426
+    },
+    {
+      "id": "train-18",
+      "family": 0,
+      "index": 17,
+      "scenario": "penetration",
+      "seed": 997236891
+    },
+    {
+      "id": "train-19",
+      "family": 0,
+      "index": 18,
+      "scenario": "linear",
+      "seed": 3651672652
+    },
+    {
+      "id": "train-20",
+      "family": 0,
+      "index": 19,
+      "scenario": "cubic",
+      "seed": 2011141117
+    },
+    {
+      "id": "train-21",
+      "family": 0,
+      "index": 20,
+      "scenario": "endpoint-touch",
+      "seed": 370609582
+    },
+    {
+      "id": "train-22",
+      "family": 0,
+      "index": 21,
+      "scenario": "endpoint-near",
+      "seed": 3025045343
+    },
+    {
+      "id": "train-23",
+      "family": 0,
+      "index": 22,
+      "scenario": "cross-plane",
+      "seed": 1384513808
+    },
+    {
+      "id": "train-24",
+      "family": 0,
+      "index": 23,
+      "scenario": "unsupported",
+      "seed": 4038949569
+    },
+    {
+      "id": "train-25",
+      "family": 0,
+      "index": 24,
+      "scenario": "outside",
+      "seed": 2398418034
+    },
+    {
+      "id": "train-26",
+      "family": 0,
+      "index": 25,
+      "scenario": "invalid-curvature",
+      "seed": 757886499
+    },
+    {
+      "id": "train-27",
+      "family": 0,
+      "index": 26,
+      "scenario": "opening",
+      "seed": 3412322260
+    },
+    {
+      "id": "train-28",
+      "family": 0,
+      "index": 27,
+      "scenario": "closing",
+      "seed": 1771790725
+    },
+    {
+      "id": "train-29",
+      "family": 0,
+      "index": 28,
+      "scenario": "tangent",
+      "seed": 131259190
+    },
+    {
+      "id": "train-30",
+      "family": 0,
+      "index": 29,
+      "scenario": "near-tangent",
+      "seed": 2785694951
+    },
+    {
+      "id": "train-31",
+      "family": 0,
+      "index": 30,
+      "scenario": "penetration",
+      "seed": 1145163416
+    },
+    {
+      "id": "train-32",
+      "family": 0,
+      "index": 31,
+      "scenario": "linear",
+      "seed": 3799599177
+    },
+    {
+      "id": "train-33",
+      "family": 0,
+      "index": 32,
+      "scenario": "cubic",
+      "seed": 2159067642
+    },
+    {
+      "id": "train-34",
+      "family": 0,
+      "index": 33,
+      "scenario": "endpoint-touch",
+      "seed": 518536107
+    },
+    {
+      "id": "train-35",
+      "family": 0,
+      "index": 34,
+      "scenario": "endpoint-near",
+      "seed": 3172971868
+    },
+    {
+      "id": "train-36",
+      "family": 0,
+      "index": 35,
+      "scenario": "cross-plane",
+      "seed": 1532440333
+    },
+    {
+      "id": "train-37",
+      "family": 0,
+      "index": 36,
+      "scenario": "unsupported",
+      "seed": 4186876094
+    },
+    {
+      "id": "train-38",
+      "family": 0,
+      "index": 37,
+      "scenario": "outside",
+      "seed": 2546344559
+    },
+    {
+      "id": "train-39",
+      "family": 0,
+      "index": 38,
+      "scenario": "invalid-curvature",
+      "seed": 905813024
+    },
+    {
+      "id": "train-40",
+      "family": 0,
+      "index": 39,
+      "scenario": "opening",
+      "seed": 3560248785
+    },
+    {
+      "id": "train-41",
+      "family": 0,
+      "index": 40,
+      "scenario": "closing",
+      "seed": 1919717250
+    },
+    {
+      "id": "train-42",
+      "family": 0,
+      "index": 41,
+      "scenario": "tangent",
+      "seed": 279185715
+    },
+    {
+      "id": "train-43",
+      "family": 0,
+      "index": 42,
+      "scenario": "near-tangent",
+      "seed": 2933621476
+    },
+    {
+      "id": "train-44",
+      "family": 0,
+      "index": 43,
+      "scenario": "penetration",
+      "seed": 1293089941
+    },
+    {
+      "id": "train-45",
+      "family": 0,
+      "index": 44,
+      "scenario": "linear",
+      "seed": 3947525702
+    },
+    {
+      "id": "train-46",
+      "family": 0,
+      "index": 45,
+      "scenario": "cubic",
+      "seed": 2306994167
+    },
+    {
+      "id": "train-47",
+      "family": 0,
+      "index": 46,
+      "scenario": "endpoint-touch",
+      "seed": 666462632
+    },
+    {
+      "id": "train-48",
+      "family": 0,
+      "index": 47,
+      "scenario": "endpoint-near",
+      "seed": 3320898393
+    },
+    {
+      "id": "train-49",
+      "family": 0,
+      "index": 48,
+      "scenario": "cross-plane",
+      "seed": 1680366858
+    },
+    {
+      "id": "train-50",
+      "family": 0,
+      "index": 49,
+      "scenario": "unsupported",
+      "seed": 39835323
+    },
+    {
+      "id": "train-51",
+      "family": 0,
+      "index": 50,
+      "scenario": "outside",
+      "seed": 2694271084
+    },
+    {
+      "id": "train-52",
+      "family": 0,
+      "index": 51,
+      "scenario": "invalid-curvature",
+      "seed": 1053739549
+    },
+    {
+      "id": "train-53",
+      "family": 0,
+      "index": 52,
+      "scenario": "opening",
+      "seed": 3708175310
+    },
+    {
+      "id": "train-54",
+      "family": 0,
+      "index": 53,
+      "scenario": "closing",
+      "seed": 2067643775
+    },
+    {
+      "id": "train-55",
+      "family": 0,
+      "index": 54,
+      "scenario": "tangent",
+      "seed": 427112240
+    },
+    {
+      "id": "train-56",
+      "family": 0,
+      "index": 55,
+      "scenario": "near-tangent",
+      "seed": 3081548001
+    },
+    {
+      "id": "train-57",
+      "family": 0,
+      "index": 56,
+      "scenario": "penetration",
+      "seed": 1441016466
+    },
+    {
+      "id": "train-58",
+      "family": 0,
+      "index": 57,
+      "scenario": "linear",
+      "seed": 4095452227
+    },
+    {
+      "id": "train-59",
+      "family": 0,
+      "index": 58,
+      "scenario": "cubic",
+      "seed": 2454920692
+    },
+    {
+      "id": "train-60",
+      "family": 0,
+      "index": 59,
+      "scenario": "endpoint-touch",
+      "seed": 814389157
+    },
+    {
+      "id": "train-61",
+      "family": 0,
+      "index": 60,
+      "scenario": "endpoint-near",
+      "seed": 3468824918
+    },
+    {
+      "id": "train-62",
+      "family": 0,
+      "index": 61,
+      "scenario": "cross-plane",
+      "seed": 1828293383
+    },
+    {
+      "id": "train-63",
+      "family": 0,
+      "index": 62,
+      "scenario": "unsupported",
+      "seed": 187761848
+    },
+    {
+      "id": "train-64",
+      "family": 0,
+      "index": 63,
+      "scenario": "outside",
+      "seed": 2842197609
+    },
+    {
+      "id": "train-65",
+      "family": 0,
+      "index": 64,
+      "scenario": "invalid-curvature",
+      "seed": 1201666074
+    },
+    {
+      "id": "train-66",
+      "family": 0,
+      "index": 65,
+      "scenario": "opening",
+      "seed": 3856101835
+    },
+    {
+      "id": "train-67",
+      "family": 0,
+      "index": 66,
+      "scenario": "closing",
+      "seed": 2215570300
+    },
+    {
+      "id": "train-68",
+      "family": 0,
+      "index": 67,
+      "scenario": "tangent",
+      "seed": 575038765
+    },
+    {
+      "id": "train-69",
+      "family": 0,
+      "index": 68,
+      "scenario": "near-tangent",
+      "seed": 3229474526
+    },
+    {
+      "id": "train-70",
+      "family": 0,
+      "index": 69,
+      "scenario": "penetration",
+      "seed": 1588942991
+    },
+    {
+      "id": "train-71",
+      "family": 0,
+      "index": 70,
+      "scenario": "linear",
+      "seed": 4243378752
+    },
+    {
+      "id": "train-72",
+      "family": 0,
+      "index": 71,
+      "scenario": "cubic",
+      "seed": 2602847217
+    },
+    {
+      "id": "train-73",
+      "family": 0,
+      "index": 72,
+      "scenario": "endpoint-touch",
+      "seed": 962315682
+    },
+    {
+      "id": "train-74",
+      "family": 0,
+      "index": 73,
+      "scenario": "endpoint-near",
+      "seed": 3616751443
+    },
+    {
+      "id": "train-75",
+      "family": 0,
+      "index": 74,
+      "scenario": "cross-plane",
+      "seed": 1976219908
+    },
+    {
+      "id": "train-76",
+      "family": 0,
+      "index": 75,
+      "scenario": "unsupported",
+      "seed": 335688373
+    },
+    {
+      "id": "train-77",
+      "family": 0,
+      "index": 76,
+      "scenario": "outside",
+      "seed": 2990124134
+    },
+    {
+      "id": "train-78",
+      "family": 0,
+      "index": 77,
+      "scenario": "invalid-curvature",
+      "seed": 1349592599
+    },
+    {
+      "id": "train-79",
+      "family": 0,
+      "index": 78,
+      "scenario": "opening",
+      "seed": 4004028360
+    },
+    {
+      "id": "train-80",
+      "family": 0,
+      "index": 79,
+      "scenario": "closing",
+      "seed": 2363496825
+    },
+    {
+      "id": "train-81",
+      "family": 0,
+      "index": 80,
+      "scenario": "tangent",
+      "seed": 722965290
+    },
+    {
+      "id": "train-82",
+      "family": 0,
+      "index": 81,
+      "scenario": "near-tangent",
+      "seed": 3377401051
+    },
+    {
+      "id": "train-83",
+      "family": 0,
+      "index": 82,
+      "scenario": "penetration",
+      "seed": 1736869516
+    },
+    {
+      "id": "train-84",
+      "family": 0,
+      "index": 83,
+      "scenario": "linear",
+      "seed": 96337981
+    },
+    {
+      "id": "train-85",
+      "family": 0,
+      "index": 84,
+      "scenario": "cubic",
+      "seed": 2750773742
+    },
+    {
+      "id": "train-86",
+      "family": 0,
+      "index": 85,
+      "scenario": "endpoint-touch",
+      "seed": 1110242207
+    },
+    {
+      "id": "train-87",
+      "family": 0,
+      "index": 86,
+      "scenario": "endpoint-near",
+      "seed": 3764677968
+    },
+    {
+      "id": "train-88",
+      "family": 0,
+      "index": 87,
+      "scenario": "cross-plane",
+      "seed": 2124146433
+    },
+    {
+      "id": "train-89",
+      "family": 0,
+      "index": 88,
+      "scenario": "unsupported",
+      "seed": 483614898
+    },
+    {
+      "id": "train-90",
+      "family": 0,
+      "index": 89,
+      "scenario": "outside",
+      "seed": 3138050659
+    },
+    {
+      "id": "train-91",
+      "family": 0,
+      "index": 90,
+      "scenario": "invalid-curvature",
+      "seed": 1497519124
+    },
+    {
+      "id": "train-92",
+      "family": 0,
+      "index": 91,
+      "scenario": "opening",
+      "seed": 4151954885
+    },
+    {
+      "id": "train-93",
+      "family": 0,
+      "index": 92,
+      "scenario": "closing",
+      "seed": 2511423350
+    },
+    {
+      "id": "train-94",
+      "family": 0,
+      "index": 93,
+      "scenario": "tangent",
+      "seed": 870891815
+    },
+    {
+      "id": "train-95",
+      "family": 0,
+      "index": 94,
+      "scenario": "near-tangent",
+      "seed": 3525327576
+    },
+    {
+      "id": "train-96",
+      "family": 0,
+      "index": 95,
+      "scenario": "penetration",
+      "seed": 1884796041
+    },
+    {
+      "id": "train-97",
+      "family": 0,
+      "index": 96,
+      "scenario": "linear",
+      "seed": 244264506
+    },
+    {
+      "id": "train-98",
+      "family": 0,
+      "index": 97,
+      "scenario": "cubic",
+      "seed": 2898700267
+    },
+    {
+      "id": "train-99",
+      "family": 0,
+      "index": 98,
+      "scenario": "endpoint-touch",
+      "seed": 1258168732
+    },
+    {
+      "id": "train-100",
+      "family": 0,
+      "index": 99,
+      "scenario": "endpoint-near",
+      "seed": 3912604493
+    },
+    {
+      "id": "train-101",
+      "family": 0,
+      "index": 100,
+      "scenario": "cross-plane",
+      "seed": 2272072958
+    },
+    {
+      "id": "train-102",
+      "family": 0,
+      "index": 101,
+      "scenario": "unsupported",
+      "seed": 631541423
+    },
+    {
+      "id": "train-103",
+      "family": 0,
+      "index": 102,
+      "scenario": "outside",
+      "seed": 3285977184
+    },
+    {
+      "id": "train-104",
+      "family": 0,
+      "index": 103,
+      "scenario": "invalid-curvature",
+      "seed": 1645445649
+    },
+    {
+      "id": "train-105",
+      "family": 0,
+      "index": 104,
+      "scenario": "opening",
+      "seed": 4914114
+    },
+    {
+      "id": "train-106",
+      "family": 0,
+      "index": 105,
+      "scenario": "closing",
+      "seed": 2659349875
+    },
+    {
+      "id": "train-107",
+      "family": 0,
+      "index": 106,
+      "scenario": "tangent",
+      "seed": 1018818340
+    },
+    {
+      "id": "train-108",
+      "family": 0,
+      "index": 107,
+      "scenario": "near-tangent",
+      "seed": 3673254101
+    },
+    {
+      "id": "train-109",
+      "family": 0,
+      "index": 108,
+      "scenario": "penetration",
+      "seed": 2032722566
+    },
+    {
+      "id": "train-110",
+      "family": 0,
+      "index": 109,
+      "scenario": "linear",
+      "seed": 392191031
+    },
+    {
+      "id": "train-111",
+      "family": 0,
+      "index": 110,
+      "scenario": "cubic",
+      "seed": 3046626792
+    },
+    {
+      "id": "train-112",
+      "family": 0,
+      "index": 111,
+      "scenario": "endpoint-touch",
+      "seed": 1406095257
+    },
+    {
+      "id": "train-113",
+      "family": 0,
+      "index": 112,
+      "scenario": "endpoint-near",
+      "seed": 4060531018
+    },
+    {
+      "id": "train-114",
+      "family": 0,
+      "index": 113,
+      "scenario": "cross-plane",
+      "seed": 2419999483
+    },
+    {
+      "id": "train-115",
+      "family": 0,
+      "index": 114,
+      "scenario": "unsupported",
+      "seed": 779467948
+    },
+    {
+      "id": "train-116",
+      "family": 0,
+      "index": 115,
+      "scenario": "outside",
+      "seed": 3433903709
+    },
+    {
+      "id": "train-117",
+      "family": 0,
+      "index": 116,
+      "scenario": "invalid-curvature",
+      "seed": 1793372174
+    },
+    {
+      "id": "train-118",
+      "family": 0,
+      "index": 117,
+      "scenario": "opening",
+      "seed": 152840639
+    },
+    {
+      "id": "train-119",
+      "family": 0,
+      "index": 118,
+      "scenario": "closing",
+      "seed": 2807276400
+    },
+    {
+      "id": "train-120",
+      "family": 0,
+      "index": 119,
+      "scenario": "tangent",
+      "seed": 1166744865
+    },
+    {
+      "id": "train-121",
+      "family": 0,
+      "index": 120,
+      "scenario": "near-tangent",
+      "seed": 3821180626
+    },
+    {
+      "id": "train-122",
+      "family": 0,
+      "index": 121,
+      "scenario": "penetration",
+      "seed": 2180649091
+    },
+    {
+      "id": "train-123",
+      "family": 0,
+      "index": 122,
+      "scenario": "linear",
+      "seed": 540117556
+    },
+    {
+      "id": "train-124",
+      "family": 0,
+      "index": 123,
+      "scenario": "cubic",
+      "seed": 3194553317
+    },
+    {
+      "id": "train-125",
+      "family": 0,
+      "index": 124,
+      "scenario": "endpoint-touch",
+      "seed": 1554021782
+    },
+    {
+      "id": "train-126",
+      "family": 0,
+      "index": 125,
+      "scenario": "endpoint-near",
+      "seed": 4208457543
+    },
+    {
+      "id": "train-127",
+      "family": 0,
+      "index": 126,
+      "scenario": "cross-plane",
+      "seed": 2567926008
+    },
+    {
+      "id": "train-128",
+      "family": 0,
+      "index": 127,
+      "scenario": "unsupported",
+      "seed": 927394473
+    },
+    {
+      "id": "train-129",
+      "family": 0,
+      "index": 128,
+      "scenario": "outside",
+      "seed": 3581830234
+    },
+    {
+      "id": "train-130",
+      "family": 0,
+      "index": 129,
+      "scenario": "invalid-curvature",
+      "seed": 1941298699
+    },
+    {
+      "id": "train-131",
+      "family": 0,
+      "index": 130,
+      "scenario": "opening",
+      "seed": 300767164
+    },
+    {
+      "id": "train-132",
+      "family": 0,
+      "index": 131,
+      "scenario": "closing",
+      "seed": 2955202925
+    },
+    {
+      "id": "train-133",
+      "family": 0,
+      "index": 132,
+      "scenario": "tangent",
+      "seed": 1314671390
+    },
+    {
+      "id": "train-134",
+      "family": 0,
+      "index": 133,
+      "scenario": "near-tangent",
+      "seed": 3969107151
+    },
+    {
+      "id": "train-135",
+      "family": 0,
+      "index": 134,
+      "scenario": "penetration",
+      "seed": 2328575616
+    },
+    {
+      "id": "train-136",
+      "family": 0,
+      "index": 135,
+      "scenario": "linear",
+      "seed": 688044081
+    },
+    {
+      "id": "train-137",
+      "family": 0,
+      "index": 136,
+      "scenario": "cubic",
+      "seed": 3342479842
+    },
+    {
+      "id": "train-138",
+      "family": 0,
+      "index": 137,
+      "scenario": "endpoint-touch",
+      "seed": 1701948307
+    },
+    {
+      "id": "train-139",
+      "family": 0,
+      "index": 138,
+      "scenario": "endpoint-near",
+      "seed": 61416772
+    },
+    {
+      "id": "train-140",
+      "family": 0,
+      "index": 139,
+      "scenario": "cross-plane",
+      "seed": 2715852533
+    },
+    {
+      "id": "train-141",
+      "family": 0,
+      "index": 140,
+      "scenario": "unsupported",
+      "seed": 1075320998
+    },
+    {
+      "id": "train-142",
+      "family": 0,
+      "index": 141,
+      "scenario": "outside",
+      "seed": 3729756759
+    },
+    {
+      "id": "train-143",
+      "family": 0,
+      "index": 142,
+      "scenario": "invalid-curvature",
+      "seed": 2089225224
+    },
+    {
+      "id": "train-144",
+      "family": 0,
+      "index": 143,
+      "scenario": "opening",
+      "seed": 448693689
+    },
+    {
+      "id": "train-145",
+      "family": 0,
+      "index": 144,
+      "scenario": "closing",
+      "seed": 3103129450
+    },
+    {
+      "id": "train-146",
+      "family": 0,
+      "index": 145,
+      "scenario": "tangent",
+      "seed": 1462597915
+    },
+    {
+      "id": "train-147",
+      "family": 0,
+      "index": 146,
+      "scenario": "near-tangent",
+      "seed": 4117033676
+    },
+    {
+      "id": "train-148",
+      "family": 0,
+      "index": 147,
+      "scenario": "penetration",
+      "seed": 2476502141
+    },
+    {
+      "id": "train-149",
+      "family": 0,
+      "index": 148,
+      "scenario": "linear",
+      "seed": 835970606
+    },
+    {
+      "id": "train-150",
+      "family": 0,
+      "index": 149,
+      "scenario": "cubic",
+      "seed": 3490406367
+    },
+    {
+      "id": "train-151",
+      "family": 0,
+      "index": 150,
+      "scenario": "endpoint-touch",
+      "seed": 1849874832
+    },
+    {
+      "id": "train-152",
+      "family": 0,
+      "index": 151,
+      "scenario": "endpoint-near",
+      "seed": 209343297
+    },
+    {
+      "id": "train-153",
+      "family": 0,
+      "index": 152,
+      "scenario": "cross-plane",
+      "seed": 2863779058
+    },
+    {
+      "id": "train-154",
+      "family": 0,
+      "index": 153,
+      "scenario": "unsupported",
+      "seed": 1223247523
+    },
+    {
+      "id": "train-155",
+      "family": 0,
+      "index": 154,
+      "scenario": "outside",
+      "seed": 3877683284
+    },
+    {
+      "id": "train-156",
+      "family": 0,
+      "index": 155,
+      "scenario": "invalid-curvature",
+      "seed": 2237151749
+    },
+    {
+      "id": "train-157",
+      "family": 0,
+      "index": 156,
+      "scenario": "opening",
+      "seed": 596620214
+    },
+    {
+      "id": "train-158",
+      "family": 0,
+      "index": 157,
+      "scenario": "closing",
+      "seed": 3251055975
+    },
+    {
+      "id": "train-159",
+      "family": 0,
+      "index": 158,
+      "scenario": "tangent",
+      "seed": 1610524440
+    },
+    {
+      "id": "train-160",
+      "family": 0,
+      "index": 159,
+      "scenario": "near-tangent",
+      "seed": 4264960201
+    },
+    {
+      "id": "train-161",
+      "family": 0,
+      "index": 160,
+      "scenario": "penetration",
+      "seed": 2624428666
+    },
+    {
+      "id": "train-162",
+      "family": 0,
+      "index": 161,
+      "scenario": "linear",
+      "seed": 983897131
+    },
+    {
+      "id": "train-163",
+      "family": 0,
+      "index": 162,
+      "scenario": "cubic",
+      "seed": 3638332892
+    },
+    {
+      "id": "train-164",
+      "family": 0,
+      "index": 163,
+      "scenario": "endpoint-touch",
+      "seed": 1997801357
+    },
+    {
+      "id": "train-165",
+      "family": 0,
+      "index": 164,
+      "scenario": "endpoint-near",
+      "seed": 357269822
+    },
+    {
+      "id": "train-166",
+      "family": 0,
+      "index": 165,
+      "scenario": "cross-plane",
+      "seed": 3011705583
+    },
+    {
+      "id": "train-167",
+      "family": 0,
+      "index": 166,
+      "scenario": "unsupported",
+      "seed": 1371174048
+    },
+    {
+      "id": "train-168",
+      "family": 0,
+      "index": 167,
+      "scenario": "outside",
+      "seed": 4025609809
+    },
+    {
+      "id": "train-169",
+      "family": 0,
+      "index": 168,
+      "scenario": "invalid-curvature",
+      "seed": 2385078274
+    },
+    {
+      "id": "train-170",
+      "family": 0,
+      "index": 169,
+      "scenario": "opening",
+      "seed": 744546739
+    },
+    {
+      "id": "train-171",
+      "family": 0,
+      "index": 170,
+      "scenario": "closing",
+      "seed": 3398982500
+    },
+    {
+      "id": "train-172",
+      "family": 0,
+      "index": 171,
+      "scenario": "tangent",
+      "seed": 1758450965
+    },
+    {
+      "id": "train-173",
+      "family": 0,
+      "index": 172,
+      "scenario": "near-tangent",
+      "seed": 117919430
+    },
+    {
+      "id": "train-174",
+      "family": 0,
+      "index": 173,
+      "scenario": "penetration",
+      "seed": 2772355191
+    },
+    {
+      "id": "train-175",
+      "family": 0,
+      "index": 174,
+      "scenario": "linear",
+      "seed": 1131823656
+    },
+    {
+      "id": "train-176",
+      "family": 0,
+      "index": 175,
+      "scenario": "cubic",
+      "seed": 3786259417
+    },
+    {
+      "id": "train-177",
+      "family": 0,
+      "index": 176,
+      "scenario": "endpoint-touch",
+      "seed": 2145727882
+    },
+    {
+      "id": "train-178",
+      "family": 0,
+      "index": 177,
+      "scenario": "endpoint-near",
+      "seed": 505196347
+    },
+    {
+      "id": "train-179",
+      "family": 0,
+      "index": 178,
+      "scenario": "cross-plane",
+      "seed": 3159632108
+    },
+    {
+      "id": "train-180",
+      "family": 0,
+      "index": 179,
+      "scenario": "unsupported",
+      "seed": 1519100573
+    },
+    {
+      "id": "train-181",
+      "family": 0,
+      "index": 180,
+      "scenario": "outside",
+      "seed": 4173536334
+    },
+    {
+      "id": "train-182",
+      "family": 0,
+      "index": 181,
+      "scenario": "invalid-curvature",
+      "seed": 2533004799
+    },
+    {
+      "id": "train-183",
+      "family": 0,
+      "index": 182,
+      "scenario": "opening",
+      "seed": 892473264
+    },
+    {
+      "id": "train-184",
+      "family": 0,
+      "index": 183,
+      "scenario": "closing",
+      "seed": 3546909025
+    },
+    {
+      "id": "train-185",
+      "family": 0,
+      "index": 184,
+      "scenario": "tangent",
+      "seed": 1906377490
+    },
+    {
+      "id": "train-186",
+      "family": 0,
+      "index": 185,
+      "scenario": "near-tangent",
+      "seed": 265845955
+    },
+    {
+      "id": "train-187",
+      "family": 0,
+      "index": 186,
+      "scenario": "penetration",
+      "seed": 2920281716
+    },
+    {
+      "id": "train-188",
+      "family": 0,
+      "index": 187,
+      "scenario": "linear",
+      "seed": 1279750181
+    },
+    {
+      "id": "train-189",
+      "family": 0,
+      "index": 188,
+      "scenario": "cubic",
+      "seed": 3934185942
+    },
+    {
+      "id": "train-190",
+      "family": 0,
+      "index": 189,
+      "scenario": "endpoint-touch",
+      "seed": 2293654407
+    },
+    {
+      "id": "train-191",
+      "family": 0,
+      "index": 190,
+      "scenario": "endpoint-near",
+      "seed": 653122872
+    },
+    {
+      "id": "train-192",
+      "family": 0,
+      "index": 191,
+      "scenario": "cross-plane",
+      "seed": 3307558633
+    },
+    {
+      "id": "train-193",
+      "family": 0,
+      "index": 192,
+      "scenario": "unsupported",
+      "seed": 1667027098
+    },
+    {
+      "id": "train-194",
+      "family": 0,
+      "index": 193,
+      "scenario": "outside",
+      "seed": 26495563
+    },
+    {
+      "id": "train-195",
+      "family": 0,
+      "index": 194,
+      "scenario": "invalid-curvature",
+      "seed": 2680931324
+    },
+    {
+      "id": "train-196",
+      "family": 0,
+      "index": 195,
+      "scenario": "opening",
+      "seed": 1040399789
+    },
+    {
+      "id": "train-197",
+      "family": 0,
+      "index": 196,
+      "scenario": "closing",
+      "seed": 3694835550
+    },
+    {
+      "id": "train-198",
+      "family": 0,
+      "index": 197,
+      "scenario": "tangent",
+      "seed": 2054304015
+    },
+    {
+      "id": "train-199",
+      "family": 0,
+      "index": 198,
+      "scenario": "near-tangent",
+      "seed": 413772480
+    },
+    {
+      "id": "train-200",
+      "family": 0,
+      "index": 199,
+      "scenario": "penetration",
+      "seed": 3068208241
+    },
+    {
+      "id": "train-201",
+      "family": 0,
+      "index": 200,
+      "scenario": "linear",
+      "seed": 1427676706
+    },
+    {
+      "id": "train-202",
+      "family": 0,
+      "index": 201,
+      "scenario": "cubic",
+      "seed": 4082112467
+    },
+    {
+      "id": "train-203",
+      "family": 0,
+      "index": 202,
+      "scenario": "endpoint-touch",
+      "seed": 2441580932
+    },
+    {
+      "id": "train-204",
+      "family": 0,
+      "index": 203,
+      "scenario": "endpoint-near",
+      "seed": 801049397
+    },
+    {
+      "id": "train-205",
+      "family": 0,
+      "index": 204,
+      "scenario": "cross-plane",
+      "seed": 3455485158
+    },
+    {
+      "id": "train-206",
+      "family": 0,
+      "index": 205,
+      "scenario": "unsupported",
+      "seed": 1814953623
+    },
+    {
+      "id": "train-207",
+      "family": 0,
+      "index": 206,
+      "scenario": "outside",
+      "seed": 174422088
+    },
+    {
+      "id": "train-208",
+      "family": 0,
+      "index": 207,
+      "scenario": "invalid-curvature",
+      "seed": 2828857849
+    },
+    {
+      "id": "train-209",
+      "family": 0,
+      "index": 208,
+      "scenario": "opening",
+      "seed": 1188326314
+    },
+    {
+      "id": "train-210",
+      "family": 0,
+      "index": 209,
+      "scenario": "closing",
+      "seed": 3842762075
+    },
+    {
+      "id": "train-211",
+      "family": 0,
+      "index": 210,
+      "scenario": "tangent",
+      "seed": 2202230540
+    },
+    {
+      "id": "train-212",
+      "family": 0,
+      "index": 211,
+      "scenario": "near-tangent",
+      "seed": 561699005
+    },
+    {
+      "id": "train-213",
+      "family": 0,
+      "index": 212,
+      "scenario": "penetration",
+      "seed": 3216134766
+    },
+    {
+      "id": "train-214",
+      "family": 0,
+      "index": 213,
+      "scenario": "linear",
+      "seed": 1575603231
+    },
+    {
+      "id": "train-215",
+      "family": 0,
+      "index": 214,
+      "scenario": "cubic",
+      "seed": 4230038992
+    },
+    {
+      "id": "train-216",
+      "family": 0,
+      "index": 215,
+      "scenario": "endpoint-touch",
+      "seed": 2589507457
+    },
+    {
+      "id": "train-217",
+      "family": 0,
+      "index": 216,
+      "scenario": "endpoint-near",
+      "seed": 948975922
+    },
+    {
+      "id": "train-218",
+      "family": 0,
+      "index": 217,
+      "scenario": "cross-plane",
+      "seed": 3603411683
+    },
+    {
+      "id": "train-219",
+      "family": 0,
+      "index": 218,
+      "scenario": "unsupported",
+      "seed": 1962880148
+    },
+    {
+      "id": "train-220",
+      "family": 0,
+      "index": 219,
+      "scenario": "outside",
+      "seed": 322348613
+    },
+    {
+      "id": "train-221",
+      "family": 0,
+      "index": 220,
+      "scenario": "invalid-curvature",
+      "seed": 2976784374
+    },
+    {
+      "id": "train-222",
+      "family": 0,
+      "index": 221,
+      "scenario": "opening",
+      "seed": 1336252839
+    },
+    {
+      "id": "train-223",
+      "family": 0,
+      "index": 222,
+      "scenario": "closing",
+      "seed": 3990688600
+    },
+    {
+      "id": "train-224",
+      "family": 0,
+      "index": 223,
+      "scenario": "tangent",
+      "seed": 2350157065
+    },
+    {
+      "id": "train-225",
+      "family": 0,
+      "index": 224,
+      "scenario": "near-tangent",
+      "seed": 709625530
+    },
+    {
+      "id": "train-226",
+      "family": 0,
+      "index": 225,
+      "scenario": "penetration",
+      "seed": 3364061291
+    },
+    {
+      "id": "train-227",
+      "family": 0,
+      "index": 226,
+      "scenario": "linear",
+      "seed": 1723529756
+    },
+    {
+      "id": "train-228",
+      "family": 0,
+      "index": 227,
+      "scenario": "cubic",
+      "seed": 82998221
+    },
+    {
+      "id": "train-229",
+      "family": 0,
+      "index": 228,
+      "scenario": "endpoint-touch",
+      "seed": 2737433982
+    },
+    {
+      "id": "train-230",
+      "family": 0,
+      "index": 229,
+      "scenario": "endpoint-near",
+      "seed": 1096902447
+    },
+    {
+      "id": "train-231",
+      "family": 0,
+      "index": 230,
+      "scenario": "cross-plane",
+      "seed": 3751338208
+    },
+    {
+      "id": "train-232",
+      "family": 0,
+      "index": 231,
+      "scenario": "unsupported",
+      "seed": 2110806673
+    },
+    {
+      "id": "train-233",
+      "family": 0,
+      "index": 232,
+      "scenario": "outside",
+      "seed": 470275138
+    },
+    {
+      "id": "train-234",
+      "family": 0,
+      "index": 233,
+      "scenario": "invalid-curvature",
+      "seed": 3124710899
+    },
+    {
+      "id": "train-235",
+      "family": 0,
+      "index": 234,
+      "scenario": "opening",
+      "seed": 1484179364
+    },
+    {
+      "id": "train-236",
+      "family": 0,
+      "index": 235,
+      "scenario": "closing",
+      "seed": 4138615125
+    },
+    {
+      "id": "train-237",
+      "family": 0,
+      "index": 236,
+      "scenario": "tangent",
+      "seed": 2498083590
+    },
+    {
+      "id": "train-238",
+      "family": 0,
+      "index": 237,
+      "scenario": "near-tangent",
+      "seed": 857552055
+    },
+    {
+      "id": "train-239",
+      "family": 0,
+      "index": 238,
+      "scenario": "penetration",
+      "seed": 3511987816
+    },
+    {
+      "id": "train-240",
+      "family": 0,
+      "index": 239,
+      "scenario": "linear",
+      "seed": 1871456281
+    },
+    {
+      "id": "train-241",
+      "family": 0,
+      "index": 240,
+      "scenario": "cubic",
+      "seed": 230924746
+    },
+    {
+      "id": "train-242",
+      "family": 0,
+      "index": 241,
+      "scenario": "endpoint-touch",
+      "seed": 2885360507
+    },
+    {
+      "id": "train-243",
+      "family": 0,
+      "index": 242,
+      "scenario": "endpoint-near",
+      "seed": 1244828972
+    },
+    {
+      "id": "train-244",
+      "family": 0,
+      "index": 243,
+      "scenario": "cross-plane",
+      "seed": 3899264733
+    },
+    {
+      "id": "train-245",
+      "family": 0,
+      "index": 244,
+      "scenario": "unsupported",
+      "seed": 2258733198
+    },
+    {
+      "id": "train-246",
+      "family": 0,
+      "index": 245,
+      "scenario": "outside",
+      "seed": 618201663
+    },
+    {
+      "id": "train-247",
+      "family": 0,
+      "index": 246,
+      "scenario": "invalid-curvature",
+      "seed": 3272637424
+    },
+    {
+      "id": "train-248",
+      "family": 0,
+      "index": 247,
+      "scenario": "opening",
+      "seed": 1632105889
+    },
+    {
+      "id": "train-249",
+      "family": 0,
+      "index": 248,
+      "scenario": "closing",
+      "seed": 4286541650
+    },
+    {
+      "id": "train-250",
+      "family": 0,
+      "index": 249,
+      "scenario": "tangent",
+      "seed": 2646010115
+    },
+    {
+      "id": "train-251",
+      "family": 0,
+      "index": 250,
+      "scenario": "near-tangent",
+      "seed": 1005478580
+    },
+    {
+      "id": "train-252",
+      "family": 0,
+      "index": 251,
+      "scenario": "penetration",
+      "seed": 3659914341
+    },
+    {
+      "id": "train-253",
+      "family": 0,
+      "index": 252,
+      "scenario": "linear",
+      "seed": 2019382806
+    },
+    {
+      "id": "train-254",
+      "family": 0,
+      "index": 253,
+      "scenario": "cubic",
+      "seed": 378851271
+    },
+    {
+      "id": "train-255",
+      "family": 0,
+      "index": 254,
+      "scenario": "endpoint-touch",
+      "seed": 3033287032
+    },
+    {
+      "id": "train-256",
+      "family": 0,
+      "index": 255,
+      "scenario": "endpoint-near",
+      "seed": 1392755497
+    },
+    {
+      "id": "train-257",
+      "family": 0,
+      "index": 256,
+      "scenario": "cross-plane",
+      "seed": 4047191258
+    },
+    {
+      "id": "train-258",
+      "family": 0,
+      "index": 257,
+      "scenario": "unsupported",
+      "seed": 2406659723
+    },
+    {
+      "id": "train-259",
+      "family": 0,
+      "index": 258,
+      "scenario": "outside",
+      "seed": 766128188
+    },
+    {
+      "id": "train-260",
+      "family": 0,
+      "index": 259,
+      "scenario": "invalid-curvature",
+      "seed": 3420563949
+    },
+    {
+      "id": "train-261",
+      "family": 0,
+      "index": 260,
+      "scenario": "opening",
+      "seed": 1780032414
+    },
+    {
+      "id": "train-262",
+      "family": 0,
+      "index": 261,
+      "scenario": "closing",
+      "seed": 139500879
+    },
+    {
+      "id": "train-263",
+      "family": 0,
+      "index": 262,
+      "scenario": "tangent",
+      "seed": 2793936640
+    },
+    {
+      "id": "train-264",
+      "family": 0,
+      "index": 263,
+      "scenario": "near-tangent",
+      "seed": 1153405105
+    },
+    {
+      "id": "train-265",
+      "family": 0,
+      "index": 264,
+      "scenario": "penetration",
+      "seed": 3807840866
+    },
+    {
+      "id": "train-266",
+      "family": 0,
+      "index": 265,
+      "scenario": "linear",
+      "seed": 2167309331
+    },
+    {
+      "id": "train-267",
+      "family": 0,
+      "index": 266,
+      "scenario": "cubic",
+      "seed": 526777796
+    },
+    {
+      "id": "train-268",
+      "family": 0,
+      "index": 267,
+      "scenario": "endpoint-touch",
+      "seed": 3181213557
+    },
+    {
+      "id": "train-269",
+      "family": 0,
+      "index": 268,
+      "scenario": "endpoint-near",
+      "seed": 1540682022
+    },
+    {
+      "id": "train-270",
+      "family": 0,
+      "index": 269,
+      "scenario": "cross-plane",
+      "seed": 4195117783
+    },
+    {
+      "id": "train-271",
+      "family": 0,
+      "index": 270,
+      "scenario": "unsupported",
+      "seed": 2554586248
+    },
+    {
+      "id": "train-272",
+      "family": 0,
+      "index": 271,
+      "scenario": "outside",
+      "seed": 914054713
+    },
+    {
+      "id": "train-273",
+      "family": 0,
+      "index": 272,
+      "scenario": "invalid-curvature",
+      "seed": 3568490474
+    },
+    {
+      "id": "train-274",
+      "family": 0,
+      "index": 273,
+      "scenario": "opening",
+      "seed": 1927958939
+    },
+    {
+      "id": "train-275",
+      "family": 0,
+      "index": 274,
+      "scenario": "closing",
+      "seed": 287427404
+    },
+    {
+      "id": "train-276",
+      "family": 0,
+      "index": 275,
+      "scenario": "tangent",
+      "seed": 2941863165
+    },
+    {
+      "id": "train-277",
+      "family": 0,
+      "index": 276,
+      "scenario": "near-tangent",
+      "seed": 1301331630
+    },
+    {
+      "id": "train-278",
+      "family": 0,
+      "index": 277,
+      "scenario": "penetration",
+      "seed": 3955767391
+    },
+    {
+      "id": "train-279",
+      "family": 0,
+      "index": 278,
+      "scenario": "linear",
+      "seed": 2315235856
+    },
+    {
+      "id": "train-280",
+      "family": 0,
+      "index": 279,
+      "scenario": "cubic",
+      "seed": 674704321
+    },
+    {
+      "id": "train-281",
+      "family": 0,
+      "index": 280,
+      "scenario": "endpoint-touch",
+      "seed": 3329140082
+    },
+    {
+      "id": "train-282",
+      "family": 0,
+      "index": 281,
+      "scenario": "endpoint-near",
+      "seed": 1688608547
+    },
+    {
+      "id": "train-283",
+      "family": 0,
+      "index": 282,
+      "scenario": "cross-plane",
+      "seed": 48077012
+    },
+    {
+      "id": "train-284",
+      "family": 0,
+      "index": 283,
+      "scenario": "unsupported",
+      "seed": 2702512773
+    },
+    {
+      "id": "train-285",
+      "family": 0,
+      "index": 284,
+      "scenario": "outside",
+      "seed": 1061981238
+    },
+    {
+      "id": "train-286",
+      "family": 0,
+      "index": 285,
+      "scenario": "invalid-curvature",
+      "seed": 3716416999
+    },
+    {
+      "id": "train-287",
+      "family": 0,
+      "index": 286,
+      "scenario": "opening",
+      "seed": 2075885464
+    },
+    {
+      "id": "train-288",
+      "family": 0,
+      "index": 287,
+      "scenario": "closing",
+      "seed": 435353929
+    },
+    {
+      "id": "train-289",
+      "family": 0,
+      "index": 288,
+      "scenario": "tangent",
+      "seed": 3089789690
+    },
+    {
+      "id": "train-290",
+      "family": 0,
+      "index": 289,
+      "scenario": "near-tangent",
+      "seed": 1449258155
+    },
+    {
+      "id": "train-291",
+      "family": 0,
+      "index": 290,
+      "scenario": "penetration",
+      "seed": 4103693916
+    },
+    {
+      "id": "train-292",
+      "family": 0,
+      "index": 291,
+      "scenario": "linear",
+      "seed": 2463162381
+    },
+    {
+      "id": "train-293",
+      "family": 0,
+      "index": 292,
+      "scenario": "cubic",
+      "seed": 822630846
+    },
+    {
+      "id": "train-294",
+      "family": 0,
+      "index": 293,
+      "scenario": "endpoint-touch",
+      "seed": 3477066607
+    },
+    {
+      "id": "train-295",
+      "family": 0,
+      "index": 294,
+      "scenario": "endpoint-near",
+      "seed": 1836535072
+    },
+    {
+      "id": "train-296",
+      "family": 0,
+      "index": 295,
+      "scenario": "cross-plane",
+      "seed": 196003537
+    },
+    {
+      "id": "train-297",
+      "family": 0,
+      "index": 296,
+      "scenario": "unsupported",
+      "seed": 2850439298
+    },
+    {
+      "id": "train-298",
+      "family": 0,
+      "index": 297,
+      "scenario": "outside",
+      "seed": 1209907763
+    },
+    {
+      "id": "train-299",
+      "family": 0,
+      "index": 298,
+      "scenario": "invalid-curvature",
+      "seed": 3864343524
+    },
+    {
+      "id": "train-300",
+      "family": 0,
+      "index": 299,
+      "scenario": "opening",
+      "seed": 2223811989
+    },
+    {
+      "id": "train-301",
+      "family": 0,
+      "index": 300,
+      "scenario": "closing",
+      "seed": 583280454
+    },
+    {
+      "id": "train-302",
+      "family": 0,
+      "index": 301,
+      "scenario": "tangent",
+      "seed": 3237716215
+    },
+    {
+      "id": "train-303",
+      "family": 0,
+      "index": 302,
+      "scenario": "near-tangent",
+      "seed": 1597184680
+    },
+    {
+      "id": "train-304",
+      "family": 0,
+      "index": 303,
+      "scenario": "penetration",
+      "seed": 4251620441
+    },
+    {
+      "id": "train-305",
+      "family": 0,
+      "index": 304,
+      "scenario": "linear",
+      "seed": 2611088906
+    },
+    {
+      "id": "train-306",
+      "family": 0,
+      "index": 305,
+      "scenario": "cubic",
+      "seed": 970557371
+    },
+    {
+      "id": "train-307",
+      "family": 0,
+      "index": 306,
+      "scenario": "endpoint-touch",
+      "seed": 3624993132
+    },
+    {
+      "id": "train-308",
+      "family": 0,
+      "index": 307,
+      "scenario": "endpoint-near",
+      "seed": 1984461597
+    },
+    {
+      "id": "train-309",
+      "family": 0,
+      "index": 308,
+      "scenario": "cross-plane",
+      "seed": 343930062
+    },
+    {
+      "id": "train-310",
+      "family": 0,
+      "index": 309,
+      "scenario": "unsupported",
+      "seed": 2998365823
+    },
+    {
+      "id": "train-311",
+      "family": 0,
+      "index": 310,
+      "scenario": "outside",
+      "seed": 1357834288
+    },
+    {
+      "id": "train-312",
+      "family": 0,
+      "index": 311,
+      "scenario": "invalid-curvature",
+      "seed": 4012270049
+    },
+    {
+      "id": "train-313",
+      "family": 0,
+      "index": 312,
+      "scenario": "opening",
+      "seed": 2371738514
+    },
+    {
+      "id": "train-314",
+      "family": 0,
+      "index": 313,
+      "scenario": "closing",
+      "seed": 731206979
+    },
+    {
+      "id": "train-315",
+      "family": 0,
+      "index": 314,
+      "scenario": "tangent",
+      "seed": 3385642740
+    },
+    {
+      "id": "train-316",
+      "family": 0,
+      "index": 315,
+      "scenario": "near-tangent",
+      "seed": 1745111205
+    },
+    {
+      "id": "train-317",
+      "family": 0,
+      "index": 316,
+      "scenario": "penetration",
+      "seed": 104579670
+    },
+    {
+      "id": "train-318",
+      "family": 0,
+      "index": 317,
+      "scenario": "linear",
+      "seed": 2759015431
+    },
+    {
+      "id": "train-319",
+      "family": 0,
+      "index": 318,
+      "scenario": "cubic",
+      "seed": 1118483896
+    },
+    {
+      "id": "train-320",
+      "family": 0,
+      "index": 319,
+      "scenario": "endpoint-touch",
+      "seed": 3772919657
+    },
+    {
+      "id": "train-321",
+      "family": 0,
+      "index": 320,
+      "scenario": "endpoint-near",
+      "seed": 2132388122
+    },
+    {
+      "id": "train-322",
+      "family": 0,
+      "index": 321,
+      "scenario": "cross-plane",
+      "seed": 491856587
+    },
+    {
+      "id": "train-323",
+      "family": 0,
+      "index": 322,
+      "scenario": "unsupported",
+      "seed": 3146292348
+    },
+    {
+      "id": "train-324",
+      "family": 0,
+      "index": 323,
+      "scenario": "outside",
+      "seed": 1505760813
+    },
+    {
+      "id": "train-325",
+      "family": 0,
+      "index": 324,
+      "scenario": "invalid-curvature",
+      "seed": 4160196574
+    },
+    {
+      "id": "train-326",
+      "family": 0,
+      "index": 325,
+      "scenario": "opening",
+      "seed": 2519665039
+    },
+    {
+      "id": "train-327",
+      "family": 0,
+      "index": 326,
+      "scenario": "closing",
+      "seed": 879133504
+    },
+    {
+      "id": "train-328",
+      "family": 0,
+      "index": 327,
+      "scenario": "tangent",
+      "seed": 3533569265
+    },
+    {
+      "id": "train-329",
+      "family": 0,
+      "index": 328,
+      "scenario": "near-tangent",
+      "seed": 1893037730
+    },
+    {
+      "id": "train-330",
+      "family": 0,
+      "index": 329,
+      "scenario": "penetration",
+      "seed": 252506195
+    },
+    {
+      "id": "train-331",
+      "family": 0,
+      "index": 330,
+      "scenario": "linear",
+      "seed": 2906941956
+    },
+    {
+      "id": "train-332",
+      "family": 0,
+      "index": 331,
+      "scenario": "cubic",
+      "seed": 1266410421
+    },
+    {
+      "id": "train-333",
+      "family": 0,
+      "index": 332,
+      "scenario": "endpoint-touch",
+      "seed": 3920846182
+    },
+    {
+      "id": "train-334",
+      "family": 0,
+      "index": 333,
+      "scenario": "endpoint-near",
+      "seed": 2280314647
+    },
+    {
+      "id": "train-335",
+      "family": 0,
+      "index": 334,
+      "scenario": "cross-plane",
+      "seed": 639783112
+    },
+    {
+      "id": "train-336",
+      "family": 0,
+      "index": 335,
+      "scenario": "unsupported",
+      "seed": 3294218873
+    },
+    {
+      "id": "train-337",
+      "family": 0,
+      "index": 336,
+      "scenario": "outside",
+      "seed": 1653687338
+    },
+    {
+      "id": "train-338",
+      "family": 0,
+      "index": 337,
+      "scenario": "invalid-curvature",
+      "seed": 13155803
+    },
+    {
+      "id": "train-339",
+      "family": 0,
+      "index": 338,
+      "scenario": "opening",
+      "seed": 2667591564
+    },
+    {
+      "id": "train-340",
+      "family": 0,
+      "index": 339,
+      "scenario": "closing",
+      "seed": 1027060029
+    },
+    {
+      "id": "train-341",
+      "family": 0,
+      "index": 340,
+      "scenario": "tangent",
+      "seed": 3681495790
+    },
+    {
+      "id": "train-342",
+      "family": 0,
+      "index": 341,
+      "scenario": "near-tangent",
+      "seed": 2040964255
+    },
+    {
+      "id": "train-343",
+      "family": 0,
+      "index": 342,
+      "scenario": "penetration",
+      "seed": 400432720
+    },
+    {
+      "id": "train-344",
+      "family": 0,
+      "index": 343,
+      "scenario": "linear",
+      "seed": 3054868481
+    },
+    {
+      "id": "train-345",
+      "family": 0,
+      "index": 344,
+      "scenario": "cubic",
+      "seed": 1414336946
+    },
+    {
+      "id": "train-346",
+      "family": 0,
+      "index": 345,
+      "scenario": "endpoint-touch",
+      "seed": 4068772707
+    },
+    {
+      "id": "train-347",
+      "family": 0,
+      "index": 346,
+      "scenario": "endpoint-near",
+      "seed": 2428241172
+    },
+    {
+      "id": "train-348",
+      "family": 0,
+      "index": 347,
+      "scenario": "cross-plane",
+      "seed": 787709637
+    },
+    {
+      "id": "train-349",
+      "family": 0,
+      "index": 348,
+      "scenario": "unsupported",
+      "seed": 3442145398
+    },
+    {
+      "id": "train-350",
+      "family": 0,
+      "index": 349,
+      "scenario": "outside",
+      "seed": 1801613863
+    },
+    {
+      "id": "train-351",
+      "family": 0,
+      "index": 350,
+      "scenario": "invalid-curvature",
+      "seed": 161082328
+    },
+    {
+      "id": "train-352",
+      "family": 0,
+      "index": 351,
+      "scenario": "opening",
+      "seed": 2815518089
+    },
+    {
+      "id": "train-353",
+      "family": 0,
+      "index": 352,
+      "scenario": "closing",
+      "seed": 1174986554
+    },
+    {
+      "id": "train-354",
+      "family": 0,
+      "index": 353,
+      "scenario": "tangent",
+      "seed": 3829422315
+    },
+    {
+      "id": "train-355",
+      "family": 0,
+      "index": 354,
+      "scenario": "near-tangent",
+      "seed": 2188890780
+    },
+    {
+      "id": "train-356",
+      "family": 0,
+      "index": 355,
+      "scenario": "penetration",
+      "seed": 548359245
+    },
+    {
+      "id": "train-357",
+      "family": 0,
+      "index": 356,
+      "scenario": "linear",
+      "seed": 3202795006
+    },
+    {
+      "id": "train-358",
+      "family": 0,
+      "index": 357,
+      "scenario": "cubic",
+      "seed": 1562263471
+    },
+    {
+      "id": "train-359",
+      "family": 0,
+      "index": 358,
+      "scenario": "endpoint-touch",
+      "seed": 4216699232
+    },
+    {
+      "id": "train-360",
+      "family": 0,
+      "index": 359,
+      "scenario": "endpoint-near",
+      "seed": 2576167697
+    },
+    {
+      "id": "train-361",
+      "family": 0,
+      "index": 360,
+      "scenario": "cross-plane",
+      "seed": 935636162
+    },
+    {
+      "id": "train-362",
+      "family": 0,
+      "index": 361,
+      "scenario": "unsupported",
+      "seed": 3590071923
+    },
+    {
+      "id": "train-363",
+      "family": 0,
+      "index": 362,
+      "scenario": "outside",
+      "seed": 1949540388
+    },
+    {
+      "id": "train-364",
+      "family": 0,
+      "index": 363,
+      "scenario": "invalid-curvature",
+      "seed": 309008853
+    },
+    {
+      "id": "train-365",
+      "family": 0,
+      "index": 364,
+      "scenario": "opening",
+      "seed": 2963444614
+    },
+    {
+      "id": "train-366",
+      "family": 0,
+      "index": 365,
+      "scenario": "closing",
+      "seed": 1322913079
+    },
+    {
+      "id": "train-367",
+      "family": 0,
+      "index": 366,
+      "scenario": "tangent",
+      "seed": 3977348840
+    },
+    {
+      "id": "train-368",
+      "family": 0,
+      "index": 367,
+      "scenario": "near-tangent",
+      "seed": 2336817305
+    },
+    {
+      "id": "train-369",
+      "family": 0,
+      "index": 368,
+      "scenario": "penetration",
+      "seed": 696285770
+    },
+    {
+      "id": "train-370",
+      "family": 0,
+      "index": 369,
+      "scenario": "linear",
+      "seed": 3350721531
+    },
+    {
+      "id": "train-371",
+      "family": 0,
+      "index": 370,
+      "scenario": "cubic",
+      "seed": 1710189996
+    },
+    {
+      "id": "train-372",
+      "family": 0,
+      "index": 371,
+      "scenario": "endpoint-touch",
+      "seed": 69658461
+    },
+    {
+      "id": "train-373",
+      "family": 0,
+      "index": 372,
+      "scenario": "endpoint-near",
+      "seed": 2724094222
+    },
+    {
+      "id": "train-374",
+      "family": 0,
+      "index": 373,
+      "scenario": "cross-plane",
+      "seed": 1083562687
+    },
+    {
+      "id": "train-375",
+      "family": 0,
+      "index": 374,
+      "scenario": "unsupported",
+      "seed": 3737998448
+    },
+    {
+      "id": "train-376",
+      "family": 0,
+      "index": 375,
+      "scenario": "outside",
+      "seed": 2097466913
+    },
+    {
+      "id": "train-377",
+      "family": 0,
+      "index": 376,
+      "scenario": "invalid-curvature",
+      "seed": 456935378
+    },
+    {
+      "id": "train-378",
+      "family": 0,
+      "index": 377,
+      "scenario": "opening",
+      "seed": 3111371139
+    },
+    {
+      "id": "train-379",
+      "family": 0,
+      "index": 378,
+      "scenario": "closing",
+      "seed": 1470839604
+    },
+    {
+      "id": "train-380",
+      "family": 0,
+      "index": 379,
+      "scenario": "tangent",
+      "seed": 4125275365
+    },
+    {
+      "id": "train-381",
+      "family": 0,
+      "index": 380,
+      "scenario": "near-tangent",
+      "seed": 2484743830
+    },
+    {
+      "id": "train-382",
+      "family": 0,
+      "index": 381,
+      "scenario": "penetration",
+      "seed": 844212295
+    },
+    {
+      "id": "train-383",
+      "family": 0,
+      "index": 382,
+      "scenario": "linear",
+      "seed": 3498648056
+    },
+    {
+      "id": "train-384",
+      "family": 0,
+      "index": 383,
+      "scenario": "cubic",
+      "seed": 1858116521
+    },
+    {
+      "id": "train-385",
+      "family": 0,
+      "index": 384,
+      "scenario": "endpoint-touch",
+      "seed": 217584986
+    },
+    {
+      "id": "train-386",
+      "family": 0,
+      "index": 385,
+      "scenario": "endpoint-near",
+      "seed": 2872020747
+    },
+    {
+      "id": "train-387",
+      "family": 0,
+      "index": 386,
+      "scenario": "cross-plane",
+      "seed": 1231489212
+    },
+    {
+      "id": "train-388",
+      "family": 0,
+      "index": 387,
+      "scenario": "unsupported",
+      "seed": 3885924973
+    },
+    {
+      "id": "train-389",
+      "family": 0,
+      "index": 388,
+      "scenario": "outside",
+      "seed": 2245393438
+    },
+    {
+      "id": "train-390",
+      "family": 0,
+      "index": 389,
+      "scenario": "invalid-curvature",
+      "seed": 604861903
+    },
+    {
+      "id": "train-391",
+      "family": 0,
+      "index": 390,
+      "scenario": "opening",
+      "seed": 3259297664
+    },
+    {
+      "id": "train-392",
+      "family": 0,
+      "index": 391,
+      "scenario": "closing",
+      "seed": 1618766129
+    },
+    {
+      "id": "train-393",
+      "family": 0,
+      "index": 392,
+      "scenario": "tangent",
+      "seed": 4273201890
+    },
+    {
+      "id": "train-394",
+      "family": 0,
+      "index": 393,
+      "scenario": "near-tangent",
+      "seed": 2632670355
+    },
+    {
+      "id": "train-395",
+      "family": 0,
+      "index": 394,
+      "scenario": "penetration",
+      "seed": 992138820
+    },
+    {
+      "id": "train-396",
+      "family": 0,
+      "index": 395,
+      "scenario": "linear",
+      "seed": 3646574581
+    },
+    {
+      "id": "train-397",
+      "family": 0,
+      "index": 396,
+      "scenario": "cubic",
+      "seed": 2006043046
+    },
+    {
+      "id": "train-398",
+      "family": 0,
+      "index": 397,
+      "scenario": "endpoint-touch",
+      "seed": 365511511
+    },
+    {
+      "id": "train-399",
+      "family": 0,
+      "index": 398,
+      "scenario": "endpoint-near",
+      "seed": 3019947272
+    },
+    {
+      "id": "train-400",
+      "family": 0,
+      "index": 399,
+      "scenario": "cross-plane",
+      "seed": 1379415737
+    },
+    {
+      "id": "train-401",
+      "family": 0,
+      "index": 400,
+      "scenario": "unsupported",
+      "seed": 4033851498
+    },
+    {
+      "id": "train-402",
+      "family": 0,
+      "index": 401,
+      "scenario": "outside",
+      "seed": 2393319963
+    },
+    {
+      "id": "train-403",
+      "family": 0,
+      "index": 402,
+      "scenario": "invalid-curvature",
+      "seed": 752788428
+    },
+    {
+      "id": "train-404",
+      "family": 0,
+      "index": 403,
+      "scenario": "opening",
+      "seed": 3407224189
+    },
+    {
+      "id": "train-405",
+      "family": 0,
+      "index": 404,
+      "scenario": "closing",
+      "seed": 1766692654
+    },
+    {
+      "id": "train-406",
+      "family": 0,
+      "index": 405,
+      "scenario": "tangent",
+      "seed": 126161119
+    },
+    {
+      "id": "train-407",
+      "family": 0,
+      "index": 406,
+      "scenario": "near-tangent",
+      "seed": 2780596880
+    },
+    {
+      "id": "train-408",
+      "family": 0,
+      "index": 407,
+      "scenario": "penetration",
+      "seed": 1140065345
+    },
+    {
+      "id": "train-409",
+      "family": 0,
+      "index": 408,
+      "scenario": "linear",
+      "seed": 3794501106
+    },
+    {
+      "id": "train-410",
+      "family": 0,
+      "index": 409,
+      "scenario": "cubic",
+      "seed": 2153969571
+    },
+    {
+      "id": "train-411",
+      "family": 0,
+      "index": 410,
+      "scenario": "endpoint-touch",
+      "seed": 513438036
+    },
+    {
+      "id": "train-412",
+      "family": 0,
+      "index": 411,
+      "scenario": "endpoint-near",
+      "seed": 3167873797
+    },
+    {
+      "id": "train-413",
+      "family": 0,
+      "index": 412,
+      "scenario": "cross-plane",
+      "seed": 1527342262
+    },
+    {
+      "id": "train-414",
+      "family": 0,
+      "index": 413,
+      "scenario": "unsupported",
+      "seed": 4181778023
+    },
+    {
+      "id": "train-415",
+      "family": 0,
+      "index": 414,
+      "scenario": "outside",
+      "seed": 2541246488
+    },
+    {
+      "id": "train-416",
+      "family": 0,
+      "index": 415,
+      "scenario": "invalid-curvature",
+      "seed": 900714953
+    },
+    {
+      "id": "train-417",
+      "family": 0,
+      "index": 416,
+      "scenario": "opening",
+      "seed": 3555150714
+    },
+    {
+      "id": "train-418",
+      "family": 0,
+      "index": 417,
+      "scenario": "closing",
+      "seed": 1914619179
+    },
+    {
+      "id": "train-419",
+      "family": 0,
+      "index": 418,
+      "scenario": "tangent",
+      "seed": 274087644
+    },
+    {
+      "id": "train-420",
+      "family": 0,
+      "index": 419,
+      "scenario": "near-tangent",
+      "seed": 2928523405
+    },
+    {
+      "id": "train-421",
+      "family": 0,
+      "index": 420,
+      "scenario": "penetration",
+      "seed": 1287991870
+    },
+    {
+      "id": "train-422",
+      "family": 0,
+      "index": 421,
+      "scenario": "linear",
+      "seed": 3942427631
+    },
+    {
+      "id": "train-423",
+      "family": 0,
+      "index": 422,
+      "scenario": "cubic",
+      "seed": 2301896096
+    },
+    {
+      "id": "train-424",
+      "family": 0,
+      "index": 423,
+      "scenario": "endpoint-touch",
+      "seed": 661364561
+    },
+    {
+      "id": "train-425",
+      "family": 0,
+      "index": 424,
+      "scenario": "endpoint-near",
+      "seed": 3315800322
+    },
+    {
+      "id": "train-426",
+      "family": 0,
+      "index": 425,
+      "scenario": "cross-plane",
+      "seed": 1675268787
+    },
+    {
+      "id": "train-427",
+      "family": 0,
+      "index": 426,
+      "scenario": "unsupported",
+      "seed": 34737252
+    },
+    {
+      "id": "train-428",
+      "family": 0,
+      "index": 427,
+      "scenario": "outside",
+      "seed": 2689173013
+    },
+    {
+      "id": "train-429",
+      "family": 0,
+      "index": 428,
+      "scenario": "invalid-curvature",
+      "seed": 1048641478
+    },
+    {
+      "id": "train-430",
+      "family": 0,
+      "index": 429,
+      "scenario": "opening",
+      "seed": 3703077239
+    },
+    {
+      "id": "train-431",
+      "family": 0,
+      "index": 430,
+      "scenario": "closing",
+      "seed": 2062545704
+    },
+    {
+      "id": "train-432",
+      "family": 0,
+      "index": 431,
+      "scenario": "tangent",
+      "seed": 422014169
+    },
+    {
+      "id": "train-433",
+      "family": 0,
+      "index": 432,
+      "scenario": "near-tangent",
+      "seed": 3076449930
+    },
+    {
+      "id": "train-434",
+      "family": 0,
+      "index": 433,
+      "scenario": "penetration",
+      "seed": 1435918395
+    },
+    {
+      "id": "train-435",
+      "family": 0,
+      "index": 434,
+      "scenario": "linear",
+      "seed": 4090354156
+    },
+    {
+      "id": "train-436",
+      "family": 0,
+      "index": 435,
+      "scenario": "cubic",
+      "seed": 2449822621
+    },
+    {
+      "id": "train-437",
+      "family": 0,
+      "index": 436,
+      "scenario": "endpoint-touch",
+      "seed": 809291086
+    },
+    {
+      "id": "train-438",
+      "family": 0,
+      "index": 437,
+      "scenario": "endpoint-near",
+      "seed": 3463726847
+    },
+    {
+      "id": "train-439",
+      "family": 0,
+      "index": 438,
+      "scenario": "cross-plane",
+      "seed": 1823195312
+    },
+    {
+      "id": "train-440",
+      "family": 0,
+      "index": 439,
+      "scenario": "unsupported",
+      "seed": 182663777
+    },
+    {
+      "id": "train-441",
+      "family": 0,
+      "index": 440,
+      "scenario": "outside",
+      "seed": 2837099538
+    },
+    {
+      "id": "train-442",
+      "family": 0,
+      "index": 441,
+      "scenario": "invalid-curvature",
+      "seed": 1196568003
+    },
+    {
+      "id": "train-443",
+      "family": 0,
+      "index": 442,
+      "scenario": "opening",
+      "seed": 3851003764
+    },
+    {
+      "id": "train-444",
+      "family": 0,
+      "index": 443,
+      "scenario": "closing",
+      "seed": 2210472229
+    },
+    {
+      "id": "train-445",
+      "family": 0,
+      "index": 444,
+      "scenario": "tangent",
+      "seed": 569940694
+    },
+    {
+      "id": "train-446",
+      "family": 0,
+      "index": 445,
+      "scenario": "near-tangent",
+      "seed": 3224376455
+    },
+    {
+      "id": "train-447",
+      "family": 0,
+      "index": 446,
+      "scenario": "penetration",
+      "seed": 1583844920
+    },
+    {
+      "id": "train-448",
+      "family": 0,
+      "index": 447,
+      "scenario": "linear",
+      "seed": 4238280681
+    },
+    {
+      "id": "train-449",
+      "family": 0,
+      "index": 448,
+      "scenario": "cubic",
+      "seed": 2597749146
+    },
+    {
+      "id": "train-450",
+      "family": 0,
+      "index": 449,
+      "scenario": "endpoint-touch",
+      "seed": 957217611
+    },
+    {
+      "id": "train-451",
+      "family": 0,
+      "index": 450,
+      "scenario": "endpoint-near",
+      "seed": 3611653372
+    },
+    {
+      "id": "train-452",
+      "family": 0,
+      "index": 451,
+      "scenario": "cross-plane",
+      "seed": 1971121837
+    },
+    {
+      "id": "train-453",
+      "family": 0,
+      "index": 452,
+      "scenario": "unsupported",
+      "seed": 330590302
+    },
+    {
+      "id": "train-454",
+      "family": 0,
+      "index": 453,
+      "scenario": "outside",
+      "seed": 2985026063
+    },
+    {
+      "id": "train-455",
+      "family": 0,
+      "index": 454,
+      "scenario": "invalid-curvature",
+      "seed": 1344494528
+    },
+    {
+      "id": "train-456",
+      "family": 0,
+      "index": 455,
+      "scenario": "opening",
+      "seed": 3998930289
+    },
+    {
+      "id": "train-457",
+      "family": 0,
+      "index": 456,
+      "scenario": "closing",
+      "seed": 2358398754
+    },
+    {
+      "id": "train-458",
+      "family": 0,
+      "index": 457,
+      "scenario": "tangent",
+      "seed": 717867219
+    },
+    {
+      "id": "train-459",
+      "family": 0,
+      "index": 458,
+      "scenario": "near-tangent",
+      "seed": 3372302980
+    },
+    {
+      "id": "train-460",
+      "family": 0,
+      "index": 459,
+      "scenario": "penetration",
+      "seed": 1731771445
+    },
+    {
+      "id": "train-461",
+      "family": 0,
+      "index": 460,
+      "scenario": "linear",
+      "seed": 91239910
+    },
+    {
+      "id": "train-462",
+      "family": 0,
+      "index": 461,
+      "scenario": "cubic",
+      "seed": 2745675671
+    },
+    {
+      "id": "train-463",
+      "family": 0,
+      "index": 462,
+      "scenario": "endpoint-touch",
+      "seed": 1105144136
+    },
+    {
+      "id": "train-464",
+      "family": 0,
+      "index": 463,
+      "scenario": "endpoint-near",
+      "seed": 3759579897
+    },
+    {
+      "id": "train-465",
+      "family": 0,
+      "index": 464,
+      "scenario": "cross-plane",
+      "seed": 2119048362
+    },
+    {
+      "id": "train-466",
+      "family": 0,
+      "index": 465,
+      "scenario": "unsupported",
+      "seed": 478516827
+    },
+    {
+      "id": "train-467",
+      "family": 0,
+      "index": 466,
+      "scenario": "outside",
+      "seed": 3132952588
+    },
+    {
+      "id": "train-468",
+      "family": 0,
+      "index": 467,
+      "scenario": "invalid-curvature",
+      "seed": 1492421053
+    },
+    {
+      "id": "train-469",
+      "family": 0,
+      "index": 468,
+      "scenario": "opening",
+      "seed": 4146856814
+    },
+    {
+      "id": "train-470",
+      "family": 0,
+      "index": 469,
+      "scenario": "closing",
+      "seed": 2506325279
+    },
+    {
+      "id": "train-471",
+      "family": 0,
+      "index": 470,
+      "scenario": "tangent",
+      "seed": 865793744
+    },
+    {
+      "id": "train-472",
+      "family": 0,
+      "index": 471,
+      "scenario": "near-tangent",
+      "seed": 3520229505
+    },
+    {
+      "id": "train-473",
+      "family": 0,
+      "index": 472,
+      "scenario": "penetration",
+      "seed": 1879697970
+    },
+    {
+      "id": "train-474",
+      "family": 0,
+      "index": 473,
+      "scenario": "linear",
+      "seed": 239166435
+    },
+    {
+      "id": "train-475",
+      "family": 0,
+      "index": 474,
+      "scenario": "cubic",
+      "seed": 2893602196
+    },
+    {
+      "id": "train-476",
+      "family": 0,
+      "index": 475,
+      "scenario": "endpoint-touch",
+      "seed": 1253070661
+    },
+    {
+      "id": "train-477",
+      "family": 0,
+      "index": 476,
+      "scenario": "endpoint-near",
+      "seed": 3907506422
+    },
+    {
+      "id": "train-478",
+      "family": 0,
+      "index": 477,
+      "scenario": "cross-plane",
+      "seed": 2266974887
+    },
+    {
+      "id": "train-479",
+      "family": 0,
+      "index": 478,
+      "scenario": "unsupported",
+      "seed": 626443352
+    },
+    {
+      "id": "train-480",
+      "family": 0,
+      "index": 479,
+      "scenario": "outside",
+      "seed": 3280879113
+    },
+    {
+      "id": "train-481",
+      "family": 0,
+      "index": 480,
+      "scenario": "invalid-curvature",
+      "seed": 1640347578
+    },
+    {
+      "id": "train-482",
+      "family": 0,
+      "index": 481,
+      "scenario": "opening",
+      "seed": 4294783339
+    },
+    {
+      "id": "train-483",
+      "family": 0,
+      "index": 482,
+      "scenario": "closing",
+      "seed": 2654251804
+    },
+    {
+      "id": "train-484",
+      "family": 0,
+      "index": 483,
+      "scenario": "tangent",
+      "seed": 1013720269
+    },
+    {
+      "id": "train-485",
+      "family": 0,
+      "index": 484,
+      "scenario": "near-tangent",
+      "seed": 3668156030
+    },
+    {
+      "id": "train-486",
+      "family": 0,
+      "index": 485,
+      "scenario": "penetration",
+      "seed": 2027624495
+    },
+    {
+      "id": "train-487",
+      "family": 0,
+      "index": 486,
+      "scenario": "linear",
+      "seed": 387092960
+    },
+    {
+      "id": "train-488",
+      "family": 0,
+      "index": 487,
+      "scenario": "cubic",
+      "seed": 3041528721
+    },
+    {
+      "id": "train-489",
+      "family": 0,
+      "index": 488,
+      "scenario": "endpoint-touch",
+      "seed": 1400997186
+    },
+    {
+      "id": "train-490",
+      "family": 0,
+      "index": 489,
+      "scenario": "endpoint-near",
+      "seed": 4055432947
+    },
+    {
+      "id": "train-491",
+      "family": 0,
+      "index": 490,
+      "scenario": "cross-plane",
+      "seed": 2414901412
+    },
+    {
+      "id": "train-492",
+      "family": 0,
+      "index": 491,
+      "scenario": "unsupported",
+      "seed": 774369877
+    },
+    {
+      "id": "train-493",
+      "family": 0,
+      "index": 492,
+      "scenario": "outside",
+      "seed": 3428805638
+    },
+    {
+      "id": "train-494",
+      "family": 0,
+      "index": 493,
+      "scenario": "invalid-curvature",
+      "seed": 1788274103
+    },
+    {
+      "id": "train-495",
+      "family": 0,
+      "index": 494,
+      "scenario": "opening",
+      "seed": 147742568
+    },
+    {
+      "id": "train-496",
+      "family": 0,
+      "index": 495,
+      "scenario": "closing",
+      "seed": 2802178329
+    },
+    {
+      "id": "train-497",
+      "family": 0,
+      "index": 496,
+      "scenario": "tangent",
+      "seed": 1161646794
+    },
+    {
+      "id": "train-498",
+      "family": 0,
+      "index": 497,
+      "scenario": "near-tangent",
+      "seed": 3816082555
+    },
+    {
+      "id": "train-499",
+      "family": 0,
+      "index": 498,
+      "scenario": "penetration",
+      "seed": 2175551020
+    },
+    {
+      "id": "train-500",
+      "family": 0,
+      "index": 499,
+      "scenario": "linear",
+      "seed": 535019485
+    },
+    {
+      "id": "train-501",
+      "family": 0,
+      "index": 500,
+      "scenario": "cubic",
+      "seed": 3189455246
+    },
+    {
+      "id": "train-502",
+      "family": 0,
+      "index": 501,
+      "scenario": "endpoint-touch",
+      "seed": 1548923711
+    },
+    {
+      "id": "train-503",
+      "family": 0,
+      "index": 502,
+      "scenario": "endpoint-near",
+      "seed": 4203359472
+    },
+    {
+      "id": "train-504",
+      "family": 0,
+      "index": 503,
+      "scenario": "cross-plane",
+      "seed": 2562827937
+    },
+    {
+      "id": "train-505",
+      "family": 0,
+      "index": 504,
+      "scenario": "unsupported",
+      "seed": 922296402
+    },
+    {
+      "id": "train-506",
+      "family": 0,
+      "index": 505,
+      "scenario": "outside",
+      "seed": 3576732163
+    },
+    {
+      "id": "train-507",
+      "family": 0,
+      "index": 506,
+      "scenario": "invalid-curvature",
+      "seed": 1936200628
+    },
+    {
+      "id": "train-508",
+      "family": 0,
+      "index": 507,
+      "scenario": "opening",
+      "seed": 295669093
+    },
+    {
+      "id": "train-509",
+      "family": 0,
+      "index": 508,
+      "scenario": "closing",
+      "seed": 2950104854
+    },
+    {
+      "id": "train-510",
+      "family": 0,
+      "index": 509,
+      "scenario": "tangent",
+      "seed": 1309573319
+    },
+    {
+      "id": "train-511",
+      "family": 0,
+      "index": 510,
+      "scenario": "near-tangent",
+      "seed": 3964009080
+    },
+    {
+      "id": "train-512",
+      "family": 0,
+      "index": 511,
+      "scenario": "penetration",
+      "seed": 2323477545
+    },
+    {
+      "id": "train-513",
+      "family": 0,
+      "index": 512,
+      "scenario": "linear",
+      "seed": 682946010
+    },
+    {
+      "id": "train-514",
+      "family": 0,
+      "index": 513,
+      "scenario": "cubic",
+      "seed": 3337381771
+    },
+    {
+      "id": "train-515",
+      "family": 0,
+      "index": 514,
+      "scenario": "endpoint-touch",
+      "seed": 1696850236
+    },
+    {
+      "id": "train-516",
+      "family": 0,
+      "index": 515,
+      "scenario": "endpoint-near",
+      "seed": 56318701
+    },
+    {
+      "id": "train-517",
+      "family": 0,
+      "index": 516,
+      "scenario": "cross-plane",
+      "seed": 2710754462
+    },
+    {
+      "id": "train-518",
+      "family": 0,
+      "index": 517,
+      "scenario": "unsupported",
+      "seed": 1070222927
+    },
+    {
+      "id": "train-519",
+      "family": 0,
+      "index": 518,
+      "scenario": "outside",
+      "seed": 3724658688
+    },
+    {
+      "id": "train-520",
+      "family": 0,
+      "index": 519,
+      "scenario": "invalid-curvature",
+      "seed": 2084127153
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-1",
+      "family": 1,
+      "index": 0,
+      "scenario": "opening",
+      "seed": 3667661654
+    },
+    {
+      "id": "holdout-2",
+      "family": 1,
+      "index": 1,
+      "scenario": "closing",
+      "seed": 476209603
+    },
+    {
+      "id": "holdout-3",
+      "family": 1,
+      "index": 2,
+      "scenario": "tangent",
+      "seed": 1579724848
+    },
+    {
+      "id": "holdout-4",
+      "family": 1,
+      "index": 3,
+      "scenario": "near-tangent",
+      "seed": 2683240093
+    },
+    {
+      "id": "holdout-5",
+      "family": 1,
+      "index": 4,
+      "scenario": "penetration",
+      "seed": 3786755338
+    },
+    {
+      "id": "holdout-6",
+      "family": 1,
+      "index": 5,
+      "scenario": "linear",
+      "seed": 595303287
+    },
+    {
+      "id": "holdout-7",
+      "family": 1,
+      "index": 6,
+      "scenario": "cubic",
+      "seed": 1698818532
+    },
+    {
+      "id": "holdout-8",
+      "family": 1,
+      "index": 7,
+      "scenario": "endpoint-touch",
+      "seed": 2802333777
+    },
+    {
+      "id": "holdout-9",
+      "family": 1,
+      "index": 8,
+      "scenario": "endpoint-near",
+      "seed": 3905849022
+    },
+    {
+      "id": "holdout-10",
+      "family": 1,
+      "index": 9,
+      "scenario": "cross-plane",
+      "seed": 714396971
+    },
+    {
+      "id": "holdout-11",
+      "family": 1,
+      "index": 10,
+      "scenario": "unsupported",
+      "seed": 1817912216
+    },
+    {
+      "id": "holdout-12",
+      "family": 1,
+      "index": 11,
+      "scenario": "outside",
+      "seed": 2921427461
+    },
+    {
+      "id": "holdout-13",
+      "family": 1,
+      "index": 12,
+      "scenario": "invalid-curvature",
+      "seed": 4024942706
+    },
+    {
+      "id": "holdout-14",
+      "family": 1,
+      "index": 13,
+      "scenario": "opening",
+      "seed": 833490655
+    },
+    {
+      "id": "holdout-15",
+      "family": 1,
+      "index": 14,
+      "scenario": "closing",
+      "seed": 1937005900
+    },
+    {
+      "id": "holdout-16",
+      "family": 1,
+      "index": 15,
+      "scenario": "tangent",
+      "seed": 3040521145
+    },
+    {
+      "id": "holdout-17",
+      "family": 1,
+      "index": 16,
+      "scenario": "near-tangent",
+      "seed": 4144036390
+    },
+    {
+      "id": "holdout-18",
+      "family": 1,
+      "index": 17,
+      "scenario": "penetration",
+      "seed": 952584339
+    },
+    {
+      "id": "holdout-19",
+      "family": 1,
+      "index": 18,
+      "scenario": "linear",
+      "seed": 2056099584
+    },
+    {
+      "id": "holdout-20",
+      "family": 1,
+      "index": 19,
+      "scenario": "cubic",
+      "seed": 3159614829
+    },
+    {
+      "id": "holdout-21",
+      "family": 1,
+      "index": 20,
+      "scenario": "endpoint-touch",
+      "seed": 4263130074
+    },
+    {
+      "id": "holdout-22",
+      "family": 1,
+      "index": 21,
+      "scenario": "endpoint-near",
+      "seed": 1071678023
+    },
+    {
+      "id": "holdout-23",
+      "family": 1,
+      "index": 22,
+      "scenario": "cross-plane",
+      "seed": 2175193268
+    },
+    {
+      "id": "holdout-24",
+      "family": 1,
+      "index": 23,
+      "scenario": "unsupported",
+      "seed": 3278708513
+    },
+    {
+      "id": "holdout-25",
+      "family": 1,
+      "index": 24,
+      "scenario": "outside",
+      "seed": 87256462
+    },
+    {
+      "id": "holdout-26",
+      "family": 1,
+      "index": 25,
+      "scenario": "invalid-curvature",
+      "seed": 1190771707
+    },
+    {
+      "id": "holdout-27",
+      "family": 1,
+      "index": 26,
+      "scenario": "opening",
+      "seed": 2294286952
+    },
+    {
+      "id": "holdout-28",
+      "family": 1,
+      "index": 27,
+      "scenario": "closing",
+      "seed": 3397802197
+    },
+    {
+      "id": "holdout-29",
+      "family": 1,
+      "index": 28,
+      "scenario": "tangent",
+      "seed": 206350146
+    },
+    {
+      "id": "holdout-30",
+      "family": 1,
+      "index": 29,
+      "scenario": "near-tangent",
+      "seed": 1309865391
+    },
+    {
+      "id": "holdout-31",
+      "family": 1,
+      "index": 30,
+      "scenario": "penetration",
+      "seed": 2413380636
+    },
+    {
+      "id": "holdout-32",
+      "family": 1,
+      "index": 31,
+      "scenario": "linear",
+      "seed": 3516895881
+    },
+    {
+      "id": "holdout-33",
+      "family": 1,
+      "index": 32,
+      "scenario": "cubic",
+      "seed": 325443830
+    },
+    {
+      "id": "holdout-34",
+      "family": 1,
+      "index": 33,
+      "scenario": "endpoint-touch",
+      "seed": 1428959075
+    },
+    {
+      "id": "holdout-35",
+      "family": 1,
+      "index": 34,
+      "scenario": "endpoint-near",
+      "seed": 2532474320
+    },
+    {
+      "id": "holdout-36",
+      "family": 1,
+      "index": 35,
+      "scenario": "cross-plane",
+      "seed": 3635989565
+    },
+    {
+      "id": "holdout-37",
+      "family": 1,
+      "index": 36,
+      "scenario": "unsupported",
+      "seed": 444537514
+    },
+    {
+      "id": "holdout-38",
+      "family": 1,
+      "index": 37,
+      "scenario": "outside",
+      "seed": 1548052759
+    },
+    {
+      "id": "holdout-39",
+      "family": 1,
+      "index": 38,
+      "scenario": "invalid-curvature",
+      "seed": 2651568004
+    },
+    {
+      "id": "holdout-40",
+      "family": 1,
+      "index": 39,
+      "scenario": "opening",
+      "seed": 3755083249
+    },
+    {
+      "id": "holdout-41",
+      "family": 1,
+      "index": 40,
+      "scenario": "closing",
+      "seed": 563631198
+    },
+    {
+      "id": "holdout-42",
+      "family": 1,
+      "index": 41,
+      "scenario": "tangent",
+      "seed": 1667146443
+    },
+    {
+      "id": "holdout-43",
+      "family": 1,
+      "index": 42,
+      "scenario": "near-tangent",
+      "seed": 2770661688
+    },
+    {
+      "id": "holdout-44",
+      "family": 1,
+      "index": 43,
+      "scenario": "penetration",
+      "seed": 3874176933
+    },
+    {
+      "id": "holdout-45",
+      "family": 1,
+      "index": 44,
+      "scenario": "linear",
+      "seed": 682724882
+    },
+    {
+      "id": "holdout-46",
+      "family": 1,
+      "index": 45,
+      "scenario": "cubic",
+      "seed": 1786240127
+    },
+    {
+      "id": "holdout-47",
+      "family": 1,
+      "index": 46,
+      "scenario": "endpoint-touch",
+      "seed": 2889755372
+    },
+    {
+      "id": "holdout-48",
+      "family": 1,
+      "index": 47,
+      "scenario": "endpoint-near",
+      "seed": 3993270617
+    },
+    {
+      "id": "holdout-49",
+      "family": 1,
+      "index": 48,
+      "scenario": "cross-plane",
+      "seed": 801818566
+    },
+    {
+      "id": "holdout-50",
+      "family": 1,
+      "index": 49,
+      "scenario": "unsupported",
+      "seed": 1905333811
+    },
+    {
+      "id": "holdout-51",
+      "family": 1,
+      "index": 50,
+      "scenario": "outside",
+      "seed": 3008849056
+    },
+    {
+      "id": "holdout-52",
+      "family": 1,
+      "index": 51,
+      "scenario": "invalid-curvature",
+      "seed": 4112364301
+    },
+    {
+      "id": "holdout-53",
+      "family": 1,
+      "index": 52,
+      "scenario": "opening",
+      "seed": 920912250
+    },
+    {
+      "id": "holdout-54",
+      "family": 1,
+      "index": 53,
+      "scenario": "closing",
+      "seed": 2024427495
+    },
+    {
+      "id": "holdout-55",
+      "family": 1,
+      "index": 54,
+      "scenario": "tangent",
+      "seed": 3127942740
+    },
+    {
+      "id": "holdout-56",
+      "family": 1,
+      "index": 55,
+      "scenario": "near-tangent",
+      "seed": 4231457985
+    },
+    {
+      "id": "holdout-57",
+      "family": 1,
+      "index": 56,
+      "scenario": "penetration",
+      "seed": 1040005934
+    },
+    {
+      "id": "holdout-58",
+      "family": 1,
+      "index": 57,
+      "scenario": "linear",
+      "seed": 2143521179
+    },
+    {
+      "id": "holdout-59",
+      "family": 1,
+      "index": 58,
+      "scenario": "cubic",
+      "seed": 3247036424
+    },
+    {
+      "id": "holdout-60",
+      "family": 1,
+      "index": 59,
+      "scenario": "endpoint-touch",
+      "seed": 55584373
+    },
+    {
+      "id": "holdout-61",
+      "family": 1,
+      "index": 60,
+      "scenario": "endpoint-near",
+      "seed": 1159099618
+    },
+    {
+      "id": "holdout-62",
+      "family": 1,
+      "index": 61,
+      "scenario": "cross-plane",
+      "seed": 2262614863
+    },
+    {
+      "id": "holdout-63",
+      "family": 1,
+      "index": 62,
+      "scenario": "unsupported",
+      "seed": 3366130108
+    },
+    {
+      "id": "holdout-64",
+      "family": 1,
+      "index": 63,
+      "scenario": "outside",
+      "seed": 174678057
+    },
+    {
+      "id": "holdout-65",
+      "family": 1,
+      "index": 64,
+      "scenario": "invalid-curvature",
+      "seed": 1278193302
+    },
+    {
+      "id": "holdout-66",
+      "family": 1,
+      "index": 65,
+      "scenario": "opening",
+      "seed": 2381708547
+    },
+    {
+      "id": "holdout-67",
+      "family": 1,
+      "index": 66,
+      "scenario": "closing",
+      "seed": 3485223792
+    },
+    {
+      "id": "holdout-68",
+      "family": 1,
+      "index": 67,
+      "scenario": "tangent",
+      "seed": 293771741
+    },
+    {
+      "id": "holdout-69",
+      "family": 1,
+      "index": 68,
+      "scenario": "near-tangent",
+      "seed": 1397286986
+    },
+    {
+      "id": "holdout-70",
+      "family": 1,
+      "index": 69,
+      "scenario": "penetration",
+      "seed": 2500802231
+    },
+    {
+      "id": "holdout-71",
+      "family": 1,
+      "index": 70,
+      "scenario": "linear",
+      "seed": 3604317476
+    },
+    {
+      "id": "holdout-72",
+      "family": 1,
+      "index": 71,
+      "scenario": "cubic",
+      "seed": 412865425
+    },
+    {
+      "id": "holdout-73",
+      "family": 1,
+      "index": 72,
+      "scenario": "endpoint-touch",
+      "seed": 1516380670
+    },
+    {
+      "id": "holdout-74",
+      "family": 1,
+      "index": 73,
+      "scenario": "endpoint-near",
+      "seed": 2619895915
+    },
+    {
+      "id": "holdout-75",
+      "family": 1,
+      "index": 74,
+      "scenario": "cross-plane",
+      "seed": 3723411160
+    },
+    {
+      "id": "holdout-76",
+      "family": 1,
+      "index": 75,
+      "scenario": "unsupported",
+      "seed": 531959109
+    },
+    {
+      "id": "holdout-77",
+      "family": 1,
+      "index": 76,
+      "scenario": "outside",
+      "seed": 1635474354
+    },
+    {
+      "id": "holdout-78",
+      "family": 1,
+      "index": 77,
+      "scenario": "invalid-curvature",
+      "seed": 2738989599
+    },
+    {
+      "id": "holdout-79",
+      "family": 1,
+      "index": 78,
+      "scenario": "opening",
+      "seed": 3842504844
+    },
+    {
+      "id": "holdout-80",
+      "family": 1,
+      "index": 79,
+      "scenario": "closing",
+      "seed": 651052793
+    },
+    {
+      "id": "holdout-81",
+      "family": 1,
+      "index": 80,
+      "scenario": "tangent",
+      "seed": 1754568038
+    },
+    {
+      "id": "holdout-82",
+      "family": 1,
+      "index": 81,
+      "scenario": "near-tangent",
+      "seed": 2858083283
+    },
+    {
+      "id": "holdout-83",
+      "family": 1,
+      "index": 82,
+      "scenario": "penetration",
+      "seed": 3961598528
+    },
+    {
+      "id": "holdout-84",
+      "family": 1,
+      "index": 83,
+      "scenario": "linear",
+      "seed": 770146477
+    },
+    {
+      "id": "holdout-85",
+      "family": 1,
+      "index": 84,
+      "scenario": "cubic",
+      "seed": 1873661722
+    },
+    {
+      "id": "holdout-86",
+      "family": 1,
+      "index": 85,
+      "scenario": "endpoint-touch",
+      "seed": 2977176967
+    },
+    {
+      "id": "holdout-87",
+      "family": 1,
+      "index": 86,
+      "scenario": "endpoint-near",
+      "seed": 4080692212
+    },
+    {
+      "id": "holdout-88",
+      "family": 1,
+      "index": 87,
+      "scenario": "cross-plane",
+      "seed": 889240161
+    },
+    {
+      "id": "holdout-89",
+      "family": 1,
+      "index": 88,
+      "scenario": "unsupported",
+      "seed": 1992755406
+    },
+    {
+      "id": "holdout-90",
+      "family": 1,
+      "index": 89,
+      "scenario": "outside",
+      "seed": 3096270651
+    },
+    {
+      "id": "holdout-91",
+      "family": 1,
+      "index": 90,
+      "scenario": "invalid-curvature",
+      "seed": 4199785896
+    },
+    {
+      "id": "holdout-92",
+      "family": 1,
+      "index": 91,
+      "scenario": "opening",
+      "seed": 1008333845
+    },
+    {
+      "id": "holdout-93",
+      "family": 1,
+      "index": 92,
+      "scenario": "closing",
+      "seed": 2111849090
+    },
+    {
+      "id": "holdout-94",
+      "family": 1,
+      "index": 93,
+      "scenario": "tangent",
+      "seed": 3215364335
+    },
+    {
+      "id": "holdout-95",
+      "family": 1,
+      "index": 94,
+      "scenario": "near-tangent",
+      "seed": 23912284
+    },
+    {
+      "id": "holdout-96",
+      "family": 1,
+      "index": 95,
+      "scenario": "penetration",
+      "seed": 1127427529
+    },
+    {
+      "id": "holdout-97",
+      "family": 1,
+      "index": 96,
+      "scenario": "linear",
+      "seed": 2230942774
+    },
+    {
+      "id": "holdout-98",
+      "family": 1,
+      "index": 97,
+      "scenario": "cubic",
+      "seed": 3334458019
+    },
+    {
+      "id": "holdout-99",
+      "family": 1,
+      "index": 98,
+      "scenario": "endpoint-touch",
+      "seed": 143005968
+    },
+    {
+      "id": "holdout-100",
+      "family": 1,
+      "index": 99,
+      "scenario": "endpoint-near",
+      "seed": 1246521213
+    },
+    {
+      "id": "holdout-101",
+      "family": 1,
+      "index": 100,
+      "scenario": "cross-plane",
+      "seed": 2350036458
+    },
+    {
+      "id": "holdout-102",
+      "family": 1,
+      "index": 101,
+      "scenario": "unsupported",
+      "seed": 3453551703
+    },
+    {
+      "id": "holdout-103",
+      "family": 1,
+      "index": 102,
+      "scenario": "outside",
+      "seed": 262099652
+    },
+    {
+      "id": "holdout-104",
+      "family": 1,
+      "index": 103,
+      "scenario": "invalid-curvature",
+      "seed": 1365614897
+    },
+    {
+      "id": "holdout-105",
+      "family": 1,
+      "index": 104,
+      "scenario": "opening",
+      "seed": 2469130142
+    },
+    {
+      "id": "holdout-106",
+      "family": 1,
+      "index": 105,
+      "scenario": "closing",
+      "seed": 3572645387
+    },
+    {
+      "id": "holdout-107",
+      "family": 1,
+      "index": 106,
+      "scenario": "tangent",
+      "seed": 381193336
+    },
+    {
+      "id": "holdout-108",
+      "family": 1,
+      "index": 107,
+      "scenario": "near-tangent",
+      "seed": 1484708581
+    },
+    {
+      "id": "holdout-109",
+      "family": 1,
+      "index": 108,
+      "scenario": "penetration",
+      "seed": 2588223826
+    },
+    {
+      "id": "holdout-110",
+      "family": 1,
+      "index": 109,
+      "scenario": "linear",
+      "seed": 3691739071
+    },
+    {
+      "id": "holdout-111",
+      "family": 1,
+      "index": 110,
+      "scenario": "cubic",
+      "seed": 500287020
+    },
+    {
+      "id": "holdout-112",
+      "family": 1,
+      "index": 111,
+      "scenario": "endpoint-touch",
+      "seed": 1603802265
+    },
+    {
+      "id": "holdout-113",
+      "family": 1,
+      "index": 112,
+      "scenario": "endpoint-near",
+      "seed": 2707317510
+    },
+    {
+      "id": "holdout-114",
+      "family": 1,
+      "index": 113,
+      "scenario": "cross-plane",
+      "seed": 3810832755
+    },
+    {
+      "id": "holdout-115",
+      "family": 1,
+      "index": 114,
+      "scenario": "unsupported",
+      "seed": 619380704
+    },
+    {
+      "id": "holdout-116",
+      "family": 1,
+      "index": 115,
+      "scenario": "outside",
+      "seed": 1722895949
+    },
+    {
+      "id": "holdout-117",
+      "family": 1,
+      "index": 116,
+      "scenario": "invalid-curvature",
+      "seed": 2826411194
+    },
+    {
+      "id": "holdout-118",
+      "family": 1,
+      "index": 117,
+      "scenario": "opening",
+      "seed": 3929926439
+    },
+    {
+      "id": "holdout-119",
+      "family": 1,
+      "index": 118,
+      "scenario": "closing",
+      "seed": 738474388
+    },
+    {
+      "id": "holdout-120",
+      "family": 1,
+      "index": 119,
+      "scenario": "tangent",
+      "seed": 1841989633
+    },
+    {
+      "id": "holdout-121",
+      "family": 1,
+      "index": 120,
+      "scenario": "near-tangent",
+      "seed": 2945504878
+    },
+    {
+      "id": "holdout-122",
+      "family": 1,
+      "index": 121,
+      "scenario": "penetration",
+      "seed": 4049020123
+    },
+    {
+      "id": "holdout-123",
+      "family": 1,
+      "index": 122,
+      "scenario": "linear",
+      "seed": 857568072
+    },
+    {
+      "id": "holdout-124",
+      "family": 1,
+      "index": 123,
+      "scenario": "cubic",
+      "seed": 1961083317
+    },
+    {
+      "id": "holdout-125",
+      "family": 1,
+      "index": 124,
+      "scenario": "endpoint-touch",
+      "seed": 3064598562
+    },
+    {
+      "id": "holdout-126",
+      "family": 1,
+      "index": 125,
+      "scenario": "endpoint-near",
+      "seed": 4168113807
+    },
+    {
+      "id": "holdout-127",
+      "family": 1,
+      "index": 126,
+      "scenario": "cross-plane",
+      "seed": 976661756
+    },
+    {
+      "id": "holdout-128",
+      "family": 1,
+      "index": 127,
+      "scenario": "unsupported",
+      "seed": 2080177001
+    },
+    {
+      "id": "holdout-129",
+      "family": 1,
+      "index": 128,
+      "scenario": "outside",
+      "seed": 3183692246
+    },
+    {
+      "id": "holdout-130",
+      "family": 1,
+      "index": 129,
+      "scenario": "invalid-curvature",
+      "seed": 4287207491
+    },
+    {
+      "id": "holdout-131",
+      "family": 1,
+      "index": 130,
+      "scenario": "opening",
+      "seed": 1095755440
+    },
+    {
+      "id": "holdout-132",
+      "family": 1,
+      "index": 131,
+      "scenario": "closing",
+      "seed": 2199270685
+    },
+    {
+      "id": "holdout-133",
+      "family": 1,
+      "index": 132,
+      "scenario": "tangent",
+      "seed": 3302785930
+    },
+    {
+      "id": "holdout-134",
+      "family": 1,
+      "index": 133,
+      "scenario": "near-tangent",
+      "seed": 111333879
+    },
+    {
+      "id": "holdout-135",
+      "family": 1,
+      "index": 134,
+      "scenario": "penetration",
+      "seed": 1214849124
+    },
+    {
+      "id": "holdout-136",
+      "family": 1,
+      "index": 135,
+      "scenario": "linear",
+      "seed": 2318364369
+    },
+    {
+      "id": "holdout-137",
+      "family": 1,
+      "index": 136,
+      "scenario": "cubic",
+      "seed": 3421879614
+    },
+    {
+      "id": "holdout-138",
+      "family": 1,
+      "index": 137,
+      "scenario": "endpoint-touch",
+      "seed": 230427563
+    },
+    {
+      "id": "holdout-139",
+      "family": 1,
+      "index": 138,
+      "scenario": "endpoint-near",
+      "seed": 1333942808
+    },
+    {
+      "id": "holdout-140",
+      "family": 1,
+      "index": 139,
+      "scenario": "cross-plane",
+      "seed": 2437458053
+    },
+    {
+      "id": "holdout-141",
+      "family": 1,
+      "index": 140,
+      "scenario": "unsupported",
+      "seed": 3540973298
+    },
+    {
+      "id": "holdout-142",
+      "family": 1,
+      "index": 141,
+      "scenario": "outside",
+      "seed": 349521247
+    },
+    {
+      "id": "holdout-143",
+      "family": 1,
+      "index": 142,
+      "scenario": "invalid-curvature",
+      "seed": 1453036492
+    },
+    {
+      "id": "holdout-144",
+      "family": 1,
+      "index": 143,
+      "scenario": "opening",
+      "seed": 2556551737
+    },
+    {
+      "id": "holdout-145",
+      "family": 1,
+      "index": 144,
+      "scenario": "closing",
+      "seed": 3660066982
+    },
+    {
+      "id": "holdout-146",
+      "family": 1,
+      "index": 145,
+      "scenario": "tangent",
+      "seed": 468614931
+    },
+    {
+      "id": "holdout-147",
+      "family": 1,
+      "index": 146,
+      "scenario": "near-tangent",
+      "seed": 1572130176
+    },
+    {
+      "id": "holdout-148",
+      "family": 1,
+      "index": 147,
+      "scenario": "penetration",
+      "seed": 2675645421
+    },
+    {
+      "id": "holdout-149",
+      "family": 1,
+      "index": 148,
+      "scenario": "linear",
+      "seed": 3779160666
+    },
+    {
+      "id": "holdout-150",
+      "family": 1,
+      "index": 149,
+      "scenario": "cubic",
+      "seed": 587708615
+    },
+    {
+      "id": "holdout-151",
+      "family": 1,
+      "index": 150,
+      "scenario": "endpoint-touch",
+      "seed": 1691223860
+    },
+    {
+      "id": "holdout-152",
+      "family": 1,
+      "index": 151,
+      "scenario": "endpoint-near",
+      "seed": 2794739105
+    },
+    {
+      "id": "holdout-153",
+      "family": 1,
+      "index": 152,
+      "scenario": "cross-plane",
+      "seed": 3898254350
+    },
+    {
+      "id": "holdout-154",
+      "family": 1,
+      "index": 153,
+      "scenario": "unsupported",
+      "seed": 706802299
+    },
+    {
+      "id": "holdout-155",
+      "family": 1,
+      "index": 154,
+      "scenario": "outside",
+      "seed": 1810317544
+    },
+    {
+      "id": "holdout-156",
+      "family": 1,
+      "index": 155,
+      "scenario": "invalid-curvature",
+      "seed": 2913832789
+    },
+    {
+      "id": "holdout-157",
+      "family": 1,
+      "index": 156,
+      "scenario": "opening",
+      "seed": 4017348034
+    },
+    {
+      "id": "holdout-158",
+      "family": 1,
+      "index": 157,
+      "scenario": "closing",
+      "seed": 825895983
+    },
+    {
+      "id": "holdout-159",
+      "family": 1,
+      "index": 158,
+      "scenario": "tangent",
+      "seed": 1929411228
+    },
+    {
+      "id": "holdout-160",
+      "family": 1,
+      "index": 159,
+      "scenario": "near-tangent",
+      "seed": 3032926473
+    },
+    {
+      "id": "holdout-161",
+      "family": 1,
+      "index": 160,
+      "scenario": "penetration",
+      "seed": 4136441718
+    },
+    {
+      "id": "holdout-162",
+      "family": 1,
+      "index": 161,
+      "scenario": "linear",
+      "seed": 944989667
+    },
+    {
+      "id": "holdout-163",
+      "family": 1,
+      "index": 162,
+      "scenario": "cubic",
+      "seed": 2048504912
+    },
+    {
+      "id": "holdout-164",
+      "family": 1,
+      "index": 163,
+      "scenario": "endpoint-touch",
+      "seed": 3152020157
+    },
+    {
+      "id": "holdout-165",
+      "family": 1,
+      "index": 164,
+      "scenario": "endpoint-near",
+      "seed": 4255535402
+    },
+    {
+      "id": "holdout-166",
+      "family": 1,
+      "index": 165,
+      "scenario": "cross-plane",
+      "seed": 1064083351
+    },
+    {
+      "id": "holdout-167",
+      "family": 1,
+      "index": 166,
+      "scenario": "unsupported",
+      "seed": 2167598596
+    },
+    {
+      "id": "holdout-168",
+      "family": 1,
+      "index": 167,
+      "scenario": "outside",
+      "seed": 3271113841
+    },
+    {
+      "id": "holdout-169",
+      "family": 1,
+      "index": 168,
+      "scenario": "invalid-curvature",
+      "seed": 79661790
+    },
+    {
+      "id": "holdout-170",
+      "family": 1,
+      "index": 169,
+      "scenario": "opening",
+      "seed": 1183177035
+    },
+    {
+      "id": "holdout-171",
+      "family": 1,
+      "index": 170,
+      "scenario": "closing",
+      "seed": 2286692280
+    },
+    {
+      "id": "holdout-172",
+      "family": 1,
+      "index": 171,
+      "scenario": "tangent",
+      "seed": 3390207525
+    },
+    {
+      "id": "holdout-173",
+      "family": 1,
+      "index": 172,
+      "scenario": "near-tangent",
+      "seed": 198755474
+    },
+    {
+      "id": "holdout-174",
+      "family": 1,
+      "index": 173,
+      "scenario": "penetration",
+      "seed": 1302270719
+    },
+    {
+      "id": "holdout-175",
+      "family": 1,
+      "index": 174,
+      "scenario": "linear",
+      "seed": 2405785964
+    },
+    {
+      "id": "holdout-176",
+      "family": 1,
+      "index": 175,
+      "scenario": "cubic",
+      "seed": 3509301209
+    },
+    {
+      "id": "holdout-177",
+      "family": 1,
+      "index": 176,
+      "scenario": "endpoint-touch",
+      "seed": 317849158
+    },
+    {
+      "id": "holdout-178",
+      "family": 1,
+      "index": 177,
+      "scenario": "endpoint-near",
+      "seed": 1421364403
+    },
+    {
+      "id": "holdout-179",
+      "family": 1,
+      "index": 178,
+      "scenario": "cross-plane",
+      "seed": 2524879648
+    },
+    {
+      "id": "holdout-180",
+      "family": 1,
+      "index": 179,
+      "scenario": "unsupported",
+      "seed": 3628394893
+    },
+    {
+      "id": "holdout-181",
+      "family": 1,
+      "index": 180,
+      "scenario": "outside",
+      "seed": 436942842
+    },
+    {
+      "id": "holdout-182",
+      "family": 1,
+      "index": 181,
+      "scenario": "invalid-curvature",
+      "seed": 1540458087
+    },
+    {
+      "id": "holdout-183",
+      "family": 1,
+      "index": 182,
+      "scenario": "opening",
+      "seed": 2643973332
+    },
+    {
+      "id": "holdout-184",
+      "family": 1,
+      "index": 183,
+      "scenario": "closing",
+      "seed": 3747488577
+    },
+    {
+      "id": "holdout-185",
+      "family": 1,
+      "index": 184,
+      "scenario": "tangent",
+      "seed": 556036526
+    },
+    {
+      "id": "holdout-186",
+      "family": 1,
+      "index": 185,
+      "scenario": "near-tangent",
+      "seed": 1659551771
+    },
+    {
+      "id": "holdout-187",
+      "family": 1,
+      "index": 186,
+      "scenario": "penetration",
+      "seed": 2763067016
+    },
+    {
+      "id": "holdout-188",
+      "family": 1,
+      "index": 187,
+      "scenario": "linear",
+      "seed": 3866582261
+    },
+    {
+      "id": "holdout-189",
+      "family": 1,
+      "index": 188,
+      "scenario": "cubic",
+      "seed": 675130210
+    },
+    {
+      "id": "holdout-190",
+      "family": 1,
+      "index": 189,
+      "scenario": "endpoint-touch",
+      "seed": 1778645455
+    },
+    {
+      "id": "holdout-191",
+      "family": 1,
+      "index": 190,
+      "scenario": "endpoint-near",
+      "seed": 2882160700
+    },
+    {
+      "id": "holdout-192",
+      "family": 1,
+      "index": 191,
+      "scenario": "cross-plane",
+      "seed": 3985675945
+    },
+    {
+      "id": "holdout-193",
+      "family": 1,
+      "index": 192,
+      "scenario": "unsupported",
+      "seed": 794223894
+    },
+    {
+      "id": "holdout-194",
+      "family": 1,
+      "index": 193,
+      "scenario": "outside",
+      "seed": 1897739139
+    },
+    {
+      "id": "holdout-195",
+      "family": 1,
+      "index": 194,
+      "scenario": "invalid-curvature",
+      "seed": 3001254384
+    },
+    {
+      "id": "holdout-196",
+      "family": 1,
+      "index": 195,
+      "scenario": "opening",
+      "seed": 4104769629
+    },
+    {
+      "id": "holdout-197",
+      "family": 1,
+      "index": 196,
+      "scenario": "closing",
+      "seed": 913317578
+    },
+    {
+      "id": "holdout-198",
+      "family": 1,
+      "index": 197,
+      "scenario": "tangent",
+      "seed": 2016832823
+    },
+    {
+      "id": "holdout-199",
+      "family": 1,
+      "index": 198,
+      "scenario": "near-tangent",
+      "seed": 3120348068
+    },
+    {
+      "id": "holdout-200",
+      "family": 1,
+      "index": 199,
+      "scenario": "penetration",
+      "seed": 4223863313
+    },
+    {
+      "id": "holdout-201",
+      "family": 1,
+      "index": 200,
+      "scenario": "linear",
+      "seed": 1032411262
+    },
+    {
+      "id": "holdout-202",
+      "family": 1,
+      "index": 201,
+      "scenario": "cubic",
+      "seed": 2135926507
+    },
+    {
+      "id": "holdout-203",
+      "family": 1,
+      "index": 202,
+      "scenario": "endpoint-touch",
+      "seed": 3239441752
+    },
+    {
+      "id": "holdout-204",
+      "family": 1,
+      "index": 203,
+      "scenario": "endpoint-near",
+      "seed": 47989701
+    },
+    {
+      "id": "holdout-205",
+      "family": 1,
+      "index": 204,
+      "scenario": "cross-plane",
+      "seed": 1151504946
+    },
+    {
+      "id": "holdout-206",
+      "family": 1,
+      "index": 205,
+      "scenario": "unsupported",
+      "seed": 2255020191
+    },
+    {
+      "id": "holdout-207",
+      "family": 1,
+      "index": 206,
+      "scenario": "outside",
+      "seed": 3358535436
+    },
+    {
+      "id": "holdout-208",
+      "family": 1,
+      "index": 207,
+      "scenario": "invalid-curvature",
+      "seed": 167083385
+    },
+    {
+      "id": "holdout-209",
+      "family": 1,
+      "index": 208,
+      "scenario": "opening",
+      "seed": 1270598630
+    },
+    {
+      "id": "holdout-210",
+      "family": 1,
+      "index": 209,
+      "scenario": "closing",
+      "seed": 2374113875
+    },
+    {
+      "id": "holdout-211",
+      "family": 1,
+      "index": 210,
+      "scenario": "tangent",
+      "seed": 3477629120
+    },
+    {
+      "id": "holdout-212",
+      "family": 1,
+      "index": 211,
+      "scenario": "near-tangent",
+      "seed": 286177069
+    },
+    {
+      "id": "holdout-213",
+      "family": 1,
+      "index": 212,
+      "scenario": "penetration",
+      "seed": 1389692314
+    },
+    {
+      "id": "holdout-214",
+      "family": 1,
+      "index": 213,
+      "scenario": "linear",
+      "seed": 2493207559
+    },
+    {
+      "id": "holdout-215",
+      "family": 1,
+      "index": 214,
+      "scenario": "cubic",
+      "seed": 3596722804
+    },
+    {
+      "id": "holdout-216",
+      "family": 1,
+      "index": 215,
+      "scenario": "endpoint-touch",
+      "seed": 405270753
+    },
+    {
+      "id": "holdout-217",
+      "family": 1,
+      "index": 216,
+      "scenario": "endpoint-near",
+      "seed": 1508785998
+    },
+    {
+      "id": "holdout-218",
+      "family": 1,
+      "index": 217,
+      "scenario": "cross-plane",
+      "seed": 2612301243
+    },
+    {
+      "id": "holdout-219",
+      "family": 1,
+      "index": 218,
+      "scenario": "unsupported",
+      "seed": 3715816488
+    },
+    {
+      "id": "holdout-220",
+      "family": 1,
+      "index": 219,
+      "scenario": "outside",
+      "seed": 524364437
+    },
+    {
+      "id": "holdout-221",
+      "family": 1,
+      "index": 220,
+      "scenario": "invalid-curvature",
+      "seed": 1627879682
+    },
+    {
+      "id": "holdout-222",
+      "family": 1,
+      "index": 221,
+      "scenario": "opening",
+      "seed": 2731394927
+    },
+    {
+      "id": "holdout-223",
+      "family": 1,
+      "index": 222,
+      "scenario": "closing",
+      "seed": 3834910172
+    },
+    {
+      "id": "holdout-224",
+      "family": 1,
+      "index": 223,
+      "scenario": "tangent",
+      "seed": 643458121
+    },
+    {
+      "id": "holdout-225",
+      "family": 1,
+      "index": 224,
+      "scenario": "near-tangent",
+      "seed": 1746973366
+    },
+    {
+      "id": "holdout-226",
+      "family": 1,
+      "index": 225,
+      "scenario": "penetration",
+      "seed": 2850488611
+    },
+    {
+      "id": "holdout-227",
+      "family": 1,
+      "index": 226,
+      "scenario": "linear",
+      "seed": 3954003856
+    },
+    {
+      "id": "holdout-228",
+      "family": 1,
+      "index": 227,
+      "scenario": "cubic",
+      "seed": 762551805
+    },
+    {
+      "id": "holdout-229",
+      "family": 1,
+      "index": 228,
+      "scenario": "endpoint-touch",
+      "seed": 1866067050
+    },
+    {
+      "id": "holdout-230",
+      "family": 1,
+      "index": 229,
+      "scenario": "endpoint-near",
+      "seed": 2969582295
+    },
+    {
+      "id": "holdout-231",
+      "family": 1,
+      "index": 230,
+      "scenario": "cross-plane",
+      "seed": 4073097540
+    },
+    {
+      "id": "holdout-232",
+      "family": 1,
+      "index": 231,
+      "scenario": "unsupported",
+      "seed": 881645489
+    },
+    {
+      "id": "holdout-233",
+      "family": 1,
+      "index": 232,
+      "scenario": "outside",
+      "seed": 1985160734
+    },
+    {
+      "id": "holdout-234",
+      "family": 1,
+      "index": 233,
+      "scenario": "invalid-curvature",
+      "seed": 3088675979
+    },
+    {
+      "id": "holdout-235",
+      "family": 1,
+      "index": 234,
+      "scenario": "opening",
+      "seed": 4192191224
+    },
+    {
+      "id": "holdout-236",
+      "family": 1,
+      "index": 235,
+      "scenario": "closing",
+      "seed": 1000739173
+    },
+    {
+      "id": "holdout-237",
+      "family": 1,
+      "index": 236,
+      "scenario": "tangent",
+      "seed": 2104254418
+    },
+    {
+      "id": "holdout-238",
+      "family": 1,
+      "index": 237,
+      "scenario": "near-tangent",
+      "seed": 3207769663
+    },
+    {
+      "id": "holdout-239",
+      "family": 1,
+      "index": 238,
+      "scenario": "penetration",
+      "seed": 16317612
+    },
+    {
+      "id": "holdout-240",
+      "family": 1,
+      "index": 239,
+      "scenario": "linear",
+      "seed": 1119832857
+    },
+    {
+      "id": "holdout-241",
+      "family": 1,
+      "index": 240,
+      "scenario": "cubic",
+      "seed": 2223348102
+    },
+    {
+      "id": "holdout-242",
+      "family": 1,
+      "index": 241,
+      "scenario": "endpoint-touch",
+      "seed": 3326863347
+    },
+    {
+      "id": "holdout-243",
+      "family": 1,
+      "index": 242,
+      "scenario": "endpoint-near",
+      "seed": 135411296
+    },
+    {
+      "id": "holdout-244",
+      "family": 1,
+      "index": 243,
+      "scenario": "cross-plane",
+      "seed": 1238926541
+    },
+    {
+      "id": "holdout-245",
+      "family": 1,
+      "index": 244,
+      "scenario": "unsupported",
+      "seed": 2342441786
+    },
+    {
+      "id": "holdout-246",
+      "family": 1,
+      "index": 245,
+      "scenario": "outside",
+      "seed": 3445957031
+    },
+    {
+      "id": "holdout-247",
+      "family": 1,
+      "index": 246,
+      "scenario": "invalid-curvature",
+      "seed": 254504980
+    },
+    {
+      "id": "holdout-248",
+      "family": 1,
+      "index": 247,
+      "scenario": "opening",
+      "seed": 1358020225
+    },
+    {
+      "id": "holdout-249",
+      "family": 1,
+      "index": 248,
+      "scenario": "closing",
+      "seed": 2461535470
+    },
+    {
+      "id": "holdout-250",
+      "family": 1,
+      "index": 249,
+      "scenario": "tangent",
+      "seed": 3565050715
+    },
+    {
+      "id": "holdout-251",
+      "family": 1,
+      "index": 250,
+      "scenario": "near-tangent",
+      "seed": 373598664
+    },
+    {
+      "id": "holdout-252",
+      "family": 1,
+      "index": 251,
+      "scenario": "penetration",
+      "seed": 1477113909
+    },
+    {
+      "id": "holdout-253",
+      "family": 1,
+      "index": 252,
+      "scenario": "linear",
+      "seed": 2580629154
+    },
+    {
+      "id": "holdout-254",
+      "family": 1,
+      "index": 253,
+      "scenario": "cubic",
+      "seed": 3684144399
+    },
+    {
+      "id": "holdout-255",
+      "family": 1,
+      "index": 254,
+      "scenario": "endpoint-touch",
+      "seed": 492692348
+    },
+    {
+      "id": "holdout-256",
+      "family": 1,
+      "index": 255,
+      "scenario": "endpoint-near",
+      "seed": 1596207593
+    },
+    {
+      "id": "holdout-257",
+      "family": 1,
+      "index": 256,
+      "scenario": "cross-plane",
+      "seed": 2699722838
+    },
+    {
+      "id": "holdout-258",
+      "family": 1,
+      "index": 257,
+      "scenario": "unsupported",
+      "seed": 3803238083
+    },
+    {
+      "id": "holdout-259",
+      "family": 1,
+      "index": 258,
+      "scenario": "outside",
+      "seed": 611786032
+    },
+    {
+      "id": "holdout-260",
+      "family": 1,
+      "index": 259,
+      "scenario": "invalid-curvature",
+      "seed": 1715301277
+    },
+    {
+      "id": "holdout-261",
+      "family": 1,
+      "index": 260,
+      "scenario": "opening",
+      "seed": 2818816522
+    },
+    {
+      "id": "holdout-262",
+      "family": 1,
+      "index": 261,
+      "scenario": "closing",
+      "seed": 3922331767
+    },
+    {
+      "id": "holdout-263",
+      "family": 1,
+      "index": 262,
+      "scenario": "tangent",
+      "seed": 730879716
+    },
+    {
+      "id": "holdout-264",
+      "family": 1,
+      "index": 263,
+      "scenario": "near-tangent",
+      "seed": 1834394961
+    },
+    {
+      "id": "holdout-265",
+      "family": 1,
+      "index": 264,
+      "scenario": "penetration",
+      "seed": 2937910206
+    },
+    {
+      "id": "holdout-266",
+      "family": 1,
+      "index": 265,
+      "scenario": "linear",
+      "seed": 4041425451
+    },
+    {
+      "id": "holdout-267",
+      "family": 1,
+      "index": 266,
+      "scenario": "cubic",
+      "seed": 849973400
+    },
+    {
+      "id": "holdout-268",
+      "family": 1,
+      "index": 267,
+      "scenario": "endpoint-touch",
+      "seed": 1953488645
+    },
+    {
+      "id": "holdout-269",
+      "family": 1,
+      "index": 268,
+      "scenario": "endpoint-near",
+      "seed": 3057003890
+    },
+    {
+      "id": "holdout-270",
+      "family": 1,
+      "index": 269,
+      "scenario": "cross-plane",
+      "seed": 4160519135
+    },
+    {
+      "id": "holdout-271",
+      "family": 1,
+      "index": 270,
+      "scenario": "unsupported",
+      "seed": 969067084
+    },
+    {
+      "id": "holdout-272",
+      "family": 1,
+      "index": 271,
+      "scenario": "outside",
+      "seed": 2072582329
+    },
+    {
+      "id": "holdout-273",
+      "family": 1,
+      "index": 272,
+      "scenario": "invalid-curvature",
+      "seed": 3176097574
+    },
+    {
+      "id": "holdout-274",
+      "family": 1,
+      "index": 273,
+      "scenario": "opening",
+      "seed": 4279612819
+    },
+    {
+      "id": "holdout-275",
+      "family": 1,
+      "index": 274,
+      "scenario": "closing",
+      "seed": 1088160768
+    },
+    {
+      "id": "holdout-276",
+      "family": 1,
+      "index": 275,
+      "scenario": "tangent",
+      "seed": 2191676013
+    },
+    {
+      "id": "holdout-277",
+      "family": 1,
+      "index": 276,
+      "scenario": "near-tangent",
+      "seed": 3295191258
+    },
+    {
+      "id": "holdout-278",
+      "family": 1,
+      "index": 277,
+      "scenario": "penetration",
+      "seed": 103739207
+    },
+    {
+      "id": "holdout-279",
+      "family": 1,
+      "index": 278,
+      "scenario": "linear",
+      "seed": 1207254452
+    },
+    {
+      "id": "holdout-280",
+      "family": 1,
+      "index": 279,
+      "scenario": "cubic",
+      "seed": 2310769697
+    },
+    {
+      "id": "holdout-281",
+      "family": 1,
+      "index": 280,
+      "scenario": "endpoint-touch",
+      "seed": 3414284942
+    },
+    {
+      "id": "holdout-282",
+      "family": 1,
+      "index": 281,
+      "scenario": "endpoint-near",
+      "seed": 222832891
+    },
+    {
+      "id": "holdout-283",
+      "family": 1,
+      "index": 282,
+      "scenario": "cross-plane",
+      "seed": 1326348136
+    },
+    {
+      "id": "holdout-284",
+      "family": 1,
+      "index": 283,
+      "scenario": "unsupported",
+      "seed": 2429863381
+    },
+    {
+      "id": "holdout-285",
+      "family": 1,
+      "index": 284,
+      "scenario": "outside",
+      "seed": 3533378626
+    },
+    {
+      "id": "holdout-286",
+      "family": 1,
+      "index": 285,
+      "scenario": "invalid-curvature",
+      "seed": 341926575
+    },
+    {
+      "id": "holdout-287",
+      "family": 1,
+      "index": 286,
+      "scenario": "opening",
+      "seed": 1445441820
+    },
+    {
+      "id": "holdout-288",
+      "family": 1,
+      "index": 287,
+      "scenario": "closing",
+      "seed": 2548957065
+    },
+    {
+      "id": "holdout-289",
+      "family": 1,
+      "index": 288,
+      "scenario": "tangent",
+      "seed": 3652472310
+    },
+    {
+      "id": "holdout-290",
+      "family": 1,
+      "index": 289,
+      "scenario": "near-tangent",
+      "seed": 461020259
+    },
+    {
+      "id": "holdout-291",
+      "family": 1,
+      "index": 290,
+      "scenario": "penetration",
+      "seed": 1564535504
+    },
+    {
+      "id": "holdout-292",
+      "family": 1,
+      "index": 291,
+      "scenario": "linear",
+      "seed": 2668050749
+    },
+    {
+      "id": "holdout-293",
+      "family": 1,
+      "index": 292,
+      "scenario": "cubic",
+      "seed": 3771565994
+    },
+    {
+      "id": "holdout-294",
+      "family": 1,
+      "index": 293,
+      "scenario": "endpoint-touch",
+      "seed": 580113943
+    },
+    {
+      "id": "holdout-295",
+      "family": 1,
+      "index": 294,
+      "scenario": "endpoint-near",
+      "seed": 1683629188
+    },
+    {
+      "id": "holdout-296",
+      "family": 1,
+      "index": 295,
+      "scenario": "cross-plane",
+      "seed": 2787144433
+    },
+    {
+      "id": "holdout-297",
+      "family": 1,
+      "index": 296,
+      "scenario": "unsupported",
+      "seed": 3890659678
+    },
+    {
+      "id": "holdout-298",
+      "family": 1,
+      "index": 297,
+      "scenario": "outside",
+      "seed": 699207627
+    },
+    {
+      "id": "holdout-299",
+      "family": 1,
+      "index": 298,
+      "scenario": "invalid-curvature",
+      "seed": 1802722872
+    },
+    {
+      "id": "holdout-300",
+      "family": 1,
+      "index": 299,
+      "scenario": "opening",
+      "seed": 2906238117
+    },
+    {
+      "id": "holdout-301",
+      "family": 1,
+      "index": 300,
+      "scenario": "closing",
+      "seed": 4009753362
+    },
+    {
+      "id": "holdout-302",
+      "family": 1,
+      "index": 301,
+      "scenario": "tangent",
+      "seed": 818301311
+    },
+    {
+      "id": "holdout-303",
+      "family": 1,
+      "index": 302,
+      "scenario": "near-tangent",
+      "seed": 1921816556
+    },
+    {
+      "id": "holdout-304",
+      "family": 1,
+      "index": 303,
+      "scenario": "penetration",
+      "seed": 3025331801
+    },
+    {
+      "id": "holdout-305",
+      "family": 1,
+      "index": 304,
+      "scenario": "linear",
+      "seed": 4128847046
+    },
+    {
+      "id": "holdout-306",
+      "family": 1,
+      "index": 305,
+      "scenario": "cubic",
+      "seed": 937394995
+    },
+    {
+      "id": "holdout-307",
+      "family": 1,
+      "index": 306,
+      "scenario": "endpoint-touch",
+      "seed": 2040910240
+    },
+    {
+      "id": "holdout-308",
+      "family": 1,
+      "index": 307,
+      "scenario": "endpoint-near",
+      "seed": 3144425485
+    },
+    {
+      "id": "holdout-309",
+      "family": 1,
+      "index": 308,
+      "scenario": "cross-plane",
+      "seed": 4247940730
+    },
+    {
+      "id": "holdout-310",
+      "family": 1,
+      "index": 309,
+      "scenario": "unsupported",
+      "seed": 1056488679
+    },
+    {
+      "id": "holdout-311",
+      "family": 1,
+      "index": 310,
+      "scenario": "outside",
+      "seed": 2160003924
+    },
+    {
+      "id": "holdout-312",
+      "family": 1,
+      "index": 311,
+      "scenario": "invalid-curvature",
+      "seed": 3263519169
+    },
+    {
+      "id": "holdout-313",
+      "family": 1,
+      "index": 312,
+      "scenario": "opening",
+      "seed": 72067118
+    },
+    {
+      "id": "holdout-314",
+      "family": 1,
+      "index": 313,
+      "scenario": "closing",
+      "seed": 1175582363
+    },
+    {
+      "id": "holdout-315",
+      "family": 1,
+      "index": 314,
+      "scenario": "tangent",
+      "seed": 2279097608
+    },
+    {
+      "id": "holdout-316",
+      "family": 1,
+      "index": 315,
+      "scenario": "near-tangent",
+      "seed": 3382612853
+    },
+    {
+      "id": "holdout-317",
+      "family": 1,
+      "index": 316,
+      "scenario": "penetration",
+      "seed": 191160802
+    },
+    {
+      "id": "holdout-318",
+      "family": 1,
+      "index": 317,
+      "scenario": "linear",
+      "seed": 1294676047
+    },
+    {
+      "id": "holdout-319",
+      "family": 1,
+      "index": 318,
+      "scenario": "cubic",
+      "seed": 2398191292
+    },
+    {
+      "id": "holdout-320",
+      "family": 1,
+      "index": 319,
+      "scenario": "endpoint-touch",
+      "seed": 3501706537
+    },
+    {
+      "id": "holdout-321",
+      "family": 1,
+      "index": 320,
+      "scenario": "endpoint-near",
+      "seed": 310254486
+    },
+    {
+      "id": "holdout-322",
+      "family": 1,
+      "index": 321,
+      "scenario": "cross-plane",
+      "seed": 1413769731
+    },
+    {
+      "id": "holdout-323",
+      "family": 1,
+      "index": 322,
+      "scenario": "unsupported",
+      "seed": 2517284976
+    },
+    {
+      "id": "holdout-324",
+      "family": 1,
+      "index": 323,
+      "scenario": "outside",
+      "seed": 3620800221
+    },
+    {
+      "id": "holdout-325",
+      "family": 1,
+      "index": 324,
+      "scenario": "invalid-curvature",
+      "seed": 429348170
+    },
+    {
+      "id": "holdout-326",
+      "family": 1,
+      "index": 325,
+      "scenario": "opening",
+      "seed": 1532863415
+    },
+    {
+      "id": "holdout-327",
+      "family": 1,
+      "index": 326,
+      "scenario": "closing",
+      "seed": 2636378660
+    },
+    {
+      "id": "holdout-328",
+      "family": 1,
+      "index": 327,
+      "scenario": "tangent",
+      "seed": 3739893905
+    },
+    {
+      "id": "holdout-329",
+      "family": 1,
+      "index": 328,
+      "scenario": "near-tangent",
+      "seed": 548441854
+    },
+    {
+      "id": "holdout-330",
+      "family": 1,
+      "index": 329,
+      "scenario": "penetration",
+      "seed": 1651957099
+    },
+    {
+      "id": "holdout-331",
+      "family": 1,
+      "index": 330,
+      "scenario": "linear",
+      "seed": 2755472344
+    },
+    {
+      "id": "holdout-332",
+      "family": 1,
+      "index": 331,
+      "scenario": "cubic",
+      "seed": 3858987589
+    },
+    {
+      "id": "holdout-333",
+      "family": 1,
+      "index": 332,
+      "scenario": "endpoint-touch",
+      "seed": 667535538
+    },
+    {
+      "id": "holdout-334",
+      "family": 1,
+      "index": 333,
+      "scenario": "endpoint-near",
+      "seed": 1771050783
+    },
+    {
+      "id": "holdout-335",
+      "family": 1,
+      "index": 334,
+      "scenario": "cross-plane",
+      "seed": 2874566028
+    },
+    {
+      "id": "holdout-336",
+      "family": 1,
+      "index": 335,
+      "scenario": "unsupported",
+      "seed": 3978081273
+    },
+    {
+      "id": "holdout-337",
+      "family": 1,
+      "index": 336,
+      "scenario": "outside",
+      "seed": 786629222
+    },
+    {
+      "id": "holdout-338",
+      "family": 1,
+      "index": 337,
+      "scenario": "invalid-curvature",
+      "seed": 1890144467
+    },
+    {
+      "id": "holdout-339",
+      "family": 1,
+      "index": 338,
+      "scenario": "opening",
+      "seed": 2993659712
+    },
+    {
+      "id": "holdout-340",
+      "family": 1,
+      "index": 339,
+      "scenario": "closing",
+      "seed": 4097174957
+    },
+    {
+      "id": "holdout-341",
+      "family": 1,
+      "index": 340,
+      "scenario": "tangent",
+      "seed": 905722906
+    },
+    {
+      "id": "holdout-342",
+      "family": 1,
+      "index": 341,
+      "scenario": "near-tangent",
+      "seed": 2009238151
+    },
+    {
+      "id": "holdout-343",
+      "family": 1,
+      "index": 342,
+      "scenario": "penetration",
+      "seed": 3112753396
+    },
+    {
+      "id": "holdout-344",
+      "family": 1,
+      "index": 343,
+      "scenario": "linear",
+      "seed": 4216268641
+    },
+    {
+      "id": "holdout-345",
+      "family": 1,
+      "index": 344,
+      "scenario": "cubic",
+      "seed": 1024816590
+    },
+    {
+      "id": "holdout-346",
+      "family": 1,
+      "index": 345,
+      "scenario": "endpoint-touch",
+      "seed": 2128331835
+    },
+    {
+      "id": "holdout-347",
+      "family": 1,
+      "index": 346,
+      "scenario": "endpoint-near",
+      "seed": 3231847080
+    },
+    {
+      "id": "holdout-348",
+      "family": 1,
+      "index": 347,
+      "scenario": "cross-plane",
+      "seed": 40395029
+    },
+    {
+      "id": "holdout-349",
+      "family": 1,
+      "index": 348,
+      "scenario": "unsupported",
+      "seed": 1143910274
+    },
+    {
+      "id": "holdout-350",
+      "family": 1,
+      "index": 349,
+      "scenario": "outside",
+      "seed": 2247425519
+    },
+    {
+      "id": "holdout-351",
+      "family": 1,
+      "index": 350,
+      "scenario": "invalid-curvature",
+      "seed": 3350940764
+    },
+    {
+      "id": "holdout-352",
+      "family": 1,
+      "index": 351,
+      "scenario": "opening",
+      "seed": 159488713
+    },
+    {
+      "id": "holdout-353",
+      "family": 1,
+      "index": 352,
+      "scenario": "closing",
+      "seed": 1263003958
+    },
+    {
+      "id": "holdout-354",
+      "family": 1,
+      "index": 353,
+      "scenario": "tangent",
+      "seed": 2366519203
+    },
+    {
+      "id": "holdout-355",
+      "family": 1,
+      "index": 354,
+      "scenario": "near-tangent",
+      "seed": 3470034448
+    },
+    {
+      "id": "holdout-356",
+      "family": 1,
+      "index": 355,
+      "scenario": "penetration",
+      "seed": 278582397
+    },
+    {
+      "id": "holdout-357",
+      "family": 1,
+      "index": 356,
+      "scenario": "linear",
+      "seed": 1382097642
+    },
+    {
+      "id": "holdout-358",
+      "family": 1,
+      "index": 357,
+      "scenario": "cubic",
+      "seed": 2485612887
+    },
+    {
+      "id": "holdout-359",
+      "family": 1,
+      "index": 358,
+      "scenario": "endpoint-touch",
+      "seed": 3589128132
+    },
+    {
+      "id": "holdout-360",
+      "family": 1,
+      "index": 359,
+      "scenario": "endpoint-near",
+      "seed": 397676081
+    },
+    {
+      "id": "holdout-361",
+      "family": 1,
+      "index": 360,
+      "scenario": "cross-plane",
+      "seed": 1501191326
+    },
+    {
+      "id": "holdout-362",
+      "family": 1,
+      "index": 361,
+      "scenario": "unsupported",
+      "seed": 2604706571
+    },
+    {
+      "id": "holdout-363",
+      "family": 1,
+      "index": 362,
+      "scenario": "outside",
+      "seed": 3708221816
+    },
+    {
+      "id": "holdout-364",
+      "family": 1,
+      "index": 363,
+      "scenario": "invalid-curvature",
+      "seed": 516769765
+    },
+    {
+      "id": "holdout-365",
+      "family": 1,
+      "index": 364,
+      "scenario": "opening",
+      "seed": 1620285010
+    },
+    {
+      "id": "holdout-366",
+      "family": 1,
+      "index": 365,
+      "scenario": "closing",
+      "seed": 2723800255
+    },
+    {
+      "id": "holdout-367",
+      "family": 1,
+      "index": 366,
+      "scenario": "tangent",
+      "seed": 3827315500
+    },
+    {
+      "id": "holdout-368",
+      "family": 1,
+      "index": 367,
+      "scenario": "near-tangent",
+      "seed": 635863449
+    },
+    {
+      "id": "holdout-369",
+      "family": 1,
+      "index": 368,
+      "scenario": "penetration",
+      "seed": 1739378694
+    },
+    {
+      "id": "holdout-370",
+      "family": 1,
+      "index": 369,
+      "scenario": "linear",
+      "seed": 2842893939
+    },
+    {
+      "id": "holdout-371",
+      "family": 1,
+      "index": 370,
+      "scenario": "cubic",
+      "seed": 3946409184
+    },
+    {
+      "id": "holdout-372",
+      "family": 1,
+      "index": 371,
+      "scenario": "endpoint-touch",
+      "seed": 754957133
+    },
+    {
+      "id": "holdout-373",
+      "family": 1,
+      "index": 372,
+      "scenario": "endpoint-near",
+      "seed": 1858472378
+    },
+    {
+      "id": "holdout-374",
+      "family": 1,
+      "index": 373,
+      "scenario": "cross-plane",
+      "seed": 2961987623
+    },
+    {
+      "id": "holdout-375",
+      "family": 1,
+      "index": 374,
+      "scenario": "unsupported",
+      "seed": 4065502868
+    },
+    {
+      "id": "holdout-376",
+      "family": 1,
+      "index": 375,
+      "scenario": "outside",
+      "seed": 874050817
+    },
+    {
+      "id": "holdout-377",
+      "family": 1,
+      "index": 376,
+      "scenario": "invalid-curvature",
+      "seed": 1977566062
+    },
+    {
+      "id": "holdout-378",
+      "family": 1,
+      "index": 377,
+      "scenario": "opening",
+      "seed": 3081081307
+    },
+    {
+      "id": "holdout-379",
+      "family": 1,
+      "index": 378,
+      "scenario": "closing",
+      "seed": 4184596552
+    },
+    {
+      "id": "holdout-380",
+      "family": 1,
+      "index": 379,
+      "scenario": "tangent",
+      "seed": 993144501
+    },
+    {
+      "id": "holdout-381",
+      "family": 1,
+      "index": 380,
+      "scenario": "near-tangent",
+      "seed": 2096659746
+    },
+    {
+      "id": "holdout-382",
+      "family": 1,
+      "index": 381,
+      "scenario": "penetration",
+      "seed": 3200174991
+    },
+    {
+      "id": "holdout-383",
+      "family": 1,
+      "index": 382,
+      "scenario": "linear",
+      "seed": 8722940
+    },
+    {
+      "id": "holdout-384",
+      "family": 1,
+      "index": 383,
+      "scenario": "cubic",
+      "seed": 1112238185
+    },
+    {
+      "id": "holdout-385",
+      "family": 1,
+      "index": 384,
+      "scenario": "endpoint-touch",
+      "seed": 2215753430
+    },
+    {
+      "id": "holdout-386",
+      "family": 1,
+      "index": 385,
+      "scenario": "endpoint-near",
+      "seed": 3319268675
+    },
+    {
+      "id": "holdout-387",
+      "family": 1,
+      "index": 386,
+      "scenario": "cross-plane",
+      "seed": 127816624
+    },
+    {
+      "id": "holdout-388",
+      "family": 1,
+      "index": 387,
+      "scenario": "unsupported",
+      "seed": 1231331869
+    },
+    {
+      "id": "holdout-389",
+      "family": 1,
+      "index": 388,
+      "scenario": "outside",
+      "seed": 2334847114
+    },
+    {
+      "id": "holdout-390",
+      "family": 1,
+      "index": 389,
+      "scenario": "invalid-curvature",
+      "seed": 3438362359
+    }
+  ],
+  "candidates": [
+    {
+      "mode": 1
+    }
+  ],
+  "batchSize": 1,
+  "minImprovement": 0.01,
+  "maxHoldoutRegression": 0
+}
