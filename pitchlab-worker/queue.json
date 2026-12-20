@@ -44100,5 +44100,650 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-affine-capture-clip-box",
+      "adapter": "adapters/capture-clip-box.cjs",
+      "evidence": "Public synthetic planar weighted support pressure polygons and actual-sample affine COM/capture halfplanes with positive N/z/m and finite dt, conservative worst bounding-box corner all-pass bypass only. Recompute from rounded vertices after retained clips; exact same weighted polygon/force/CoP/share/state or reject candidate, independently verify every skipped vertex and physical witness; separate artificial recipes vary orientation, normal load, margin, caps, velocity and clocks. Count same projection, exact clip and corner evaluations, box scans and independent timing. No private game source/data, future trajectory certificate, human feasibility or product adoption.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-1",
+          "family": 0,
+          "index": 0,
+          "seed": 1939101
+        },
+        {
+          "id": "train-2",
+          "family": 0,
+          "index": 1,
+          "seed": 2639102
+        },
+        {
+          "id": "train-3",
+          "family": 0,
+          "index": 2,
+          "seed": 3339103
+        },
+        {
+          "id": "train-4",
+          "family": 0,
+          "index": 3,
+          "seed": 4039104
+        },
+        {
+          "id": "train-5",
+          "family": 0,
+          "index": 4,
+          "seed": 4739105
+        },
+        {
+          "id": "train-6",
+          "family": 0,
+          "index": 5,
+          "seed": 5439106
+        },
+        {
+          "id": "train-7",
+          "family": 0,
+          "index": 6,
+          "seed": 6139107
+        },
+        {
+          "id": "train-8",
+          "family": 0,
+          "index": 7,
+          "seed": 6839108
+        },
+        {
+          "id": "train-9",
+          "family": 0,
+          "index": 8,
+          "seed": 7539109
+        },
+        {
+          "id": "train-10",
+          "family": 0,
+          "index": 9,
+          "seed": 8239110
+        },
+        {
+          "id": "train-11",
+          "family": 0,
+          "index": 10,
+          "seed": 8939111
+        },
+        {
+          "id": "train-12",
+          "family": 0,
+          "index": 11,
+          "seed": 9639112
+        },
+        {
+          "id": "train-13",
+          "family": 0,
+          "index": 12,
+          "seed": 10339113
+        },
+        {
+          "id": "train-14",
+          "family": 0,
+          "index": 13,
+          "seed": 11039114
+        },
+        {
+          "id": "train-15",
+          "family": 0,
+          "index": 14,
+          "seed": 11739115
+        },
+        {
+          "id": "train-16",
+          "family": 0,
+          "index": 15,
+          "seed": 12439116
+        },
+        {
+          "id": "train-17",
+          "family": 0,
+          "index": 16,
+          "seed": 13139117
+        },
+        {
+          "id": "train-18",
+          "family": 0,
+          "index": 17,
+          "seed": 13839118
+        },
+        {
+          "id": "train-19",
+          "family": 0,
+          "index": 18,
+          "seed": 14539119
+        },
+        {
+          "id": "train-20",
+          "family": 0,
+          "index": 19,
+          "seed": 15239120
+        },
+        {
+          "id": "train-21",
+          "family": 0,
+          "index": 20,
+          "seed": 15939121
+        },
+        {
+          "id": "train-22",
+          "family": 0,
+          "index": 21,
+          "seed": 16639122
+        },
+        {
+          "id": "train-23",
+          "family": 0,
+          "index": 22,
+          "seed": 17339123
+        },
+        {
+          "id": "train-24",
+          "family": 0,
+          "index": 23,
+          "seed": 18039124
+        },
+        {
+          "id": "train-25",
+          "family": 0,
+          "index": 24,
+          "seed": 18739125
+        },
+        {
+          "id": "train-26",
+          "family": 0,
+          "index": 25,
+          "seed": 19439126
+        },
+        {
+          "id": "train-27",
+          "family": 0,
+          "index": 26,
+          "seed": 20139127
+        },
+        {
+          "id": "train-28",
+          "family": 0,
+          "index": 27,
+          "seed": 20839128
+        },
+        {
+          "id": "train-29",
+          "family": 0,
+          "index": 28,
+          "seed": 21539129
+        },
+        {
+          "id": "train-30",
+          "family": 0,
+          "index": 29,
+          "seed": 22239130
+        },
+        {
+          "id": "train-31",
+          "family": 0,
+          "index": 30,
+          "seed": 22939131
+        },
+        {
+          "id": "train-32",
+          "family": 0,
+          "index": 31,
+          "seed": 23639132
+        },
+        {
+          "id": "train-33",
+          "family": 0,
+          "index": 32,
+          "seed": 24339133
+        },
+        {
+          "id": "train-34",
+          "family": 0,
+          "index": 33,
+          "seed": 25039134
+        },
+        {
+          "id": "train-35",
+          "family": 0,
+          "index": 34,
+          "seed": 25739135
+        },
+        {
+          "id": "train-36",
+          "family": 0,
+          "index": 35,
+          "seed": 26439136
+        },
+        {
+          "id": "train-37",
+          "family": 0,
+          "index": 36,
+          "seed": 27139137
+        },
+        {
+          "id": "train-38",
+          "family": 0,
+          "index": 37,
+          "seed": 27839138
+        },
+        {
+          "id": "train-39",
+          "family": 0,
+          "index": 38,
+          "seed": 28539139
+        },
+        {
+          "id": "train-40",
+          "family": 0,
+          "index": 39,
+          "seed": 29239140
+        },
+        {
+          "id": "train-41",
+          "family": 0,
+          "index": 40,
+          "seed": 29939141
+        },
+        {
+          "id": "train-42",
+          "family": 0,
+          "index": 41,
+          "seed": 30639142
+        },
+        {
+          "id": "train-43",
+          "family": 0,
+          "index": 42,
+          "seed": 31339143
+        },
+        {
+          "id": "train-44",
+          "family": 0,
+          "index": 43,
+          "seed": 32039144
+        },
+        {
+          "id": "train-45",
+          "family": 0,
+          "index": 44,
+          "seed": 32739145
+        },
+        {
+          "id": "train-46",
+          "family": 0,
+          "index": 45,
+          "seed": 33439146
+        },
+        {
+          "id": "train-47",
+          "family": 0,
+          "index": 46,
+          "seed": 34139147
+        },
+        {
+          "id": "train-48",
+          "family": 0,
+          "index": 47,
+          "seed": 34839148
+        },
+        {
+          "id": "train-49",
+          "family": 0,
+          "index": 48,
+          "seed": 35539149
+        },
+        {
+          "id": "train-50",
+          "family": 0,
+          "index": 49,
+          "seed": 36239150
+        },
+        {
+          "id": "train-51",
+          "family": 0,
+          "index": 50,
+          "seed": 36939151
+        },
+        {
+          "id": "train-52",
+          "family": 0,
+          "index": 51,
+          "seed": 37639152
+        },
+        {
+          "id": "train-53",
+          "family": 0,
+          "index": 52,
+          "seed": 38339153
+        },
+        {
+          "id": "train-54",
+          "family": 0,
+          "index": 53,
+          "seed": 39039154
+        },
+        {
+          "id": "train-55",
+          "family": 0,
+          "index": 54,
+          "seed": 39739155
+        },
+        {
+          "id": "train-56",
+          "family": 0,
+          "index": 55,
+          "seed": 40439156
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-1",
+          "family": 1,
+          "index": 130,
+          "seed": 8803157
+        },
+        {
+          "id": "holdout-2",
+          "family": 1,
+          "index": 131,
+          "seed": 10703170
+        },
+        {
+          "id": "holdout-3",
+          "family": 1,
+          "index": 132,
+          "seed": 12603183
+        },
+        {
+          "id": "holdout-4",
+          "family": 1,
+          "index": 133,
+          "seed": 14503196
+        },
+        {
+          "id": "holdout-5",
+          "family": 1,
+          "index": 134,
+          "seed": 16403209
+        },
+        {
+          "id": "holdout-6",
+          "family": 1,
+          "index": 135,
+          "seed": 18303222
+        },
+        {
+          "id": "holdout-7",
+          "family": 1,
+          "index": 136,
+          "seed": 20203235
+        },
+        {
+          "id": "holdout-8",
+          "family": 1,
+          "index": 137,
+          "seed": 22103248
+        },
+        {
+          "id": "holdout-9",
+          "family": 1,
+          "index": 138,
+          "seed": 24003261
+        },
+        {
+          "id": "holdout-10",
+          "family": 1,
+          "index": 139,
+          "seed": 25903274
+        },
+        {
+          "id": "holdout-11",
+          "family": 1,
+          "index": 140,
+          "seed": 27803287
+        },
+        {
+          "id": "holdout-12",
+          "family": 1,
+          "index": 141,
+          "seed": 29703300
+        },
+        {
+          "id": "holdout-13",
+          "family": 1,
+          "index": 142,
+          "seed": 31603313
+        },
+        {
+          "id": "holdout-14",
+          "family": 1,
+          "index": 143,
+          "seed": 33503326
+        },
+        {
+          "id": "holdout-15",
+          "family": 1,
+          "index": 144,
+          "seed": 35403339
+        },
+        {
+          "id": "holdout-16",
+          "family": 1,
+          "index": 145,
+          "seed": 37303352
+        },
+        {
+          "id": "holdout-17",
+          "family": 1,
+          "index": 146,
+          "seed": 39203365
+        },
+        {
+          "id": "holdout-18",
+          "family": 1,
+          "index": 147,
+          "seed": 41103378
+        },
+        {
+          "id": "holdout-19",
+          "family": 1,
+          "index": 148,
+          "seed": 43003391
+        },
+        {
+          "id": "holdout-20",
+          "family": 1,
+          "index": 149,
+          "seed": 44903404
+        },
+        {
+          "id": "holdout-21",
+          "family": 1,
+          "index": 150,
+          "seed": 46803417
+        },
+        {
+          "id": "holdout-22",
+          "family": 1,
+          "index": 151,
+          "seed": 48703430
+        },
+        {
+          "id": "holdout-23",
+          "family": 1,
+          "index": 152,
+          "seed": 50603443
+        },
+        {
+          "id": "holdout-24",
+          "family": 1,
+          "index": 153,
+          "seed": 52503456
+        },
+        {
+          "id": "holdout-25",
+          "family": 1,
+          "index": 154,
+          "seed": 54403469
+        },
+        {
+          "id": "holdout-26",
+          "family": 1,
+          "index": 155,
+          "seed": 56303482
+        },
+        {
+          "id": "holdout-27",
+          "family": 1,
+          "index": 156,
+          "seed": 58203495
+        },
+        {
+          "id": "holdout-28",
+          "family": 1,
+          "index": 157,
+          "seed": 60103508
+        },
+        {
+          "id": "holdout-29",
+          "family": 1,
+          "index": 158,
+          "seed": 62003521
+        },
+        {
+          "id": "holdout-30",
+          "family": 1,
+          "index": 159,
+          "seed": 63903534
+        },
+        {
+          "id": "holdout-31",
+          "family": 1,
+          "index": 160,
+          "seed": 65803547
+        },
+        {
+          "id": "holdout-32",
+          "family": 1,
+          "index": 161,
+          "seed": 67703560
+        },
+        {
+          "id": "holdout-33",
+          "family": 1,
+          "index": 162,
+          "seed": 69603573
+        },
+        {
+          "id": "holdout-34",
+          "family": 1,
+          "index": 163,
+          "seed": 71503586
+        },
+        {
+          "id": "holdout-35",
+          "family": 1,
+          "index": 164,
+          "seed": 73403599
+        },
+        {
+          "id": "holdout-36",
+          "family": 1,
+          "index": 165,
+          "seed": 75303612
+        },
+        {
+          "id": "holdout-37",
+          "family": 1,
+          "index": 166,
+          "seed": 77203625
+        },
+        {
+          "id": "holdout-38",
+          "family": 1,
+          "index": 167,
+          "seed": 79103638
+        },
+        {
+          "id": "holdout-39",
+          "family": 1,
+          "index": 168,
+          "seed": 81003651
+        },
+        {
+          "id": "holdout-40",
+          "family": 1,
+          "index": 169,
+          "seed": 82903664
+        },
+        {
+          "id": "holdout-41",
+          "family": 1,
+          "index": 170,
+          "seed": 84803677
+        },
+        {
+          "id": "holdout-42",
+          "family": 1,
+          "index": 171,
+          "seed": 86703690
+        },
+        {
+          "id": "holdout-43",
+          "family": 1,
+          "index": 172,
+          "seed": 88603703
+        },
+        {
+          "id": "holdout-44",
+          "family": 1,
+          "index": 173,
+          "seed": 90503716
+        },
+        {
+          "id": "holdout-45",
+          "family": 1,
+          "index": 174,
+          "seed": 92403729
+        },
+        {
+          "id": "holdout-46",
+          "family": 1,
+          "index": 175,
+          "seed": 94303742
+        },
+        {
+          "id": "holdout-47",
+          "family": 1,
+          "index": 176,
+          "seed": 96203755
+        },
+        {
+          "id": "holdout-48",
+          "family": 1,
+          "index": 177,
+          "seed": 98103768
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
