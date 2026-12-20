@@ -45394,9 +45394,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-dynamic-support-terminal-envelope",
       "adapter": "adapters/dynamic-support-terminal-envelope.cjs",
@@ -45609,5 +45607,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
