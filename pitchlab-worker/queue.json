@@ -15491,9 +15491,7 @@
       "batchSize": 2,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-pva-stop-duration-map",
       "adapter": "adapters/stop-duration-map.cjs",
@@ -15917,5 +15915,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
