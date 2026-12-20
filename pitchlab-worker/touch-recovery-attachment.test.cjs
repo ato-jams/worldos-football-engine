@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A=require('./adapters/touch-recovery-attachment.cjs');
+const best={bind:1,consume:1,phase:1,detach:1};
+const recipe={id:'test',seed:17,maxViews:5};
+test('valid proxy and mesh attach once before commit',()=>{const r=A.evaluate(best,recipe);assert.equal(r.loss,0);assert.equal(r.attachCount,2);assert.equal(r.phaseExact,true);});
+test('same payload is consumed before callback and cannot retry',()=>{const s=A.scenario(recipe,0);let n=0;assert.equal(A.attach(best,s,()=>n++).status,'attached');assert.equal(A.attach(best,s,()=>n++).status,'quarantined');assert.equal(n,1);});
+test('callback exception is unknown and still quarantined',()=>{const s=A.scenario(recipe,4);assert.equal(A.attach(best,s,()=>{throw Error('x');}).status,'unknown-attachment');assert.equal(A.attach(best,s,()=>{}).status,'quarantined');});
+test('live plan object replacement is rejected',()=>{const s=A.scenario(recipe,2);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');});
+test('delayed commit-phase attachment is rejected',()=>{const s=A.scenario(recipe,3);assert.equal(A.attach(best,s,()=>{}).status,'phase-rejected');});
+test('event index, leg and impulse mismatches fail closed',()=>{for(const mutate of [s=>s.result.eventIndex++,s=>s.result.leg=s.result.leg==='L'?'R':'L',s=>s.result.impulse[0]+=.02]){const s=A.scenario(recipe,0);mutate(s);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');}});
+test('published record is detached and deeply frozen',()=>{const s=A.scenario(recipe,0),r=A.attach(best,s,()=>{}),snap=JSON.stringify(r);s.event.J[0]+=1;s.plan.token='late';assert.equal(JSON.stringify(r),snap);assert.ok(Object.isFrozen(r)&&Object.isFrozen(r.impulse)&&Object.isFrozen(r.phase));});
+test('missing budget returns unknown-budget before work',()=>{const r=A.evaluate(best,{...recipe,maxViews:4});assert.equal(r.reason,'unknown-budget');assert.equal(r.views,0);assert.equal(r.callbackCount,0);});
+test('full contract improves both artificial splits',()=>{const base={bind:0,consume:0,phase:0,detach:0};for(const seed of [17,29,41,53])assert.ok(A.evaluate(best,{id:'r'+seed,seed,maxViews:5}).loss<A.evaluate(base,{id:'r'+seed,seed,maxViews:5}).loss);});
+test('all profiles are deterministic and input immutable',()=>{for(const p of [{bind:1,consume:0,phase:0,detach:0},{bind:1,consume:1,phase:0,detach:0},{bind:1,consume:1,phase:1,detach:0},best,{bind:1,consume:0,phase:1,detach:1}]){const a=A.evaluate(p,recipe),b=A.evaluate(p,recipe);assert.deepEqual(a,b);assert.equal(a.ok,true);}});
