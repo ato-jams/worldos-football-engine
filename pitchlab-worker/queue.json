@@ -12025,5 +12025,515 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-hard-wrench-control-hierarchy",
+      "adapter": "adapters/hard-wrench-hierarchy.cjs",
+      "evidence": "Public artificial fixed coplanar supporting polygons or degenerate point/segment patches, separate physical slew and per-foot normal caps from prescribed load deadline and optional stability pressure halfplanes. Zero horizontal moment, common isotropic Coulomb friction, aggregate actuator disk, independent pressure witness and requested-positive-N versus lower-positive-N or all-positive-empty distinction. N=0 has zero force and undefined share/CoP. Candidate solvers reuse pressure hull and nearest feasible witnesses only with matching constraints. No body dynamics, fall/recovery, human data, private fixture or production integration claim.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "hard-wrench-train-0",
+          "seed": 152491,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-1",
+          "seed": 160410,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-2",
+          "seed": 168329,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-3",
+          "seed": 176248,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-4",
+          "seed": 184167,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-5",
+          "seed": 192086,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-6",
+          "seed": 200005,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-7",
+          "seed": 207924,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-8",
+          "seed": 215843,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-9",
+          "seed": 223762,
+          "index": 9,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-10",
+          "seed": 231681,
+          "index": 10,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-11",
+          "seed": 239600,
+          "index": 11,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-12",
+          "seed": 247519,
+          "index": 12,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-13",
+          "seed": 255438,
+          "index": 13,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-14",
+          "seed": 263357,
+          "index": 14,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-15",
+          "seed": 271276,
+          "index": 15,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-16",
+          "seed": 279195,
+          "index": 16,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-17",
+          "seed": 287114,
+          "index": 17,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-18",
+          "seed": 295033,
+          "index": 18,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-19",
+          "seed": 302952,
+          "index": 19,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-20",
+          "seed": 310871,
+          "index": 20,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-21",
+          "seed": 318790,
+          "index": 21,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-22",
+          "seed": 326709,
+          "index": 22,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-23",
+          "seed": 334628,
+          "index": 23,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-24",
+          "seed": 342547,
+          "index": 24,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-25",
+          "seed": 350466,
+          "index": 25,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-26",
+          "seed": 358385,
+          "index": 26,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-27",
+          "seed": 366304,
+          "index": 27,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-28",
+          "seed": 374223,
+          "index": 28,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-29",
+          "seed": 382142,
+          "index": 29,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-30",
+          "seed": 390061,
+          "index": 30,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-31",
+          "seed": 397980,
+          "index": 31,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-32",
+          "seed": 405899,
+          "index": 32,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-33",
+          "seed": 413818,
+          "index": 33,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-34",
+          "seed": 421737,
+          "index": 34,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-35",
+          "seed": 429656,
+          "index": 35,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-36",
+          "seed": 437575,
+          "index": 36,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-37",
+          "seed": 445494,
+          "index": 37,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-38",
+          "seed": 453413,
+          "index": 38,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-39",
+          "seed": 461332,
+          "index": 39,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-40",
+          "seed": 469251,
+          "index": 40,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-41",
+          "seed": 477170,
+          "index": 41,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-42",
+          "seed": 485089,
+          "index": 42,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-43",
+          "seed": 493008,
+          "index": 43,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-44",
+          "seed": 500927,
+          "index": 44,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-45",
+          "seed": 508846,
+          "index": 45,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-46",
+          "seed": 516765,
+          "index": 46,
+          "family": 0
+        },
+        {
+          "id": "hard-wrench-train-47",
+          "seed": 524684,
+          "index": 47,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "hard-wrench-hold-0",
+          "seed": 8192539,
+          "index": 0,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-1",
+          "seed": 8206536,
+          "index": 1,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-2",
+          "seed": 8220533,
+          "index": 2,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-3",
+          "seed": 8234530,
+          "index": 3,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-4",
+          "seed": 8248527,
+          "index": 4,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-5",
+          "seed": 8262524,
+          "index": 5,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-6",
+          "seed": 8276521,
+          "index": 6,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-7",
+          "seed": 8290518,
+          "index": 7,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-8",
+          "seed": 8304515,
+          "index": 8,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-9",
+          "seed": 8318512,
+          "index": 9,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-10",
+          "seed": 8332509,
+          "index": 10,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-11",
+          "seed": 8346506,
+          "index": 11,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-12",
+          "seed": 8360503,
+          "index": 12,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-13",
+          "seed": 8374500,
+          "index": 13,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-14",
+          "seed": 8388497,
+          "index": 14,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-15",
+          "seed": 8402494,
+          "index": 15,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-16",
+          "seed": 8416491,
+          "index": 16,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-17",
+          "seed": 8430488,
+          "index": 17,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-18",
+          "seed": 8444485,
+          "index": 18,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-19",
+          "seed": 8458482,
+          "index": 19,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-20",
+          "seed": 8472479,
+          "index": 20,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-21",
+          "seed": 8486476,
+          "index": 21,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-22",
+          "seed": 8500473,
+          "index": 22,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-23",
+          "seed": 8514470,
+          "index": 23,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-24",
+          "seed": 8528467,
+          "index": 24,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-25",
+          "seed": 8542464,
+          "index": 25,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-26",
+          "seed": 8556461,
+          "index": 26,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-27",
+          "seed": 8570458,
+          "index": 27,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-28",
+          "seed": 8584455,
+          "index": 28,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-29",
+          "seed": 8598452,
+          "index": 29,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-30",
+          "seed": 8612449,
+          "index": 30,
+          "family": 1
+        },
+        {
+          "id": "hard-wrench-hold-31",
+          "seed": 8626446,
+          "index": 31,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        },
+        {
+          "mode": 4
+        }
+      ],
+      "batchSize": 4,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }

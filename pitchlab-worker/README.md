@@ -78,3 +78,7 @@ See [POST-CONTACT-ADMISSION.md](POST-CONTACT-ADMISSION.md) for the synthetic P08
 ### Independent candidate phase duration
 
 See [PHASE-DURATION-ENVELOPE.md](PHASE-DURATION-ENVELOPE.md) for the finite-clock candidate duration search using fixed normalized load-share intervals, a rate-limited scalar witness, and sampled PVA material-point guards. It does not establish physical motion, launch/contact/recovery, or human feasibility. Use only where the timing and material-point premises match the full controller.
+
+### Independent hard-wrench/control hierarchy
+
+See [HARD-WRENCH-HIERARCHY.md](HARD-WRENCH-HIERARCHY.md) for a synthetic instantaneous positive-normal-force pressure hull/disk oracle, physical share slew separate from deadlines and optional capture, zero normal handling, and candidate solution reuse. It does not establish full-body dynamics, risk, recovery or human feasibility.
