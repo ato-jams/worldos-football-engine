@@ -36680,9 +36680,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-c2-release-prefix-braking-bound",
       "adapter": "adapters/c2-release-prefix-bound.cjs",
@@ -43073,5 +43071,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
