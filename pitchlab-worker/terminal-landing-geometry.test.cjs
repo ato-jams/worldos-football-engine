@@ -109,8 +109,9 @@ test('reflect and rigid-transform the complete endpoint, including terrain plane
  }
 });
 test('adversarial near-parallel cross axes do not force an ambiguous rejection',()=>{
- const x=box([0,0,0],[.1,.02,.03]),y=box([.200000001,0,0],[.1,.02,.03],rotation(1e-14));
- for(const analytic of [false,true])for(const early of [false,true])for(const shortcut of [false,true])assert.equal(a.sat(x,y,work(),{analytic,early,shortcut}),'unknown');
+ const x=box([0,0,0],[.1,.02,.03]);
+ for(const angle of [1e-14,1e-10,1e-8]){const y=box([.200000001,0,0],[.1,.02,.03],rotation(angle));
+ for(const analytic of [false,true])for(const early of [false,true])for(const shortcut of [false,true])assert.equal(a.sat(x,y,work(),{analytic,early,shortcut}),'unknown');}
 });
 for(let family=0;family<2;family++)for(let i=0;i<10;i++)test(`all candidate outcomes/priority match exhaustive mode0 for family ${family}, fixture ${i}`,()=>{
  let rec={seed:41311+i*7919+family*123411,index:i,family};
