@@ -15493,5 +15493,429 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-pva-stop-duration-map",
+      "adapter": "adapters/stop-duration-map.cjs",
+      "evidence": "Artificial zero-terminal-velocity/acceleration PVA scalar stop and finite exact duration grid. General quintic chronological scan vs endpoint witness prefilter and reduced quartic critical-point witness. Signed affine moving-plane clearance, actual prior sampled velocity and finite-difference acceleration; nonzero endpoint bias and unequal clock fallback, invalid states unknown. Exact reference actual strict witness required for fast rejection; preserve entire duration partition, shortest admissible and invalid unknown. Seeded independent holdout differs in rate, duration grid, position ranges. Loss is distinct exact reference sample evaluations, separately report guard and approximate-polynomial/root work and alternating CPU/wall benchmark; not net speed or production adoption. No private engine, real observations, actual geometry, dynamics, human limit or proof of full contact feasibility.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "stop-train-0",
+          "seed": 173313,
+          "family": 0
+        },
+        {
+          "id": "stop-train-1",
+          "seed": 195496,
+          "family": 0
+        },
+        {
+          "id": "stop-train-2",
+          "seed": 217679,
+          "family": 0
+        },
+        {
+          "id": "stop-train-3",
+          "seed": 239862,
+          "family": 0
+        },
+        {
+          "id": "stop-train-4",
+          "seed": 262045,
+          "family": 0
+        },
+        {
+          "id": "stop-train-5",
+          "seed": 284228,
+          "family": 0
+        },
+        {
+          "id": "stop-train-6",
+          "seed": 306411,
+          "family": 0
+        },
+        {
+          "id": "stop-train-7",
+          "seed": 328594,
+          "family": 0
+        },
+        {
+          "id": "stop-train-8",
+          "seed": 350777,
+          "family": 0
+        },
+        {
+          "id": "stop-train-9",
+          "seed": 372960,
+          "family": 0
+        },
+        {
+          "id": "stop-train-10",
+          "seed": 395143,
+          "family": 0
+        },
+        {
+          "id": "stop-train-11",
+          "seed": 417326,
+          "family": 0
+        },
+        {
+          "id": "stop-train-12",
+          "seed": 439509,
+          "family": 0
+        },
+        {
+          "id": "stop-train-13",
+          "seed": 461692,
+          "family": 0
+        },
+        {
+          "id": "stop-train-14",
+          "seed": 483875,
+          "family": 0
+        },
+        {
+          "id": "stop-train-15",
+          "seed": 506058,
+          "family": 0
+        },
+        {
+          "id": "stop-train-16",
+          "seed": 528241,
+          "family": 0
+        },
+        {
+          "id": "stop-train-17",
+          "seed": 550424,
+          "family": 0
+        },
+        {
+          "id": "stop-train-18",
+          "seed": 572607,
+          "family": 0
+        },
+        {
+          "id": "stop-train-19",
+          "seed": 594790,
+          "family": 0
+        },
+        {
+          "id": "stop-train-20",
+          "seed": 616973,
+          "family": 0
+        },
+        {
+          "id": "stop-train-21",
+          "seed": 639156,
+          "family": 0
+        },
+        {
+          "id": "stop-train-22",
+          "seed": 661339,
+          "family": 0
+        },
+        {
+          "id": "stop-train-23",
+          "seed": 683522,
+          "family": 0
+        },
+        {
+          "id": "stop-train-24",
+          "seed": 705705,
+          "family": 0
+        },
+        {
+          "id": "stop-train-25",
+          "seed": 727888,
+          "family": 0
+        },
+        {
+          "id": "stop-train-26",
+          "seed": 750071,
+          "family": 0
+        },
+        {
+          "id": "stop-train-27",
+          "seed": 772254,
+          "family": 0
+        },
+        {
+          "id": "stop-train-28",
+          "seed": 794437,
+          "family": 0
+        },
+        {
+          "id": "stop-train-29",
+          "seed": 816620,
+          "family": 0
+        },
+        {
+          "id": "stop-train-30",
+          "seed": 838803,
+          "family": 0
+        },
+        {
+          "id": "stop-train-31",
+          "seed": 860986,
+          "family": 0
+        },
+        {
+          "id": "stop-train-32",
+          "seed": 883169,
+          "family": 0
+        },
+        {
+          "id": "stop-train-33",
+          "seed": 905352,
+          "family": 0
+        },
+        {
+          "id": "stop-train-34",
+          "seed": 927535,
+          "family": 0
+        },
+        {
+          "id": "stop-train-35",
+          "seed": 949718,
+          "family": 0
+        },
+        {
+          "id": "stop-train-36",
+          "seed": 971901,
+          "family": 0
+        },
+        {
+          "id": "stop-train-37",
+          "seed": 994084,
+          "family": 0
+        },
+        {
+          "id": "stop-train-38",
+          "seed": 1016267,
+          "family": 0
+        },
+        {
+          "id": "stop-train-39",
+          "seed": 1038450,
+          "family": 0
+        },
+        {
+          "id": "stop-train-40",
+          "seed": 1060633,
+          "family": 0
+        },
+        {
+          "id": "stop-train-41",
+          "seed": 1082816,
+          "family": 0
+        },
+        {
+          "id": "stop-train-42",
+          "seed": 1104999,
+          "family": 0
+        },
+        {
+          "id": "stop-train-43",
+          "seed": 1127182,
+          "family": 0
+        },
+        {
+          "id": "stop-train-44",
+          "seed": 1149365,
+          "family": 0
+        },
+        {
+          "id": "stop-train-45",
+          "seed": 1171548,
+          "family": 0
+        },
+        {
+          "id": "stop-train-46",
+          "seed": 1193731,
+          "family": 0
+        },
+        {
+          "id": "stop-train-47",
+          "seed": 1215914,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "stop-holdout-0",
+          "seed": 230311204,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-1",
+          "seed": 230333387,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-2",
+          "seed": 230355570,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-3",
+          "seed": 230377753,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-4",
+          "seed": 230399936,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-5",
+          "seed": 230422119,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-6",
+          "seed": 230444302,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-7",
+          "seed": 230466485,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-8",
+          "seed": 230488668,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-9",
+          "seed": 230510851,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-10",
+          "seed": 230533034,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-11",
+          "seed": 230555217,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-12",
+          "seed": 230577400,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-13",
+          "seed": 230599583,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-14",
+          "seed": 230621766,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-15",
+          "seed": 230643949,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-16",
+          "seed": 230666132,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-17",
+          "seed": 230688315,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-18",
+          "seed": 230710498,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-19",
+          "seed": 230732681,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-20",
+          "seed": 230754864,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-21",
+          "seed": 230777047,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-22",
+          "seed": 230799230,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-23",
+          "seed": 230821413,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-24",
+          "seed": 230843596,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-25",
+          "seed": 230865779,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-26",
+          "seed": 230887962,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-27",
+          "seed": 230910145,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-28",
+          "seed": 230932328,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-29",
+          "seed": 230954511,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-30",
+          "seed": 230976694,
+          "family": 1
+        },
+        {
+          "id": "stop-holdout-31",
+          "seed": 230998877,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
