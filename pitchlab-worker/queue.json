@@ -9476,5 +9476,255 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-c1-boundary-continuity",
+      "adapter": "adapters/c1-boundary-continuity.cjs",
+      "evidence": "Public artificial planar shoe boundary interpolation. It checks live position, linear velocity, orientation and angular velocity continuity, mirror/rigid equivariance, deterministic replay and exact finite-budget preflight. No game source, Sites/archive records, human measurements, technique labels or human-feasibility claim.",
+      "baseline": {
+        "stateBoundary": 0,
+        "linearC1": 0,
+        "angularC1": 0,
+        "equivariant": 0,
+        "preflight": 0
+      },
+      "training": [
+        {
+          "id": "train-01",
+          "split": "train",
+          "index": 0,
+          "seed": 41081
+        },
+        {
+          "id": "train-02",
+          "split": "train",
+          "index": 1,
+          "seed": 49000
+        },
+        {
+          "id": "train-03",
+          "split": "train",
+          "index": 2,
+          "seed": 56919
+        },
+        {
+          "id": "train-04",
+          "split": "train",
+          "index": 3,
+          "seed": 64838
+        },
+        {
+          "id": "train-05",
+          "split": "train",
+          "index": 4,
+          "seed": 72757
+        },
+        {
+          "id": "train-06",
+          "split": "train",
+          "index": 5,
+          "seed": 80676
+        },
+        {
+          "id": "train-07",
+          "split": "train",
+          "index": 6,
+          "seed": 88595
+        },
+        {
+          "id": "train-08",
+          "split": "train",
+          "index": 7,
+          "seed": 96514
+        },
+        {
+          "id": "train-09",
+          "split": "train",
+          "index": 8,
+          "seed": 104433
+        },
+        {
+          "id": "train-10",
+          "split": "train",
+          "index": 9,
+          "seed": 112352
+        },
+        {
+          "id": "train-11",
+          "split": "train",
+          "index": 10,
+          "seed": 120271
+        },
+        {
+          "id": "train-12",
+          "split": "train",
+          "index": 11,
+          "seed": 128190
+        },
+        {
+          "id": "train-13",
+          "split": "train",
+          "index": 12,
+          "seed": 136109
+        },
+        {
+          "id": "train-14",
+          "split": "train",
+          "index": 13,
+          "seed": 144028
+        },
+        {
+          "id": "train-15",
+          "split": "train",
+          "index": 14,
+          "seed": 151947
+        },
+        {
+          "id": "train-16",
+          "split": "train",
+          "index": 15,
+          "seed": 159866
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-01",
+          "split": "holdout",
+          "index": 0,
+          "seed": 91009
+        },
+        {
+          "id": "holdout-02",
+          "split": "holdout",
+          "index": 1,
+          "seed": 98928
+        },
+        {
+          "id": "holdout-03",
+          "split": "holdout",
+          "index": 2,
+          "seed": 106847
+        },
+        {
+          "id": "holdout-04",
+          "split": "holdout",
+          "index": 3,
+          "seed": 114766
+        },
+        {
+          "id": "holdout-05",
+          "split": "holdout",
+          "index": 4,
+          "seed": 122685
+        },
+        {
+          "id": "holdout-06",
+          "split": "holdout",
+          "index": 5,
+          "seed": 130604
+        },
+        {
+          "id": "holdout-07",
+          "split": "holdout",
+          "index": 6,
+          "seed": 138523
+        },
+        {
+          "id": "holdout-08",
+          "split": "holdout",
+          "index": 7,
+          "seed": 146442
+        },
+        {
+          "id": "holdout-09",
+          "split": "holdout",
+          "index": 8,
+          "seed": 154361
+        },
+        {
+          "id": "holdout-10",
+          "split": "holdout",
+          "index": 9,
+          "seed": 162280
+        },
+        {
+          "id": "holdout-11",
+          "split": "holdout",
+          "index": 10,
+          "seed": 170199
+        },
+        {
+          "id": "holdout-12",
+          "split": "holdout",
+          "index": 11,
+          "seed": 178118
+        },
+        {
+          "id": "holdout-13",
+          "split": "holdout",
+          "index": 12,
+          "seed": 186037
+        },
+        {
+          "id": "holdout-14",
+          "split": "holdout",
+          "index": 13,
+          "seed": 193956
+        },
+        {
+          "id": "holdout-15",
+          "split": "holdout",
+          "index": 14,
+          "seed": 201875
+        },
+        {
+          "id": "holdout-16",
+          "split": "holdout",
+          "index": 15,
+          "seed": 209794
+        }
+      ],
+      "candidates": [
+        {
+          "stateBoundary": 1,
+          "linearC1": 0,
+          "angularC1": 0,
+          "equivariant": 0,
+          "preflight": 0
+        },
+        {
+          "stateBoundary": 1,
+          "linearC1": 1,
+          "angularC1": 0,
+          "equivariant": 0,
+          "preflight": 0
+        },
+        {
+          "stateBoundary": 1,
+          "linearC1": 1,
+          "angularC1": 1,
+          "equivariant": 0,
+          "preflight": 0
+        },
+        {
+          "stateBoundary": 1,
+          "linearC1": 1,
+          "angularC1": 1,
+          "equivariant": 1,
+          "preflight": 0
+        },
+        {
+          "stateBoundary": 1,
+          "linearC1": 1,
+          "angularC1": 1,
+          "equivariant": 1,
+          "preflight": 1
+        }
+      ],
+      "batchSize": 5,
+      "matrixShards": 5,
+      "minImprovement": 0.001,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
