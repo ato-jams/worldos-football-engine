@@ -1,7 +1,7 @@
 'use strict';
 // Public artificial terminal OBB union geometry. No continuous path,
 // full-body reach, force, gravity response, or biological claims.
-const T=2e-8, A=1e-11, vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)&&Math.hypot(...v)<1e4;
+const T=2e-8, A=1e-6, vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)&&Math.hypot(...v)<1e4;
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),norm=a=>Math.hypot(...a),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/norm(a)),basis=[[1,0,0],[0,1,0],[0,0,1]];
 const work=()=>({dot:0,corners:0,axes:0,ballTests:0,footPairs:0,shortcuts:0,exactCalls:0});
 const D=(x,y,w)=>{w.dot++;return dot(x,y);};
