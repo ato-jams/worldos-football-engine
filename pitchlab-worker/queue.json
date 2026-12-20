@@ -9723,9 +9723,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-discrete-pva-recovery-prefilter",
       "adapter": "adapters/discrete-pva-prefilter.cjs",
@@ -9950,5 +9948,6 @@
       "minImprovement": 1,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
