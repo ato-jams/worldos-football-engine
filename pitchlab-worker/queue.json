@@ -13552,5 +13552,512 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-polynomial-pose-to-swept-envelope",
+      "adapter": "adapters/polynomial-pose-sweep.cjs",
+      "evidence": "Public synthetic P05–09 continuous geometry: derive position chord errors and fixed-orientation errors from synchronized polynomial reference centers, unwrapped yaw/pitch, sign-selected pitch pivots, and finite certified shape pieces using common-degree Bernstein controls and de Casteljau subdivision. Supply certificates to previously public continuous swept geometry. Independent Horner, actual rigid transforms, vertex SAT and strict actual witness checks; clear probes are falsification only. Unknown for unsupported path/shape/premise or ambiguity; no production execution, mesh, dynamics, private source, human measurements, or action guarantee.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "poly-sweep-train-0",
+          "seed": 637915,
+          "index": 0,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-1",
+          "seed": 653646,
+          "index": 1,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-2",
+          "seed": 669377,
+          "index": 2,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-3",
+          "seed": 685108,
+          "index": 3,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-4",
+          "seed": 700839,
+          "index": 4,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-5",
+          "seed": 716570,
+          "index": 5,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-6",
+          "seed": 732301,
+          "index": 6,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-7",
+          "seed": 748032,
+          "index": 7,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-8",
+          "seed": 763763,
+          "index": 8,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-9",
+          "seed": 779494,
+          "index": 9,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-10",
+          "seed": 795225,
+          "index": 10,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-11",
+          "seed": 810956,
+          "index": 11,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-12",
+          "seed": 826687,
+          "index": 12,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-13",
+          "seed": 842418,
+          "index": 13,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-14",
+          "seed": 858149,
+          "index": 14,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-15",
+          "seed": 873880,
+          "index": 15,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-16",
+          "seed": 889611,
+          "index": 16,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-17",
+          "seed": 905342,
+          "index": 17,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-18",
+          "seed": 921073,
+          "index": 18,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-19",
+          "seed": 936804,
+          "index": 19,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-20",
+          "seed": 952535,
+          "index": 20,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-21",
+          "seed": 968266,
+          "index": 21,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-22",
+          "seed": 983997,
+          "index": 22,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-23",
+          "seed": 999728,
+          "index": 23,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-24",
+          "seed": 1015459,
+          "index": 24,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-25",
+          "seed": 1031190,
+          "index": 25,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-26",
+          "seed": 1046921,
+          "index": 26,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-27",
+          "seed": 1062652,
+          "index": 27,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-28",
+          "seed": 1078383,
+          "index": 28,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-29",
+          "seed": 1094114,
+          "index": 29,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-30",
+          "seed": 1109845,
+          "index": 30,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-31",
+          "seed": 1125576,
+          "index": 31,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-32",
+          "seed": 1141307,
+          "index": 32,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-33",
+          "seed": 1157038,
+          "index": 33,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-34",
+          "seed": 1172769,
+          "index": 34,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-35",
+          "seed": 1188500,
+          "index": 35,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-36",
+          "seed": 1204231,
+          "index": 36,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-37",
+          "seed": 1219962,
+          "index": 37,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-38",
+          "seed": 1235693,
+          "index": 38,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-39",
+          "seed": 1251424,
+          "index": 39,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-40",
+          "seed": 1267155,
+          "index": 40,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-41",
+          "seed": 1282886,
+          "index": 41,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-42",
+          "seed": 1298617,
+          "index": 42,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-43",
+          "seed": 1314348,
+          "index": 43,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-44",
+          "seed": 1330079,
+          "index": 44,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-45",
+          "seed": 1345810,
+          "index": 45,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-46",
+          "seed": 1361541,
+          "index": 46,
+          "family": 0
+        },
+        {
+          "id": "poly-sweep-train-47",
+          "seed": 1377272,
+          "index": 47,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "poly-sweep-hold-0",
+          "seed": 3975151,
+          "index": 100,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-1",
+          "seed": 3993390,
+          "index": 101,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-2",
+          "seed": 4011629,
+          "index": 102,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-3",
+          "seed": 4029868,
+          "index": 103,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-4",
+          "seed": 4048107,
+          "index": 104,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-5",
+          "seed": 4066346,
+          "index": 105,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-6",
+          "seed": 4084585,
+          "index": 106,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-7",
+          "seed": 4102824,
+          "index": 107,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-8",
+          "seed": 4121063,
+          "index": 108,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-9",
+          "seed": 4139302,
+          "index": 109,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-10",
+          "seed": 4157541,
+          "index": 110,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-11",
+          "seed": 4175780,
+          "index": 111,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-12",
+          "seed": 4194019,
+          "index": 112,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-13",
+          "seed": 4212258,
+          "index": 113,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-14",
+          "seed": 4230497,
+          "index": 114,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-15",
+          "seed": 4248736,
+          "index": 115,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-16",
+          "seed": 4266975,
+          "index": 116,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-17",
+          "seed": 4285214,
+          "index": 117,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-18",
+          "seed": 4303453,
+          "index": 118,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-19",
+          "seed": 4321692,
+          "index": 119,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-20",
+          "seed": 4339931,
+          "index": 120,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-21",
+          "seed": 4358170,
+          "index": 121,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-22",
+          "seed": 4376409,
+          "index": 122,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-23",
+          "seed": 4394648,
+          "index": 123,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-24",
+          "seed": 4412887,
+          "index": 124,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-25",
+          "seed": 4431126,
+          "index": 125,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-26",
+          "seed": 4449365,
+          "index": 126,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-27",
+          "seed": 4467604,
+          "index": 127,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-28",
+          "seed": 4485843,
+          "index": 128,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-29",
+          "seed": 4504082,
+          "index": 129,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-30",
+          "seed": 4522321,
+          "index": 130,
+          "family": 1
+        },
+        {
+          "id": "poly-sweep-hold-31",
+          "seed": 4540560,
+          "index": 131,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        },
+        {
+          "mode": 3
+        }
+      ],
+      "batchSize": 3,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
