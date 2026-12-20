@@ -14,9 +14,9 @@ This public worker task studies accounting across an artificial nested controlle
 
 ## Artificial matrix
 
-Training and holdout each contain 16 generated recipes: shallow success, three-level success, sibling fan-out, loser discard, nested replan, four phase-specific rejections, candidate rejection, body and nested exceptions, early return, sibling local-ID collision, alias mutation, and no-work/unknown capability.
+Training and holdout each contain 16 generated recipes: shallow success, three-level success, sibling fan-out, loser discard, nested replan, four phase-specific rejections, candidate rejection, body and nested exceptions, early return, sibling local-ID collision, live-ledger mutation, and unknown capability. Holdout recipes use seed-derived dispatch wrappers and probes that do not occur in training; the adapter therefore evaluates distinct call graphs rather than relabelled training cases.
 
-The baseline disables context threading, pre-execution charge, retained failed-branch work, and detached snapshots. Five finite candidates add those capabilities incrementally and include a missing-thread negative control. A full worker evaluation contains 192 profile/recipe cells. The worker repeats each cell for determinism, and each adapter evaluation uses five invariant views, for 1,920 primary adapter views.
+The baseline disables context threading, pre-execution charge, retained failed-branch work, and detached snapshots. Five finite candidates probe those capabilities and include a missing-thread negative control. Intermediate scores need not be monotone: exposing more incorrectly ordered nested work can be worse than omitting it. Loss is computed only from observed domain, exact ledger-order, lineage, retention and detachment mismatches against a separate structural oracle; there is no score attached merely to enabling a flag. A full worker evaluation contains 192 profile/recipe cells. The worker repeats each cell for determinism, and each adapter evaluation uses five invariant views, for 1,920 primary adapter views.
 
 ## Limits
 
