@@ -1,0 +1,74 @@
+'use strict';
+const clone=structuredClone,finite=Number.isFinite;
+const v2=x=>Array.isArray(x)&&x.length===2&&x.every(finite);
+const text=x=>typeof x==='string'&&x.length>0&&x.length<128;
+const ser=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;};
+const norm=x=>v2(x)?Math.hypot(...x):Infinity;
+
+function validProfile(p){return p&&[0,1].includes(p.copy)&&[0,1].includes(p.freeze)&&[0,1].includes(p.bind)&&[0,1].includes(p.strict);}
+function validEvent(e){
+ if(!e||!text(e.id)||!Number.isInteger(e.index)||e.index<0||!Number.isInteger(e.tick)||e.tick<0||!finite(e.t)||e.t<0||e.t>1||!['internal','external'].includes(e.source)||!['L','R'].includes(e.leg)||!text(e.planToken)||!finite(e.mass)||e.mass<=0||![e.ballBefore,e.ballAfter,e.endBall,e.shoe,e.recoil,e.normal,e.impulse].every(v2))return false;
+ if(Math.abs(norm(e.normal)-1)>1e-9)return false;
+ const dv=[e.mass*(e.ballAfter[0]-e.ballBefore[0]),e.mass*(e.ballAfter[1]-e.ballBefore[1])];
+ return Math.hypot(dv[0]-e.impulse[0],dv[1]-e.impulse[1])<1e-9;
+}
+function empty(reason){return {recorded:false,impulseSuccess:false,planOwned:false,reason,eventId:null,eventIndex:null,ownershipKey:null,witness:null};}
+function capture(profile,raw){
+ if(!validProfile(profile)||!raw||!Array.isArray(raw.events)||!raw.plan||!text(raw.actualEventId)||!Number.isInteger(raw.actualEventIndex))return freeze(empty('invalid-input'));
+ let e;
+ if(profile.bind){
+  e=raw.events[raw.actualEventIndex];
+  if(!e||e.id!==raw.actualEventId||e.index!==raw.actualEventIndex||raw.events.filter(x=>x?.id===raw.actualEventId).length!==1)return freeze(empty('event-identity'));
+ }else e=raw.events.find(x=>x?.id===raw.actualEventId)??raw.events[raw.actualEventIndex];
+ if(!e)return freeze(empty('event-missing'));
+ if(profile.strict&&!validEvent(e))return freeze(empty('invalid-witness'));
+ const J=norm(e.impulse),impulseSuccess=finite(J)&&J>1e-8;
+ const consumed=Array.isArray(raw.consumedEventIds)&&raw.consumedEventIds.includes(e.id);
+ const eligible=e.source==='internal'&&impulseSuccess&&e.leg===raw.plan.expectedLeg&&e.planToken===raw.plan.token&&raw.plan.consumed!==true&&!consumed;
+ const planOwned=profile.strict?eligible:impulseSuccess;
+ const witness={tick:e.tick,t:e.t,leg:e.leg,source:e.source,planToken:e.planToken,ballBefore:e.ballBefore,ballAfter:e.ballAfter,endBall:e.endBall,shoe:e.shoe,recoil:e.recoil,normal:e.normal,impulse:e.impulse};
+ const out={recorded:true,impulseSuccess,planOwned,reason:planOwned?'owned':!impulseSuccess?'zero-impulse':e.source==='external'?'external':e.leg!==raw.plan.expectedLeg?'other-leg':e.planToken!==raw.plan.token?'plan-token':consumed||raw.plan.consumed===true?'already-consumed':'not-owned',eventId:e.id,eventIndex:e.index,ownershipKey:planOwned?raw.plan.token+':'+e.id+':'+e.index:null,witness:profile.copy?clone(witness):witness};
+ return profile.freeze?freeze(out):out;
+}
+function mutate(raw){
+ const e=raw.events?.[0];
+ if(e){for(const k of ['ballBefore','ballAfter','endBall','shoe','recoil','normal','impulse'])if(Array.isArray(e[k]))e[k][0]+=123;e.t=.9375;e.leg=e.leg==='L'?'R':'L';e.planToken='delayed';}
+ if(raw.plan){raw.plan.token='delayed';raw.plan.consumed=true;}
+ if(Array.isArray(raw.events))raw.events.reverse();
+}
+function semantic(r){
+ const w=r?.witness;
+ return {recorded:r?.recorded??false,impulseSuccess:r?.impulseSuccess??false,planOwned:r?.planOwned??false,reason:r?.reason??'none',eventId:r?.eventId??null,ownershipKey:r?.ownershipKey?'<owned>':null,t:w?.t??null,source:w?.source??null,leg:w?.leg??null,J:v2(w?.impulse)?+norm(w.impulse).toFixed(12):null,delta:v2(w?.ballBefore)&&v2(w?.ballAfter)?+norm([w.ballAfter[0]-w.ballBefore[0],w.ballAfter[1]-w.ballBefore[1]]).toFixed(12):null};
+}
+function transform(raw,{mirror=false,angle=0,offset=[0,0],reverse=false}={}){
+ const x=clone(raw),c=Math.cos(angle),s=Math.sin(angle),vec=q=>v2(q)?[c*q[0]-s*(mirror?-q[1]:q[1]),s*q[0]+c*(mirror?-q[1]:q[1])]:q,pos=q=>{const z=vec(q);return v2(z)?[z[0]+offset[0],z[1]+offset[1]]:z;},leg=z=>mirror?(z==='L'?'R':z==='R'?'L':z):z;
+ for(const e of x.events??[])if(e&&typeof e==='object'){for(const k of ['ballBefore','ballAfter','endBall','shoe','recoil'])e[k]=pos(e[k]);for(const k of ['normal','impulse'])e[k]=vec(e[k]);e.leg=leg(e.leg);}
+ x.plan.expectedLeg=leg(x.plan.expectedLeg);
+ if(reverse&&Array.isArray(x.events)){
+  const matched=x.events[x.actualEventIndex]?.id===x.actualEventId;
+  x.events.reverse();x.events.forEach((e,i)=>{if(e)e.index=i;});
+  x.actualEventIndex=matched?x.events.findIndex(e=>e?.id===x.actualEventId):x.events.findIndex(e=>e?.id!==x.actualEventId);
+ }
+ return x;
+}
+function evaluate(profile,recipe){
+ const raw=Array.isArray(recipe?.events)?clone(recipe):require('../fixtures/touch-result-witness.cjs').materialize(recipe);
+ if(!raw)return {ok:false,loss:1e6,reason:'invalid-input'};
+ const original=ser(raw),views=[raw,transform(raw,{reverse:true}),transform(raw,{mirror:true,reverse:true}),transform(raw,{angle:.731,offset:[2.4,-1.7],reverse:true})];
+ const rows=[];let violations=0;
+ for(const view of views){
+  const input=clone(view),result=capture(profile,input),before=ser(semantic(result)),expect=view.expect;
+  mutate(input);const stable=ser(semantic(result))===before;
+  let mutationBlocked=false;try{if(result.witness)result.witness.t=-1;}catch{mutationBlocked=true;}
+  mutationBlocked ||= result.witness===null||result.witness.t!==-1;
+  const sem=semantic(result),contract=sem.recorded===expect.recorded&&sem.impulseSuccess===expect.impulseSuccess&&sem.planOwned===expect.planOwned;
+  const frozen=result.witness===null||Object.isFrozen(result)&&Object.isFrozen(result.witness)&&Object.values(result.witness).filter(Array.isArray).every(Object.isFrozen);
+  violations+=Number(!stable)+Number(!contract)+Number(!frozen)+Number(!mutationBlocked);
+  rows.push({sem,stable,contract,frozen,mutationBlocked});
+ }
+ const invariant=x=>({...x,leg:x.leg?'<contact>':null});
+ const parity=rows.every(x=>ser(invariant(x.sem))===ser(invariant(rows[0].sem))),withinBudget=Number.isInteger(recipe?.maxViews)&&views.length<=recipe.maxViews;
+ return {ok:ser(raw)===original&&parity&&withinBudget,loss:violations/rows.length,violations,parity,views:views.length,withinBudget,stable:rows.every(x=>x.stable),frozen:rows.every(x=>x.frozen),contract:rows.every(x=>x.contract),recorded:rows[0].sem.recorded,impulseSuccess:rows[0].sem.impulseSuccess,planOwned:rows[0].sem.planOwned,reason:rows[0].sem.reason};
+}
+module.exports={capture,evaluate,transform,validEvent,semantic,freeze};
