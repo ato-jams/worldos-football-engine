@@ -102,3 +102,7 @@ See [MESH-SURFACE-BRIDGE.md](MESH-SURFACE-BRIDGE.md) for a validated restricted 
 ### Independent anchored expanded-query world enclosure
 
 See [ANCHORED-QUERY-BOUND.md](ANCHORED-QUERY-BOUND.md) for a conservative world-space rejection before the unchanged expanded local query, including sign-selected pitch pivot displacement, domain fallback, strict equality and CPU/wall microbenchmark. Exact null/non-null and downstream tuple parity are mandatory. The loss is retained local-query fraction, not production runtime or physical motion fidelity. Public artificial data only.
+
+### Grounded low-speed ball tube and signed-pivot Lipschitz interval bounds
+
+See [GROUND-TUBE-LIPSCHITZ.md](GROUND-TUBE-LIPSCHITZ.md) for a bounded grounded free-ball reach premise, artificial substep trajectory checks, tube-subtracted fixed-ball solid clearance and conservative midpoint/endpoint continuous interval certificates. Compare coarse, geometry-tight and pitch-sign-specific angular displacement radii; no previously certified baseline clear lost. Additional clears require the constructive bound and independent falsification probes. Budget exhaustion or unsupported domain is unknown. Deterministic operation proxy and microbenchmark only, not production speed, contact, force or human validation.

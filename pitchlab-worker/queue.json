@@ -15070,5 +15070,429 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-ground-ball-tube-angular-lipschitz",
+      "adapter": "adapters/ground-tube-lipschitz.cjs",
+      "evidence": "Artificial low-speed grounded free-ball full-tick tube using bounded aero, gravity, slide/roll, cap and one/two trapezoidal support substeps; explicit domain and endpoint consistency. Continuous fixed initial-ball-centre tube-subtracted nearest-solid gap for yaw/pitch/translation of a signed-pivot convex box: coarse valid angular radius bounds vs geometry-tight maximum corner radii vs pitch-sign-specific interval radii. Same midpoint/endpoint Lipschitz cone tests, dyadic reuse, depth/sample budgets. No baseline clear lost, any independent sampled contrary solid clearance or tube violation fails hard; unknown is not proved collision. Loss is work samples plus fixed fallback penalty normalized to baseline; operation counters and separate CPU/wall microbenchmark. No engine source, real geometry, measurement, force dynamics, gameplay adoption or human feasibility claim.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "tube-train-0",
+          "seed": 2951831,
+          "family": 0
+        },
+        {
+          "id": "tube-train-1",
+          "seed": 2973570,
+          "family": 0
+        },
+        {
+          "id": "tube-train-2",
+          "seed": 2995309,
+          "family": 0
+        },
+        {
+          "id": "tube-train-3",
+          "seed": 3017048,
+          "family": 0
+        },
+        {
+          "id": "tube-train-4",
+          "seed": 3038787,
+          "family": 0
+        },
+        {
+          "id": "tube-train-5",
+          "seed": 3060526,
+          "family": 0
+        },
+        {
+          "id": "tube-train-6",
+          "seed": 3082265,
+          "family": 0
+        },
+        {
+          "id": "tube-train-7",
+          "seed": 3104004,
+          "family": 0
+        },
+        {
+          "id": "tube-train-8",
+          "seed": 3125743,
+          "family": 0
+        },
+        {
+          "id": "tube-train-9",
+          "seed": 3147482,
+          "family": 0
+        },
+        {
+          "id": "tube-train-10",
+          "seed": 3169221,
+          "family": 0
+        },
+        {
+          "id": "tube-train-11",
+          "seed": 3190960,
+          "family": 0
+        },
+        {
+          "id": "tube-train-12",
+          "seed": 3212699,
+          "family": 0
+        },
+        {
+          "id": "tube-train-13",
+          "seed": 3234438,
+          "family": 0
+        },
+        {
+          "id": "tube-train-14",
+          "seed": 3256177,
+          "family": 0
+        },
+        {
+          "id": "tube-train-15",
+          "seed": 3277916,
+          "family": 0
+        },
+        {
+          "id": "tube-train-16",
+          "seed": 3299655,
+          "family": 0
+        },
+        {
+          "id": "tube-train-17",
+          "seed": 3321394,
+          "family": 0
+        },
+        {
+          "id": "tube-train-18",
+          "seed": 3343133,
+          "family": 0
+        },
+        {
+          "id": "tube-train-19",
+          "seed": 3364872,
+          "family": 0
+        },
+        {
+          "id": "tube-train-20",
+          "seed": 3386611,
+          "family": 0
+        },
+        {
+          "id": "tube-train-21",
+          "seed": 3408350,
+          "family": 0
+        },
+        {
+          "id": "tube-train-22",
+          "seed": 3430089,
+          "family": 0
+        },
+        {
+          "id": "tube-train-23",
+          "seed": 3451828,
+          "family": 0
+        },
+        {
+          "id": "tube-train-24",
+          "seed": 3473567,
+          "family": 0
+        },
+        {
+          "id": "tube-train-25",
+          "seed": 3495306,
+          "family": 0
+        },
+        {
+          "id": "tube-train-26",
+          "seed": 3517045,
+          "family": 0
+        },
+        {
+          "id": "tube-train-27",
+          "seed": 3538784,
+          "family": 0
+        },
+        {
+          "id": "tube-train-28",
+          "seed": 3560523,
+          "family": 0
+        },
+        {
+          "id": "tube-train-29",
+          "seed": 3582262,
+          "family": 0
+        },
+        {
+          "id": "tube-train-30",
+          "seed": 3604001,
+          "family": 0
+        },
+        {
+          "id": "tube-train-31",
+          "seed": 3625740,
+          "family": 0
+        },
+        {
+          "id": "tube-train-32",
+          "seed": 3647479,
+          "family": 0
+        },
+        {
+          "id": "tube-train-33",
+          "seed": 3669218,
+          "family": 0
+        },
+        {
+          "id": "tube-train-34",
+          "seed": 3690957,
+          "family": 0
+        },
+        {
+          "id": "tube-train-35",
+          "seed": 3712696,
+          "family": 0
+        },
+        {
+          "id": "tube-train-36",
+          "seed": 3734435,
+          "family": 0
+        },
+        {
+          "id": "tube-train-37",
+          "seed": 3756174,
+          "family": 0
+        },
+        {
+          "id": "tube-train-38",
+          "seed": 3777913,
+          "family": 0
+        },
+        {
+          "id": "tube-train-39",
+          "seed": 3799652,
+          "family": 0
+        },
+        {
+          "id": "tube-train-40",
+          "seed": 3821391,
+          "family": 0
+        },
+        {
+          "id": "tube-train-41",
+          "seed": 3843130,
+          "family": 0
+        },
+        {
+          "id": "tube-train-42",
+          "seed": 3864869,
+          "family": 0
+        },
+        {
+          "id": "tube-train-43",
+          "seed": 3886608,
+          "family": 0
+        },
+        {
+          "id": "tube-train-44",
+          "seed": 3908347,
+          "family": 0
+        },
+        {
+          "id": "tube-train-45",
+          "seed": 3930086,
+          "family": 0
+        },
+        {
+          "id": "tube-train-46",
+          "seed": 3951825,
+          "family": 0
+        },
+        {
+          "id": "tube-train-47",
+          "seed": 3973564,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "tube-hold-0",
+          "seed": 27319539,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-1",
+          "seed": 27337730,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-2",
+          "seed": 27355921,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-3",
+          "seed": 27374112,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-4",
+          "seed": 27392303,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-5",
+          "seed": 27410494,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-6",
+          "seed": 27428685,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-7",
+          "seed": 27446876,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-8",
+          "seed": 27465067,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-9",
+          "seed": 27483258,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-10",
+          "seed": 27501449,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-11",
+          "seed": 27519640,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-12",
+          "seed": 27537831,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-13",
+          "seed": 27556022,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-14",
+          "seed": 27574213,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-15",
+          "seed": 27592404,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-16",
+          "seed": 27610595,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-17",
+          "seed": 27628786,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-18",
+          "seed": 27646977,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-19",
+          "seed": 27665168,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-20",
+          "seed": 27683359,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-21",
+          "seed": 27701550,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-22",
+          "seed": 27719741,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-23",
+          "seed": 27737932,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-24",
+          "seed": 27756123,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-25",
+          "seed": 27774314,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-26",
+          "seed": 27792505,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-27",
+          "seed": 27810696,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-28",
+          "seed": 27828887,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-29",
+          "seed": 27847078,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-30",
+          "seed": 27865269,
+          "family": 1
+        },
+        {
+          "id": "tube-hold-31",
+          "seed": 27883460,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.005,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
