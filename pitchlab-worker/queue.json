@@ -45088,5 +45088,314 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-prepared-support-prefix-geometry",
+      "adapter": "adapters/prepared-support-prefix.cjs",
+      "evidence": "Independent artificial P05/P09 fixed-support 8/24-tick prefix comparison using the pre-existing public force/capture projection solver and verifier. Prepare only immutable ordered sole/union hull, edges and face projection maxima; exact ordered coordinate stamp every use with stale/malformed/order/input fault fallback. All actual loads, vertical state, weighted pressure polygons, CoM/capture/force/friction limits, feedback requests and checks re-evaluated for every actual simulation step. Compare every ordered actual trace, weighted/clipped vertices, force, share, CoP, guard, failure reason, full/partial/unresolved, stable selection, false admission/refusal and operation work including equality checks. Independently seeded synthetic conditions, no measured data, private source, anatomical validation, full-body recovery certification or production adoption.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "prepared-train-1",
+          "family": 0,
+          "index": 0,
+          "seed": 383923
+        },
+        {
+          "id": "prepared-train-2",
+          "family": 0,
+          "index": 1,
+          "seed": 603540
+        },
+        {
+          "id": "prepared-train-3",
+          "family": 0,
+          "index": 2,
+          "seed": 823157
+        },
+        {
+          "id": "prepared-train-4",
+          "family": 0,
+          "index": 3,
+          "seed": 1042774
+        },
+        {
+          "id": "prepared-train-5",
+          "family": 0,
+          "index": 4,
+          "seed": 1262391
+        },
+        {
+          "id": "prepared-train-6",
+          "family": 0,
+          "index": 5,
+          "seed": 1482008
+        },
+        {
+          "id": "prepared-train-7",
+          "family": 0,
+          "index": 6,
+          "seed": 1701625
+        },
+        {
+          "id": "prepared-train-8",
+          "family": 0,
+          "index": 7,
+          "seed": 1921242
+        },
+        {
+          "id": "prepared-train-9",
+          "family": 0,
+          "index": 8,
+          "seed": 2140859
+        },
+        {
+          "id": "prepared-train-10",
+          "family": 0,
+          "index": 9,
+          "seed": 2360476
+        },
+        {
+          "id": "prepared-train-11",
+          "family": 0,
+          "index": 10,
+          "seed": 2580093
+        },
+        {
+          "id": "prepared-train-12",
+          "family": 0,
+          "index": 11,
+          "seed": 2799710
+        },
+        {
+          "id": "prepared-train-13",
+          "family": 0,
+          "index": 12,
+          "seed": 3019327
+        },
+        {
+          "id": "prepared-train-14",
+          "family": 0,
+          "index": 13,
+          "seed": 3238944
+        },
+        {
+          "id": "prepared-train-15",
+          "family": 0,
+          "index": 14,
+          "seed": 3458561
+        },
+        {
+          "id": "prepared-train-16",
+          "family": 0,
+          "index": 15,
+          "seed": 3678178
+        },
+        {
+          "id": "prepared-train-17",
+          "family": 0,
+          "index": 16,
+          "seed": 3897795
+        },
+        {
+          "id": "prepared-train-18",
+          "family": 0,
+          "index": 17,
+          "seed": 4117412
+        },
+        {
+          "id": "prepared-train-19",
+          "family": 0,
+          "index": 18,
+          "seed": 4337029
+        },
+        {
+          "id": "prepared-train-20",
+          "family": 0,
+          "index": 19,
+          "seed": 4556646
+        },
+        {
+          "id": "prepared-train-21",
+          "family": 0,
+          "index": 20,
+          "seed": 4776263
+        },
+        {
+          "id": "prepared-train-22",
+          "family": 0,
+          "index": 21,
+          "seed": 4995880
+        },
+        {
+          "id": "prepared-train-23",
+          "family": 0,
+          "index": 22,
+          "seed": 5215497
+        },
+        {
+          "id": "prepared-train-24",
+          "family": 0,
+          "index": 23,
+          "seed": 5435114
+        }
+      ],
+      "holdout": [
+        {
+          "id": "prepared-holdout-1",
+          "family": 1,
+          "index": 200,
+          "seed": 73911399
+        },
+        {
+          "id": "prepared-holdout-2",
+          "family": 1,
+          "index": 201,
+          "seed": 77830676
+        },
+        {
+          "id": "prepared-holdout-3",
+          "family": 1,
+          "index": 202,
+          "seed": 81749953
+        },
+        {
+          "id": "prepared-holdout-4",
+          "family": 1,
+          "index": 203,
+          "seed": 85669230
+        },
+        {
+          "id": "prepared-holdout-5",
+          "family": 1,
+          "index": 204,
+          "seed": 89588507
+        },
+        {
+          "id": "prepared-holdout-6",
+          "family": 1,
+          "index": 205,
+          "seed": 93507784
+        },
+        {
+          "id": "prepared-holdout-7",
+          "family": 1,
+          "index": 206,
+          "seed": 97427061
+        },
+        {
+          "id": "prepared-holdout-8",
+          "family": 1,
+          "index": 207,
+          "seed": 101346338
+        },
+        {
+          "id": "prepared-holdout-9",
+          "family": 1,
+          "index": 208,
+          "seed": 105265615
+        },
+        {
+          "id": "prepared-holdout-10",
+          "family": 1,
+          "index": 209,
+          "seed": 109184892
+        },
+        {
+          "id": "prepared-holdout-11",
+          "family": 1,
+          "index": 210,
+          "seed": 113104169
+        },
+        {
+          "id": "prepared-holdout-12",
+          "family": 1,
+          "index": 211,
+          "seed": 117023446
+        },
+        {
+          "id": "prepared-holdout-13",
+          "family": 1,
+          "index": 212,
+          "seed": 120942723
+        },
+        {
+          "id": "prepared-holdout-14",
+          "family": 1,
+          "index": 213,
+          "seed": 124862000
+        },
+        {
+          "id": "prepared-holdout-15",
+          "family": 1,
+          "index": 214,
+          "seed": 128781277
+        },
+        {
+          "id": "prepared-holdout-16",
+          "family": 1,
+          "index": 215,
+          "seed": 132700554
+        },
+        {
+          "id": "prepared-holdout-17",
+          "family": 1,
+          "index": 216,
+          "seed": 136619831
+        },
+        {
+          "id": "prepared-holdout-18",
+          "family": 1,
+          "index": 217,
+          "seed": 140539108
+        },
+        {
+          "id": "prepared-holdout-19",
+          "family": 1,
+          "index": 218,
+          "seed": 144458385
+        },
+        {
+          "id": "prepared-holdout-20",
+          "family": 1,
+          "index": 219,
+          "seed": 148377662
+        },
+        {
+          "id": "prepared-holdout-21",
+          "family": 1,
+          "index": 220,
+          "seed": 152296939
+        },
+        {
+          "id": "prepared-holdout-22",
+          "family": 1,
+          "index": 221,
+          "seed": 156216216
+        },
+        {
+          "id": "prepared-holdout-23",
+          "family": 1,
+          "index": 222,
+          "seed": 160135493
+        },
+        {
+          "id": "prepared-holdout-24",
+          "family": 1,
+          "index": 223,
+          "seed": 164054770
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
