@@ -44744,5 +44744,350 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-finite-normal-capture-existence",
+      "adapter": "adapters/normal-capture-existence.cjs",
+      "evidence": "Public artificial one-tick fixed dual-support finite normal-force candidate search. For each actual N integrate vertical acceleration/height/velocity, intersect current share slew and per-foot caps, bound CoP along each outer support edge and intersect projected horizontal-force lower bound with isotropic force cap, then reject only strict next COM/capture margin disjointness. Retain unmodified existing capture-clip-box full solver otherwise and independently check each actual witness. Exact ordered normal witness array and selected result parity, fixed independent recipes vary support geometry, vertical caps, share rate, normals, motion, near-edge, rigid transforms and finite clocks. No private source/data, biomechanics, future recovery certification or production adoption.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "normal-train-1",
+          "family": 0,
+          "index": 0,
+          "seed": 785293
+        },
+        {
+          "id": "normal-train-2",
+          "family": 0,
+          "index": 1,
+          "seed": 1577212
+        },
+        {
+          "id": "normal-train-3",
+          "family": 0,
+          "index": 2,
+          "seed": 2369131
+        },
+        {
+          "id": "normal-train-4",
+          "family": 0,
+          "index": 3,
+          "seed": 3161050
+        },
+        {
+          "id": "normal-train-5",
+          "family": 0,
+          "index": 4,
+          "seed": 3952969
+        },
+        {
+          "id": "normal-train-6",
+          "family": 0,
+          "index": 5,
+          "seed": 4744888
+        },
+        {
+          "id": "normal-train-7",
+          "family": 0,
+          "index": 6,
+          "seed": 5536807
+        },
+        {
+          "id": "normal-train-8",
+          "family": 0,
+          "index": 7,
+          "seed": 6328726
+        },
+        {
+          "id": "normal-train-9",
+          "family": 0,
+          "index": 8,
+          "seed": 7120645
+        },
+        {
+          "id": "normal-train-10",
+          "family": 0,
+          "index": 9,
+          "seed": 7912564
+        },
+        {
+          "id": "normal-train-11",
+          "family": 0,
+          "index": 10,
+          "seed": 8704483
+        },
+        {
+          "id": "normal-train-12",
+          "family": 0,
+          "index": 11,
+          "seed": 9496402
+        },
+        {
+          "id": "normal-train-13",
+          "family": 0,
+          "index": 12,
+          "seed": 10288321
+        },
+        {
+          "id": "normal-train-14",
+          "family": 0,
+          "index": 13,
+          "seed": 11080240
+        },
+        {
+          "id": "normal-train-15",
+          "family": 0,
+          "index": 14,
+          "seed": 11872159
+        },
+        {
+          "id": "normal-train-16",
+          "family": 0,
+          "index": 15,
+          "seed": 12664078
+        },
+        {
+          "id": "normal-train-17",
+          "family": 0,
+          "index": 16,
+          "seed": 13455997
+        },
+        {
+          "id": "normal-train-18",
+          "family": 0,
+          "index": 17,
+          "seed": 14247916
+        },
+        {
+          "id": "normal-train-19",
+          "family": 0,
+          "index": 18,
+          "seed": 15039835
+        },
+        {
+          "id": "normal-train-20",
+          "family": 0,
+          "index": 19,
+          "seed": 15831754
+        },
+        {
+          "id": "normal-train-21",
+          "family": 0,
+          "index": 20,
+          "seed": 16623673
+        },
+        {
+          "id": "normal-train-22",
+          "family": 0,
+          "index": 21,
+          "seed": 17415592
+        },
+        {
+          "id": "normal-train-23",
+          "family": 0,
+          "index": 22,
+          "seed": 18207511
+        },
+        {
+          "id": "normal-train-24",
+          "family": 0,
+          "index": 23,
+          "seed": 18999430
+        },
+        {
+          "id": "normal-train-25",
+          "family": 0,
+          "index": 24,
+          "seed": 19791349
+        },
+        {
+          "id": "normal-train-26",
+          "family": 0,
+          "index": 25,
+          "seed": 20583268
+        },
+        {
+          "id": "normal-train-27",
+          "family": 0,
+          "index": 26,
+          "seed": 21375187
+        },
+        {
+          "id": "normal-train-28",
+          "family": 0,
+          "index": 27,
+          "seed": 22167106
+        },
+        {
+          "id": "normal-train-29",
+          "family": 0,
+          "index": 28,
+          "seed": 22959025
+        },
+        {
+          "id": "normal-train-30",
+          "family": 0,
+          "index": 29,
+          "seed": 23750944
+        }
+      ],
+      "holdout": [
+        {
+          "id": "normal-holdout-1",
+          "family": 1,
+          "index": 100,
+          "seed": 33449919
+        },
+        {
+          "id": "normal-holdout-2",
+          "family": 1,
+          "index": 101,
+          "seed": 40162022
+        },
+        {
+          "id": "normal-holdout-3",
+          "family": 1,
+          "index": 102,
+          "seed": 46874125
+        },
+        {
+          "id": "normal-holdout-4",
+          "family": 1,
+          "index": 103,
+          "seed": 53586228
+        },
+        {
+          "id": "normal-holdout-5",
+          "family": 1,
+          "index": 104,
+          "seed": 60298331
+        },
+        {
+          "id": "normal-holdout-6",
+          "family": 1,
+          "index": 105,
+          "seed": 67010434
+        },
+        {
+          "id": "normal-holdout-7",
+          "family": 1,
+          "index": 106,
+          "seed": 73722537
+        },
+        {
+          "id": "normal-holdout-8",
+          "family": 1,
+          "index": 107,
+          "seed": 80434640
+        },
+        {
+          "id": "normal-holdout-9",
+          "family": 1,
+          "index": 108,
+          "seed": 87146743
+        },
+        {
+          "id": "normal-holdout-10",
+          "family": 1,
+          "index": 109,
+          "seed": 93858846
+        },
+        {
+          "id": "normal-holdout-11",
+          "family": 1,
+          "index": 110,
+          "seed": 100570949
+        },
+        {
+          "id": "normal-holdout-12",
+          "family": 1,
+          "index": 111,
+          "seed": 107283052
+        },
+        {
+          "id": "normal-holdout-13",
+          "family": 1,
+          "index": 112,
+          "seed": 113995155
+        },
+        {
+          "id": "normal-holdout-14",
+          "family": 1,
+          "index": 113,
+          "seed": 120707258
+        },
+        {
+          "id": "normal-holdout-15",
+          "family": 1,
+          "index": 114,
+          "seed": 127419361
+        },
+        {
+          "id": "normal-holdout-16",
+          "family": 1,
+          "index": 115,
+          "seed": 134131464
+        },
+        {
+          "id": "normal-holdout-17",
+          "family": 1,
+          "index": 116,
+          "seed": 140843567
+        },
+        {
+          "id": "normal-holdout-18",
+          "family": 1,
+          "index": 117,
+          "seed": 147555670
+        },
+        {
+          "id": "normal-holdout-19",
+          "family": 1,
+          "index": 118,
+          "seed": 154267773
+        },
+        {
+          "id": "normal-holdout-20",
+          "family": 1,
+          "index": 119,
+          "seed": 160979876
+        },
+        {
+          "id": "normal-holdout-21",
+          "family": 1,
+          "index": 120,
+          "seed": 167691979
+        },
+        {
+          "id": "normal-holdout-22",
+          "family": 1,
+          "index": 121,
+          "seed": 174404082
+        },
+        {
+          "id": "normal-holdout-23",
+          "family": 1,
+          "index": 122,
+          "seed": 181116185
+        },
+        {
+          "id": "normal-holdout-24",
+          "family": 1,
+          "index": 123,
+          "seed": 187828288
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
