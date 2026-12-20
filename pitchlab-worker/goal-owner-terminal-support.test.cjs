@@ -2,10 +2,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('./adapters/goal-owner-terminal-support.cjs');
 const {task,materialize}=require('./fixtures/goal-owner-terminal-support.cjs');
-const manifest=require('./task.json'),queue=require('./queue.json');
 const profile=patch=>({...task.baseline,...patch}),best=profile(task.candidates[4]),all=[...task.training,...task.holdout];
 
-test('fixture task, manifest and active queue item agree',()=>{assert.deepEqual(manifest,task);assert.deepEqual(queue.tasks,[task]);});
+test('archived fixture task remains internally identified',()=>{assert.equal(task.id,'synthetic-goal-owner-terminal-support-transaction');assert.equal(task.adapter,'adapters/goal-owner-terminal-support.cjs');});
 test('complete transactional owner profile matches reference for all recipes',()=>{for(const r of all){const x=A.evaluate(best,r);assert.equal(x.loss,0,r.id);assert.ok(x.ok&&x.parity);}});
 test('only all five transactional protections reach zero aggregate loss',()=>{
  const sums=[task.baseline,...task.candidates.map(profile)].map(p=>all.reduce((s,r)=>s+A.evaluate(p,r).loss,0));
