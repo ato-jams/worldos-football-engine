@@ -7972,7 +7972,7 @@
     {
       "id": "synthetic-touch-recovery-attachment",
       "adapter": "adapters/touch-recovery-attachment.cjs",
-      "evidence": "Artificial same-tick TouchResult consumer state machine. Verifies exactly-once recovery attachment, live plan/event ownership, private-payload quarantine and touch->recovery->commit->finish phase ordering. No game source, Sites data, archive records, human measurements or physical-feasibility claim.",
+      "evidence": "Artificial same-tick TouchResult consumer state machine. Verifies exactly-once recovery attachment, live plan object/event ownership, no-contact and override rejection, private-payload quarantine, detached frozen output, and touch->recovery->commit->finish phase ordering. No game source, Sites data, archive records, human measurements or physical-feasibility claim.",
       "baseline": {
         "bind": 0,
         "consume": 0,
@@ -7985,112 +7985,112 @@
           "seed": 63127,
           "split": "train",
           "index": 0,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-02",
           "seed": 71046,
           "split": "train",
           "index": 1,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-03",
           "seed": 78965,
           "split": "train",
           "index": 2,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-04",
           "seed": 86884,
           "split": "train",
           "index": 3,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-05",
           "seed": 94803,
           "split": "train",
           "index": 4,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-06",
           "seed": 102722,
           "split": "train",
           "index": 5,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-07",
           "seed": 110641,
           "split": "train",
           "index": 6,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-08",
           "seed": 118560,
           "split": "train",
           "index": 7,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-09",
           "seed": 126479,
           "split": "train",
           "index": 8,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-10",
           "seed": 134398,
           "split": "train",
           "index": 9,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-11",
           "seed": 142317,
           "split": "train",
           "index": 10,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-12",
           "seed": 150236,
           "split": "train",
           "index": 11,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-13",
           "seed": 158155,
           "split": "train",
           "index": 12,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-14",
           "seed": 166074,
           "split": "train",
           "index": 13,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-15",
           "seed": 173993,
           "split": "train",
           "index": 14,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "train-16",
           "seed": 181912,
           "split": "train",
           "index": 15,
-          "maxViews": 5
+          "maxViews": 10
         }
       ],
       "holdout": [
@@ -8099,112 +8099,112 @@
           "seed": 94261,
           "split": "holdout",
           "index": 0,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-02",
           "seed": 102180,
           "split": "holdout",
           "index": 1,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-03",
           "seed": 110099,
           "split": "holdout",
           "index": 2,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-04",
           "seed": 118018,
           "split": "holdout",
           "index": 3,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-05",
           "seed": 125937,
           "split": "holdout",
           "index": 4,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-06",
           "seed": 133856,
           "split": "holdout",
           "index": 5,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-07",
           "seed": 141775,
           "split": "holdout",
           "index": 6,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-08",
           "seed": 149694,
           "split": "holdout",
           "index": 7,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-09",
           "seed": 157613,
           "split": "holdout",
           "index": 8,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-10",
           "seed": 165532,
           "split": "holdout",
           "index": 9,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-11",
           "seed": 173451,
           "split": "holdout",
           "index": 10,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-12",
           "seed": 181370,
           "split": "holdout",
           "index": 11,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-13",
           "seed": 189289,
           "split": "holdout",
           "index": 12,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-14",
           "seed": 197208,
           "split": "holdout",
           "index": 13,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-15",
           "seed": 205127,
           "split": "holdout",
           "index": 14,
-          "maxViews": 5
+          "maxViews": 10
         },
         {
           "id": "holdout-16",
           "seed": 213046,
           "split": "holdout",
           "index": 15,
-          "maxViews": 5
+          "maxViews": 10
         }
       ],
       "candidates": [
