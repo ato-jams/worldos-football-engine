@@ -10319,9 +10319,7 @@
       "batchSize": 2,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-boundary-velocity-envelope-prefilter",
       "adapter": "adapters/boundary-velocity-envelope.cjs",
@@ -10545,5 +10543,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
