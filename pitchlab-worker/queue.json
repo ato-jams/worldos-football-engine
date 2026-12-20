@@ -44098,9 +44098,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-affine-capture-clip-box",
       "adapter": "adapters/capture-clip-box.cjs",
@@ -44745,5 +44743,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
