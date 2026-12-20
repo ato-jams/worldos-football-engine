@@ -11211,9 +11211,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-weighted-cop-force-projection",
       "adapter": "adapters/weighted-cop-force-projection.cjs",
@@ -11437,5 +11435,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
