@@ -11434,9 +11434,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-variable-load-cop-interval",
       "adapter": "adapters/variable-load-cop-interval.cjs",
@@ -11660,5 +11658,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
