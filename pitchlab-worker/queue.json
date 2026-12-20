@@ -7966,9 +7966,7 @@
       "matrixShards": 5,
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-touch-recovery-attachment",
       "adapter": "adapters/touch-recovery-attachment.cjs",
@@ -8244,5 +8242,6 @@
       "minImprovement": 0.001,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
