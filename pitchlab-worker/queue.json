@@ -12532,9 +12532,7 @@
       "batchSize": 4,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-terminal-landing-nonoverlap-prefilter",
       "adapter": "adapters/terminal-landing-geometry.cjs",
@@ -13044,5 +13042,6 @@
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
