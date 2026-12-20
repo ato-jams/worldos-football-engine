@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('./adapters/multiresource-budget-envelope.cjs');
 const {task,materialize,canonicalRoots,WORK_UNITS,WORK_KINDS}=require('./fixtures/multiresource-budget-envelope.cjs');
-const manifest=require('./task.json');
+const queue=require('./queue.json');
 const profile=patch=>({...task.baseline,...patch}),best=profile(task.candidates[3]),all=[...task.training,...task.holdout];
 
 test('full contract matches the independent aggregate oracle for all 32 recipes',()=>{for(const r of all){const x=A.evaluate(best,r);assert.equal(x.loss,0,r.id);assert.ok(x.ok&&x.detached&&x.parity&&x.schemaValid);}});
@@ -23,4 +23,4 @@ test('unobservable capability returns unknown and fails closed with no telemetry
 test('snapshot is detached and recursively frozen',()=>{const x=A.execute(best,materialize(task.training[0])),q=x.snapshot;assert.ok(x.detached);for(const v of [q,q.calls,q.work,q.units,q.coverage,q.entries])assert.ok(Object.isFrozen(v));assert.ok(q.entries.every(Object.isFrozen));});
 test('larger per-kind credits cannot create more unknown-budget frames',()=>{for(const r of task.training){const f=materialize(r),b=structuredClone(f);for(const frame of b.frames)for(const k of WORK_KINDS)frame.work[k]+=20;const a=A.reference(f),z=A.reference(b),unknown=x=>x.rows.filter(q=>q.status==='unknown-budget').length;assert.ok(unknown(z)<=unknown(a),r.id);}});
 test('task contains 32 fixtures six profiles five views and no physical claim',()=>{assert.equal(task.training.length,16);assert.equal(task.holdout.length,16);assert.equal(task.candidates.length+1,6);assert.match(task.evidence,/No game source/);assert.match(task.evidence,/physical feasibility/);for(const r of all)assert.equal(A.evaluate(best,r).views,5);});
-test('queue manifest exactly matches the fixture-exported task',()=>assert.deepEqual(manifest,task));
+test('active or archived queue task exactly matches the fixture contract',()=>{const q=[...queue.tasks,...queue.completedTasks].find(x=>x.id===task.id);assert.deepEqual(q,task);});
