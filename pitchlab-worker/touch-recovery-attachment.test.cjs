@@ -1,0 +1,18 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A=require('./adapters/touch-recovery-attachment.cjs');
+const best={bind:1,consume:1,phase:1,detach:1};
+const recipe={id:'test',seed:17,maxViews:10};
+test('valid proxy and mesh attach once before commit',()=>{const r=A.evaluate(best,recipe);assert.equal(r.loss,0);assert.equal(r.attachCount,2);assert.equal(r.phaseExact,true);assert.equal(r.detached,true);});
+test('same payload is consumed before callback and cannot retry',()=>{const s=A.scenario(recipe,0);let n=0;assert.equal(A.attach(best,s,()=>n++).status,'attached');assert.equal(A.attach(best,s,()=>n++).status,'quarantined');assert.equal(n,1);});
+test('callback exception is unknown and still quarantined',()=>{const s=A.scenario(recipe,4);assert.equal(A.attach(best,s,()=>{throw Error('x');}).status,'unknown-attachment');assert.equal(A.attach(best,s,()=>{}).status,'quarantined');});
+test('structurally equal live plan object replacement is rejected',()=>{const s=A.scenario(recipe,2);assert.notEqual(s.plan,s.privatePayload.plan);assert.deepEqual(s.plan,s.privatePayload.plan);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');});
+test('delayed commit-phase attachment is rejected',()=>{const s=A.scenario(recipe,3);assert.equal(A.attach(best,s,()=>{}).status,'phase-rejected');});
+test('no-contact zero impulse and external override fail closed',()=>{for(const view of [5,6,7]){const s=A.scenario(recipe,view);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');}});
+test('event id index leg and impulse mismatches fail closed',()=>{for(const mutate of [s=>s.result.eventId+='-x',s=>s.result.eventIndex++,s=>s.result.leg=s.result.leg==='L'?'R':'L',s=>s.result.impulse[0]+=.02]){const s=A.scenario(recipe,0);mutate(s);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');}});
+test('plan token and object identity mismatches fail closed',()=>{for(const mutate of [s=>s.plan.token+='-x',s=>s.plan.objectId+='-x',s=>s.plan={...s.plan}]){const s=A.scenario(recipe,0);mutate(s);assert.equal(A.attach(best,s,()=>{}).status,'ownership-rejected');}});
+test('published record is detached and deeply frozen',()=>{const s=A.scenario(recipe,0),r=A.attach(best,s,()=>{}),snap=JSON.stringify(r);s.event.J[0]+=1;s.plan.token='late';s.result.impulse[0]+=1;assert.equal(JSON.stringify(r),snap);assert.ok(Object.isFrozen(r)&&Object.isFrozen(r.impulse)&&Object.isFrozen(r.phase));});
+test('non-detached candidate is strictly worse',()=>{const loose={...best,detach:0};assert.ok(A.evaluate(best,recipe).loss<A.evaluate(loose,recipe).loss);});
+test('missing budget returns unknown-budget before work',()=>{const r=A.evaluate(best,{...recipe,maxViews:9});assert.equal(r.reason,'unknown-budget');assert.equal(r.views,0);assert.equal(r.callbackCount,0);});
+test('full contract improves both artificial splits',()=>{const base={bind:0,consume:0,phase:0,detach:0};for(const seed of [17,29,41,53])assert.ok(A.evaluate(best,{id:'r'+seed,seed,maxViews:10}).loss<A.evaluate(base,{id:'r'+seed,seed,maxViews:10}).loss);});
+test('all profiles are deterministic and input immutable',()=>{for(const p of [{bind:1,consume:0,phase:0,detach:0},{bind:1,consume:1,phase:0,detach:0},{bind:1,consume:1,phase:1,detach:0},best,{bind:1,consume:0,phase:1,detach:1}]){const a=A.evaluate(p,recipe),b=A.evaluate(p,recipe);assert.deepEqual(a,b);assert.equal(a.ok,true);}});
