@@ -15914,9 +15914,7 @@
       "batchSize": 2,
       "minImprovement": 0.005,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-finite-contact-remainder-closure",
       "adapter": "adapters/finite-impact-remainder.cjs",
@@ -18625,5 +18623,6 @@
       "minImprovement": 0.02,
       "maxHoldoutRegression": 1e-8
     }
-  ]
+  ],
+  "tasks": []
 }
