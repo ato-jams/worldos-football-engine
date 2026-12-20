@@ -1,245 +1,245 @@
 {
-  "id": "synthetic-continuous-grid-budget-owner-transaction",
-  "adapter": "adapters/continuous-grid-budget-owner.cjs",
-  "evidence": "Public artificial continuous target-velocity and fixed-eight special-case support transaction. It validates label-free continuous vector planning, exact per-kind finite-budget preflight, owner/revision/event/leg binding, physical guard separation, atomic owner-shoe-only commit and replay quarantine under mirror and rigid transforms. No game source, Sites/archive records, human measurements, technique labels, human feasibility or runtime adoption claim.",
+  "id": "synthetic-c1-boundary-continuity",
+  "adapter": "adapters/c1-boundary-continuity.cjs",
+  "evidence": "Public artificial planar shoe boundary interpolation. It checks live position, linear velocity, orientation and angular velocity continuity, mirror/rigid equivariance, deterministic replay and exact finite-budget preflight. No game source, Sites/archive records, human measurements, technique labels or human-feasibility claim.",
   "baseline": {
-    "continuous": 0,
-    "preflight": 0,
-    "owner": 0,
-    "atomic": 0,
-    "replay": 0
+    "stateBoundary": 0,
+    "linearC1": 0,
+    "angularC1": 0,
+    "equivariant": 0,
+    "preflight": 0
   },
   "training": [
     {
       "id": "train-01",
       "split": "train",
-      "seed": 33191,
-      "index": 0
+      "index": 0,
+      "seed": 41081
     },
     {
       "id": "train-02",
       "split": "train",
-      "seed": 41070,
-      "index": 1
+      "index": 1,
+      "seed": 49000
     },
     {
       "id": "train-03",
       "split": "train",
-      "seed": 48949,
-      "index": 2
+      "index": 2,
+      "seed": 56919
     },
     {
       "id": "train-04",
       "split": "train",
-      "seed": 56828,
-      "index": 3
+      "index": 3,
+      "seed": 64838
     },
     {
       "id": "train-05",
       "split": "train",
-      "seed": 64707,
-      "index": 4
+      "index": 4,
+      "seed": 72757
     },
     {
       "id": "train-06",
       "split": "train",
-      "seed": 72586,
-      "index": 5
+      "index": 5,
+      "seed": 80676
     },
     {
       "id": "train-07",
       "split": "train",
-      "seed": 80465,
-      "index": 6
+      "index": 6,
+      "seed": 88595
     },
     {
       "id": "train-08",
       "split": "train",
-      "seed": 88344,
-      "index": 7
+      "index": 7,
+      "seed": 96514
     },
     {
       "id": "train-09",
       "split": "train",
-      "seed": 96223,
-      "index": 8
+      "index": 8,
+      "seed": 104433
     },
     {
       "id": "train-10",
       "split": "train",
-      "seed": 104102,
-      "index": 9
+      "index": 9,
+      "seed": 112352
     },
     {
       "id": "train-11",
       "split": "train",
-      "seed": 111981,
-      "index": 10
+      "index": 10,
+      "seed": 120271
     },
     {
       "id": "train-12",
       "split": "train",
-      "seed": 119860,
-      "index": 11
+      "index": 11,
+      "seed": 128190
     },
     {
       "id": "train-13",
       "split": "train",
-      "seed": 127739,
-      "index": 12
+      "index": 12,
+      "seed": 136109
     },
     {
       "id": "train-14",
       "split": "train",
-      "seed": 135618,
-      "index": 13
+      "index": 13,
+      "seed": 144028
     },
     {
       "id": "train-15",
       "split": "train",
-      "seed": 143497,
-      "index": 14
+      "index": 14,
+      "seed": 151947
     },
     {
       "id": "train-16",
       "split": "train",
-      "seed": 151376,
-      "index": 15
+      "index": 15,
+      "seed": 159866
     }
   ],
   "holdout": [
     {
       "id": "holdout-01",
       "split": "holdout",
-      "seed": 73117,
-      "index": 0
+      "index": 0,
+      "seed": 91009
     },
     {
       "id": "holdout-02",
       "split": "holdout",
-      "seed": 80996,
-      "index": 1
+      "index": 1,
+      "seed": 98928
     },
     {
       "id": "holdout-03",
       "split": "holdout",
-      "seed": 88875,
-      "index": 2
+      "index": 2,
+      "seed": 106847
     },
     {
       "id": "holdout-04",
       "split": "holdout",
-      "seed": 96754,
-      "index": 3
+      "index": 3,
+      "seed": 114766
     },
     {
       "id": "holdout-05",
       "split": "holdout",
-      "seed": 104633,
-      "index": 4
+      "index": 4,
+      "seed": 122685
     },
     {
       "id": "holdout-06",
       "split": "holdout",
-      "seed": 112512,
-      "index": 5
+      "index": 5,
+      "seed": 130604
     },
     {
       "id": "holdout-07",
       "split": "holdout",
-      "seed": 120391,
-      "index": 6
+      "index": 6,
+      "seed": 138523
     },
     {
       "id": "holdout-08",
       "split": "holdout",
-      "seed": 128270,
-      "index": 7
+      "index": 7,
+      "seed": 146442
     },
     {
       "id": "holdout-09",
       "split": "holdout",
-      "seed": 136149,
-      "index": 8
+      "index": 8,
+      "seed": 154361
     },
     {
       "id": "holdout-10",
       "split": "holdout",
-      "seed": 144028,
-      "index": 9
+      "index": 9,
+      "seed": 162280
     },
     {
       "id": "holdout-11",
       "split": "holdout",
-      "seed": 151907,
-      "index": 10
+      "index": 10,
+      "seed": 170199
     },
     {
       "id": "holdout-12",
       "split": "holdout",
-      "seed": 159786,
-      "index": 11
+      "index": 11,
+      "seed": 178118
     },
     {
       "id": "holdout-13",
       "split": "holdout",
-      "seed": 167665,
-      "index": 12
+      "index": 12,
+      "seed": 186037
     },
     {
       "id": "holdout-14",
       "split": "holdout",
-      "seed": 175544,
-      "index": 13
+      "index": 13,
+      "seed": 193956
     },
     {
       "id": "holdout-15",
       "split": "holdout",
-      "seed": 183423,
-      "index": 14
+      "index": 14,
+      "seed": 201875
     },
     {
       "id": "holdout-16",
       "split": "holdout",
-      "seed": 191302,
-      "index": 15
+      "index": 15,
+      "seed": 209794
     }
   ],
   "candidates": [
     {
-      "continuous": 1,
-      "preflight": 0,
-      "owner": 0,
-      "atomic": 0,
-      "replay": 0
+      "stateBoundary": 1,
+      "linearC1": 0,
+      "angularC1": 0,
+      "equivariant": 0,
+      "preflight": 0
     },
     {
-      "continuous": 1,
-      "preflight": 1,
-      "owner": 0,
-      "atomic": 0,
-      "replay": 0
+      "stateBoundary": 1,
+      "linearC1": 1,
+      "angularC1": 0,
+      "equivariant": 0,
+      "preflight": 0
     },
     {
-      "continuous": 1,
-      "preflight": 1,
-      "owner": 1,
-      "atomic": 0,
-      "replay": 0
+      "stateBoundary": 1,
+      "linearC1": 1,
+      "angularC1": 1,
+      "equivariant": 0,
+      "preflight": 0
     },
     {
-      "continuous": 1,
-      "preflight": 1,
-      "owner": 1,
-      "atomic": 1,
-      "replay": 0
+      "stateBoundary": 1,
+      "linearC1": 1,
+      "angularC1": 1,
+      "equivariant": 1,
+      "preflight": 0
     },
     {
-      "continuous": 1,
-      "preflight": 1,
-      "owner": 1,
-      "atomic": 1,
-      "replay": 1
+      "stateBoundary": 1,
+      "linearC1": 1,
+      "angularC1": 1,
+      "equivariant": 1,
+      "preflight": 1
     }
   ],
   "batchSize": 5,
