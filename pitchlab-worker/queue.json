@@ -45608,5 +45608,146 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-leg-centerline-clearance-prefilter",
+      "adapter": "adapters/leg-centerline-bound.cjs",
+      "evidence": "Public standalone artificial 3D simultaneous thigh/shin centerline distances; AABB necessary-condition preclear with exact quadratic fallback, independent triangle oracle and bounded numerical ambiguity. No production or observed values. Any game adoption requires separate source correspondence and regression.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "leg-centerline-train-1",
+          "family": 0,
+          "seed": 1234567
+        },
+        {
+          "id": "leg-centerline-train-2",
+          "family": 0,
+          "seed": 1580245
+        },
+        {
+          "id": "leg-centerline-train-3",
+          "family": 0,
+          "seed": 1925923
+        },
+        {
+          "id": "leg-centerline-train-4",
+          "family": 0,
+          "seed": 2271601
+        },
+        {
+          "id": "leg-centerline-train-5",
+          "family": 0,
+          "seed": 2617279
+        },
+        {
+          "id": "leg-centerline-train-6",
+          "family": 0,
+          "seed": 2962957
+        },
+        {
+          "id": "leg-centerline-train-7",
+          "family": 0,
+          "seed": 3308635
+        },
+        {
+          "id": "leg-centerline-train-8",
+          "family": 0,
+          "seed": 3654313
+        },
+        {
+          "id": "leg-centerline-train-9",
+          "family": 0,
+          "seed": 3999991
+        },
+        {
+          "id": "leg-centerline-train-10",
+          "family": 0,
+          "seed": 4345669
+        },
+        {
+          "id": "leg-centerline-train-11",
+          "family": 0,
+          "seed": 4691347
+        },
+        {
+          "id": "leg-centerline-train-12",
+          "family": 0,
+          "seed": 5037025
+        }
+      ],
+      "holdout": [
+        {
+          "id": "leg-centerline-holdout-1",
+          "family": 1,
+          "seed": 92893712
+        },
+        {
+          "id": "leg-centerline-holdout-2",
+          "family": 1,
+          "seed": 95228645
+        },
+        {
+          "id": "leg-centerline-holdout-3",
+          "family": 1,
+          "seed": 97563578
+        },
+        {
+          "id": "leg-centerline-holdout-4",
+          "family": 1,
+          "seed": 99898511
+        },
+        {
+          "id": "leg-centerline-holdout-5",
+          "family": 1,
+          "seed": 102233444
+        },
+        {
+          "id": "leg-centerline-holdout-6",
+          "family": 1,
+          "seed": 104568377
+        },
+        {
+          "id": "leg-centerline-holdout-7",
+          "family": 1,
+          "seed": 106903310
+        },
+        {
+          "id": "leg-centerline-holdout-8",
+          "family": 1,
+          "seed": 109238243
+        },
+        {
+          "id": "leg-centerline-holdout-9",
+          "family": 1,
+          "seed": 111573176
+        },
+        {
+          "id": "leg-centerline-holdout-10",
+          "family": 1,
+          "seed": 113908109
+        },
+        {
+          "id": "leg-centerline-holdout-11",
+          "family": 1,
+          "seed": 116243042
+        },
+        {
+          "id": "leg-centerline-holdout-12",
+          "family": 1,
+          "seed": 118577975
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
