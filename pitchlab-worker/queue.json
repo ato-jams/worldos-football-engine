@@ -45606,9 +45606,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-leg-centerline-clearance-prefilter",
       "adapter": "adapters/leg-centerline-bound.cjs",
@@ -45749,5 +45747,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
