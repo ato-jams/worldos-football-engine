@@ -45748,5 +45748,146 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-coupled-contact-yaw-cone-prefilter",
+      "adapter": "adapters/coupled-contact-yaw-cone.cjs",
+      "evidence": "Public standalone artificial vertex pressure and shear cone LP with fixed per-foot force, pressure moments and yaw moment; inner/outer octagonal brackets and redundant center-relative torsion cap; no human or protected production data.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-0",
+          "seed": 7411,
+          "family": 0
+        },
+        {
+          "id": "train-1",
+          "seed": 16164,
+          "family": 0
+        },
+        {
+          "id": "train-2",
+          "seed": 24917,
+          "family": 0
+        },
+        {
+          "id": "train-3",
+          "seed": 33670,
+          "family": 0
+        },
+        {
+          "id": "train-4",
+          "seed": 42423,
+          "family": 0
+        },
+        {
+          "id": "train-5",
+          "seed": 51176,
+          "family": 0
+        },
+        {
+          "id": "train-6",
+          "seed": 59929,
+          "family": 0
+        },
+        {
+          "id": "train-7",
+          "seed": 68682,
+          "family": 0
+        },
+        {
+          "id": "train-8",
+          "seed": 77435,
+          "family": 0
+        },
+        {
+          "id": "train-9",
+          "seed": 86188,
+          "family": 0
+        },
+        {
+          "id": "train-10",
+          "seed": 94941,
+          "family": 0
+        },
+        {
+          "id": "train-11",
+          "seed": 103694,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-0",
+          "seed": 941223,
+          "family": 1
+        },
+        {
+          "id": "holdout-1",
+          "seed": 953154,
+          "family": 1
+        },
+        {
+          "id": "holdout-2",
+          "seed": 965085,
+          "family": 1
+        },
+        {
+          "id": "holdout-3",
+          "seed": 977016,
+          "family": 1
+        },
+        {
+          "id": "holdout-4",
+          "seed": 988947,
+          "family": 1
+        },
+        {
+          "id": "holdout-5",
+          "seed": 1000878,
+          "family": 1
+        },
+        {
+          "id": "holdout-6",
+          "seed": 1012809,
+          "family": 1
+        },
+        {
+          "id": "holdout-7",
+          "seed": 1024740,
+          "family": 1
+        },
+        {
+          "id": "holdout-8",
+          "seed": 1036671,
+          "family": 1
+        },
+        {
+          "id": "holdout-9",
+          "seed": 1048602,
+          "family": 1
+        },
+        {
+          "id": "holdout-10",
+          "seed": 1060533,
+          "family": 1
+        },
+        {
+          "id": "holdout-11",
+          "seed": 1072464,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
