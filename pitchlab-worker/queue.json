@@ -46028,5 +46028,126 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-dual-support-pressure-yaw-prefilter",
+      "adapter": "adapters/dual-support-pressure-yaw.cjs",
+      "evidence": "Public artificial planar two-foot fixed per-foot net force and aggregate pressure first moments; outer cone residual shear variance, pressure-conditioned Jensen + Cauchy-Schwarz yaw necessary bound with bounded near-common force ratios, retained prior PR114 gate and inner/outer LP fallback for nonrejected/unsupported. Independent train/holdout seeds and contour poses, known direct witnesses, phase-I oracle classification incl unknown, strict boundary tolerance. Loss=100 per LP start + pivots + 12 per disk-bound check proxy /1000. No private traces, game runtime, human measurements, or production adoption.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "dual-pressure-yaw-train-0",
+          "seed": 73657,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-1",
+          "seed": 82934,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-2",
+          "seed": 92211,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-3",
+          "seed": 101488,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-4",
+          "seed": 110765,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-5",
+          "seed": 120042,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-6",
+          "seed": 129319,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-7",
+          "seed": 138596,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-8",
+          "seed": 147873,
+          "family": 0
+        },
+        {
+          "id": "dual-pressure-yaw-train-9",
+          "seed": 157150,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "dual-pressure-yaw-holdout-0",
+          "seed": 46147211,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-1",
+          "seed": 46206628,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-2",
+          "seed": 46266045,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-3",
+          "seed": 46325462,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-4",
+          "seed": 46384879,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-5",
+          "seed": 46444296,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-6",
+          "seed": 46503713,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-7",
+          "seed": 46563130,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-8",
+          "seed": 46622547,
+          "family": 1
+        },
+        {
+          "id": "dual-pressure-yaw-holdout-9",
+          "seed": 46681964,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
