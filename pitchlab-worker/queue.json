@@ -45888,5 +45888,146 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-pressure-conditioned-yaw-prefilter",
+      "adapter": "adapters/pressure-conditioned-yaw.cjs",
+      "evidence": "Public artificial planar single-loaded-foot fixed normal and net shear plus pressure first moment. Prior completed coupled contact yaw gate/inner-outer octagonal LP versus pressure-conditioned torque necessary Cauchy-Schwarz bound from weighted tangent residual variance and enclosing disk. Same full LP fallback for unsupported or not rejected; no claim of full feasibility, human data, production adoption, or game execution speed. Fresh synthetic independent train and holdout seeds; preserve LP classes, known witness, false accept/reject. Loss=100 per LP start + pivots + 8 per disk bound proxy, scaled /1000.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "pressure-yaw-train-0",
+          "seed": 17227,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-1",
+          "seed": 22968,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-2",
+          "seed": 28709,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-3",
+          "seed": 34450,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-4",
+          "seed": 40191,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-5",
+          "seed": 45932,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-6",
+          "seed": 51673,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-7",
+          "seed": 57414,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-8",
+          "seed": 63155,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-9",
+          "seed": 68896,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-10",
+          "seed": 74637,
+          "family": 0
+        },
+        {
+          "id": "pressure-yaw-train-11",
+          "seed": 80378,
+          "family": 0
+        }
+      ],
+      "holdout": [
+        {
+          "id": "pressure-yaw-holdout-0",
+          "seed": 47115731,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-1",
+          "seed": 47148612,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-2",
+          "seed": 47181493,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-3",
+          "seed": 47214374,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-4",
+          "seed": 47247255,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-5",
+          "seed": 47280136,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-6",
+          "seed": 47313017,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-7",
+          "seed": 47345898,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-8",
+          "seed": 47378779,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-9",
+          "seed": 47411660,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-10",
+          "seed": 47444541,
+          "family": 1
+        },
+        {
+          "id": "pressure-yaw-holdout-11",
+          "seed": 47477422,
+          "family": 1
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
