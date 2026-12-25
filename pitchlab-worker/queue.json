@@ -45886,9 +45886,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-pressure-conditioned-yaw-prefilter",
       "adapter": "adapters/pressure-conditioned-yaw.cjs",
@@ -46029,5 +46027,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
