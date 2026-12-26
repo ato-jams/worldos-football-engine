@@ -46735,9 +46735,7 @@
       "batchSize": 1,
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-fractional-contact-force-flow-contract",
       "adapter": "adapters/fractional-impact-flow.cjs",
@@ -46830,5 +46828,6 @@
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
