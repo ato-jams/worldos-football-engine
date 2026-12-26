@@ -12,7 +12,7 @@ MATCHES={'1925299':'0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c3
 FPS=25
 JOINTS='nose neck lEye rEye lEar rEar lShoulder rShoulder lElbow rElbow lWrist rWrist lThumb rThumb lPinky rPinky midHip lHip rHip lKnee rKnee lAnkle rAnkle lHeel rHeel lBigToe rBigToe lSmallToe rSmallToe'.split()
 POINTS={'midHip':'pelvis','lAnkle':'left_ankle','rAnkle':'right_ankle'}
-SCHEMA='pitchlab-motion-batch/v1'
+SCHEMA='pitchlab-motion-batch/v2'
 def sha(path):
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def write(path,obj):
@@ -66,7 +66,7 @@ def read_windows(archive, match, selected):
 def render(c, rows, match, source_hash, provenance):
     frames=[]; missing=Counter(); csvstream=io.StringIO(newline='')
     writer=csv.writer(csvstream,lineterminator='\n')
-    header=['frame','time_s']+[f'{prefix}_{a}_m' for prefix in POINTS.values() for a in 'xyz']+['ball_x_m','ball_y_m','ball_z_m','note']
+    header=['frame','time_s']+[f'{prefix}_{a}_m' for prefix in POINTS.values() for a in 'xy']+['ball_x_m','ball_y_m','ball_z_m','note']
     writer.writerow(header)
     for frame in range(c['first'],c['last']+1):
         row=rows.get(frame)
@@ -77,7 +77,7 @@ def render(c, rows, match, source_hash, provenance):
         for name,prefix in POINTS.items():
             point=finite_xyz((joints.get(name) or {}).get('xyz'))
             if point is None: absent.append(prefix)
-            vals.extend(point or [None]*3)
+            vals.extend(point[:2] if point else [None]*2)
         ball_data=row.get('ball_data') or {}
         ball=finite_xyz([ball_data.get(a) for a in 'xyz']) if ball_data.get('is_detected') else None
         if ball is None:absent.append('ball')
@@ -93,7 +93,7 @@ def render(c, rows, match, source_hash, provenance):
     if n-missing['pelvis']<math.ceil(n*.7):return None,'target pelvis observed in fewer than 70% of frames'
     pid=c['id']
     event=f"試合 {match}、phases_of_play index {c['phase']}、前後半区分 {c['period']}、元イベント {c['event']}、元姿勢フレーム {c['first']}–{c['last']}"
-    condition=f"SkillCorner/PySport MIT。姿勢25 Hz・イベント10 Hz、5/2倍して半フレームは後ろへ丸める。基準は姿勢フレーム {c['base']}（元イベント開始の近似。球接触の確定ではない）。座標は提供元の固定ピッチ座標m（軸変換・補間なし）。ZIP SHA-256 {source_hash}。"
+    condition=f"SkillCorner/PySport MIT。姿勢25 Hz・イベント10 Hz、5/2倍して半フレームは後ろへ丸める。基準は姿勢フレーム {c['base']}（元イベント開始の近似。球接触の確定ではない）。XYは提供元のピッチ中央原点・長辺X/短辺Y・m。選手Zは体内の相対高さなのでCSVには入れず再現JSONに原値を保持。球Zは提供元推定値。元のXY追跡は10 Hzから25 Hzへ補間済み（本処理では補間なし）。ZIP SHA-256 {source_hash}。"
     note=f"元注釈 {c['label']}（{c['start']} → {c['end']}）。匿名対象P1の骨盤・足首・球を {n} 標本収録。欠測標本数: {dict(missing)}。映像由来推定値であり、靴面・接地・接触力は判別していない。確認担当が観測と適用範囲を照合すること。"
     record=dict(kind='series',playId=pid,title=f"SkillCorner {match} PH{c['phase']} {c['label']}・時系列",origin='映像推定',source=provenance['pose_url'],locator=event,conditions=condition,notes=note,csv=csvstream.getvalue(),status='未確認',review='')
     return dict(record=record,source=dict(**provenance,match=match,phase=c['phase'],period=c['period'],event=c['event'],frames=[c['first'],c['last']],base=c['base'],missing=dict(missing)),replay=dict(fps=FPS,joints=JOINTS,frames=frames)),None
