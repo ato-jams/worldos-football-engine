@@ -20,3 +20,6 @@ guaranteed. A failed batch does not replace the last published snapshot. No exte
 
 ## Native parallel execution
 The pinned numerical engine, seed sequence, ES update order and holdout stay unchanged. Independent episodes run in native Node worker threads (up to eight, based on available CPUs), with deterministic result ordering and the same per-generation and holdout guards. Each checkpoint window reuses its thread pool. An exact serial/parallel checkpoint and evaluation comparison is required in CI; malformed checkpoints fail closed. The published model remains experimental and the 3D ball / reduced planar body distinction remains unchanged.
+
+## Reward revision R2
+Possession transfer: +3/-3; signed progress differential: 0.05 per metre. Goal, out, excessive-touch penalty and physical guards unchanged. R2 uses a new fingerprint and state branch, preserving the prior branch. Only verified old weights transfer; generation, episodes and reward history start separately at zero. Old and new reward scores are not comparable.
