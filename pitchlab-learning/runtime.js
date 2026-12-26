@@ -233,6 +233,7 @@ function step(m,input=null,policy=null){
  if(m.outcome!=='running')return m;
  // Both actors sample the same historical world; each knows only its own
  // present proprioception and executed intent. No opponent private intent.
+ // The current controlled-ball position is available only to its holder.
  if(!m.latency){m.latency={history:[],pending:[null,null],vision:24,motor:12};for(const a of m.players){const aim=[Math.cos(a.heading),Math.sin(a.heading)];a.command={move:[0,0],aim,face:aim,touch:0,kind:'準備',observedTick:null};a.intent=null;}}
  const L=m.latency;
  for(let i=0;i<2;i++){const q=L.pending[i];if(q&&q.due===m.tick){const a=m.players[i];a.command=q.command;a.intent=a.command.intent??null;L.pending[i]=null;}}
@@ -240,12 +241,18 @@ function step(m,input=null,policy=null){
   const now=observe(m);L.history.push(now);
   while(L.history.length>1&&L.history[1].tick<=m.tick-L.vision)L.history.shift();
   const past=L.history[0],order=m.reverse?[1,0]:[0,1];
+  // Same conservative control predicate used by the reward observer.
+  // Last touch alone is insufficient; the ball must remain controllably near.
+  const gaps=now.players.map(p=>len(sub(p.p,v2(now.ball.p))));
+  const k=gaps[0]<=gaps[1]?0:1;
+  const holder=gaps[k]<.9&&gaps[1-k]-gaps[k]>.12&&m.lastTouch===k&&len(v2(now.ball.v))<4.4?k:null;
   for(const i of order){
    const a=m.players[i],players=past.players.map((p,j)=>j===i?now.players[i]:({...p,intent:null}));
-   const obs={tick:m.tick,sensedTick:past.tick,ball:past.ball,players};
+   const ballTick=i===holder?now.tick:past.tick;
+   const obs={tick:m.tick,sensedTick:past.tick,ballTick,ball:{p:i===holder?now.ball.p:past.ball.p,v:past.ball.v},players};
    const isManual=i===0&&input,base=isManual?manual(input,a):cpu(obs,i);
    const command=policy&&policy[i]&&!isManual?policy[i](obs,i,base):base;
-   L.pending[i]={due:m.tick+L.motor,command:{...command,observedTick:isManual?null:past.tick,decisionTick:m.tick,executeTick:m.tick+L.motor}};
+   L.pending[i]={due:m.tick+L.motor,command:{...command,observedTick:isManual?null:past.tick,ballObservedTick:isManual?null:ballTick,decisionTick:m.tick,executeTick:m.tick+L.motor}};
   }
   m.decisions++;
  }
@@ -326,8 +333,8 @@ function episode(spec,weights=null,opponent=null,reverse=false){
 }
 
 
-const key="pitchlab.learn."+ "a742c79d8f16f8f009d06df3";
-const fingerprint="a742c79d8f16f8f009d06df3";
+const key="pitchlab.learn."+ "b549d83e425c379a6201c650";
+const fingerprint="b549d83e425c379a6201c650";
 
 function valid(m){return !!m&&m.schema===1&&m.fingerprint===fingerprint&&Number.isInteger(m.generation)&&m.generation>=0&&m.generation<=1000000&&Array.isArray(m.weights)&&m.weights.length===N&&m.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isFinite(m.totalEpisodes)&&Number.isInteger(m.totalEpisodes)&&m.totalEpisodes>=0}
 function initial(){return {schema:1,fingerprint,generation:0,totalEpisodes:0,weights:Array(N).fill(0),last:null}}
