@@ -1,0 +1,116 @@
+name: PitchLab learning-ready observation sequences
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Source format (select correct lane for manual regeneration)
+        type: choice
+        options: [all, tracking, pose, metrica]
+        default: all
+      source_id:
+        description: Optional exact source ID to regenerate an expired dataset
+        type: string
+        required: false
+        default: ''
+      continuous:
+        description: Immediately continue the lane while progress is made
+        type: boolean
+        default: true
+  schedule:
+    - cron: '4-59/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-motion/learning_dataset.py'
+      - 'pitchlab-motion/test_learning_dataset.py'
+      - '.github/workflows/pitchlab-learning-data.yml'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  convert:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_LEARNING_DATA_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.lane != 'all' && format('["{0}"]', inputs.lane) || '["tracking","pose","metrica"]') }}
+    concurrency:
+      group: pitchlab-learning-data-${{ matrix.kind }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned array library
+        run: python -m pip install numpy==2.3.5
+      - name: Verify no leakage, missing masks, split and shard coverage
+        run: cd pitchlab-motion && python -m unittest -v test_learning_dataset test_full_match
+      - name: Read verified corpus and completed learning manifests
+        run: |
+          git fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
+          git worktree add --detach "$RUNNER_TEMP/motion-output" origin/pitchlab-motion-output
+      - name: Materialize one verified whole-source dataset
+        id: dataset
+        env:
+          REQUESTED: ${{ inputs.source_id }}
+          LANE: ${{ matrix.kind }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$REQUESTED" ]]; then args+=(--source-id "$REQUESTED"); fi
+          python pitchlab-motion/learning_dataset.py collect --kind "$LANE" --cache "$RUNNER_TEMP/learning-cache" --corpus "$RUNNER_TEMP/motion-output/match-corpus-v1" --existing "$RUNNER_TEMP/motion-output/learning-dataset-v1" --stage "$RUNNER_TEMP/learning-stage" --progress "$RUNNER_TEMP/learning-progress.json" "${args[@]}"
+          id=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_id"] or "")' "$RUNNER_TEMP/learning-progress.json")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Archive verified NPZ shards (seven-day retention)
+        id: artifact
+        if: steps.dataset.outputs.id != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-${{ steps.dataset.outputs.id }}
+          path: ${{ runner.temp }}/learning-stage/${{ steps.dataset.outputs.id }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Save immutable manifest and artifact receipt to output branch
+        if: steps.dataset.outputs.id != ''
+        env:
+          SOURCE_ID: ${{ steps.dataset.outputs.id }}
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/motion-output"
+          stage="$RUNNER_TEMP/learning-stage/$SOURCE_ID"
+          root="$w/learning-dataset-v1"
+          receipt="$RUNNER_TEMP/learning-receipt.json"
+          python pitchlab-motion/learning_dataset.py receipt --path "$receipt" --manifest "$stage/manifest.json" --source-id "$SOURCE_ID" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --artifact-id "$ARTIFACT_ID" --artifact-digest "$ARTIFACT_DIGEST" --artifact-url "$ARTIFACT_URL"
+          git -C "$w" config user.name "github-actions[bot]"
+          git -C "$w" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in {1..12}; do
+            git -C "$w" fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
+            git -C "$w" reset --hard origin/pitchlab-motion-output
+            git -C "$w" clean -fd
+            out="$root/sources/$SOURCE_ID"
+            mkdir -p "$out/receipts"
+            if [[ -e "$out/manifest.json" ]]; then cmp "$stage/manifest.json" "$out/manifest.json"; else cp "$stage/manifest.json" "$out/manifest.json"; fi
+            cp "$receipt" "$out/receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+            python pitchlab-motion/learning_dataset.py index --root "$root" --corpus "$w/match-corpus-v1"
+            git -C "$w" add learning-dataset-v1
+            if git -C "$w" diff --cached --quiet; then exit 0; fi
+            git -C "$w" commit -m "Learning sequences: $SOURCE_ID"
+            if git -C "$w" push origin HEAD:refs/heads/pitchlab-motion-output; then exit 0; fi
+            sleep "$((1 + RANDOM % 3))"
+          done
+          exit 1
+      - name: Continue this lane independently when a new dataset is archived
+        if: success() && steps.dataset.outputs.id != '' && (github.event_name != 'workflow_dispatch' || (inputs.continuous && inputs.source_id == ''))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.kind }}
+        run: gh workflow run pitchlab-learning-data.yml --repo "$GITHUB_REPOSITORY" --ref main -f lane="$LANE" -f continuous=true
