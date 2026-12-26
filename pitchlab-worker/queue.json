@@ -46577,5 +46577,166 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-endpoint-reduced-com-yaw-contact-impulse",
+      "adapter": "adapters/reduced-contact-impulse.cjs",
+      "evidence": "Artificial sphere collision and diagonalized effective-world-point reaction: equal COM impulse -J/M, optional frozen axial yaw impulse -(z×r)·J/Iyaw, and relative mobility K=(1/mEff-1/M)I-a aᵀ/Iyaw with strict positive definiteness. Preserve old world shoe response and ball impulse; explicit zero-external-impulse premise. Same physical-admission guard on old omitted-COM proposal and split candidate: withheld invalid proposal has no committed state. Loss fraction of verified in-scope closing-contact opportunities withheld. Independent particles/bisection and orthogonal-mode energy oracle; different seeded geometry/mass/velocity holdout, rotational/reflection/boost checks, wrong double recoil and wrong time negatives. Partial-time drift only in translational synthetic domain, yaw endpoint only; no ground support, full 3D articulated or measured-human claim, no private source/data.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "training-impulse-0",
+          "family": 0,
+          "seed": 228197,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "training-impulse-1",
+          "family": 0,
+          "seed": 280336,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "training-impulse-2",
+          "family": 0,
+          "seed": 332475,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "training-impulse-3",
+          "family": 0,
+          "seed": 384614,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "training-impulse-4",
+          "family": 0,
+          "seed": 436753,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "training-impulse-5",
+          "family": 0,
+          "seed": 488892,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "training-impulse-6",
+          "family": 0,
+          "seed": 541031,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "training-impulse-7",
+          "family": 0,
+          "seed": 593170,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "training-impulse-8",
+          "family": 0,
+          "seed": 645309,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "training-impulse-9",
+          "family": 0,
+          "seed": 697448,
+          "count": 240,
+          "yaw": true
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-impulse-0",
+          "family": 1,
+          "seed": 87108719,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "holdout-impulse-1",
+          "family": 1,
+          "seed": 87160858,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "holdout-impulse-2",
+          "family": 1,
+          "seed": 87212997,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "holdout-impulse-3",
+          "family": 1,
+          "seed": 87265136,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "holdout-impulse-4",
+          "family": 1,
+          "seed": 87317275,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "holdout-impulse-5",
+          "family": 1,
+          "seed": 87369414,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "holdout-impulse-6",
+          "family": 1,
+          "seed": 87421553,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "holdout-impulse-7",
+          "family": 1,
+          "seed": 87473692,
+          "count": 240,
+          "yaw": true
+        },
+        {
+          "id": "holdout-impulse-8",
+          "family": 1,
+          "seed": 87525831,
+          "count": 240,
+          "yaw": false
+        },
+        {
+          "id": "holdout-impulse-9",
+          "family": 1,
+          "seed": 87577970,
+          "count": 240,
+          "yaw": true
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.1,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
