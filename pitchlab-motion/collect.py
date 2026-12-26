@@ -142,7 +142,9 @@ def publish(output,index,successes,rejected):
             item['replay_sha256']=sha(replay);item['replay_path']=f'replays/{pid}.json'
             records.append(item)
         path=output/'batches'/f'{batch_id}.json';write(path,dict(schema=SCHEMA,batch_id=batch_id,items=records))
-        index['batches'].append(dict(id=batch_id,count=len(records),sha256=sha(path)))
+        entry=dict(id=batch_id,count=len(records),sha256=sha(path))
+        if all(item['source'].get('gk_evidence') for item in records):entry['specialist']='gk'
+        index['batches'].append(entry)
         index['done'].extend(item['record']['playId'] for item in records)
     index['rejected'].extend(rejected)
     if successes or rejected or not index_path.exists():write(index_path,index)

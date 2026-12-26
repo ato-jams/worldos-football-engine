@@ -1,0 +1,61 @@
+name: PitchLab GK save specialist
+on:
+  workflow_dispatch:
+    inputs:
+      continuous:
+        description: Continue immediately while specialist candidates remain
+        type: boolean
+        default: true
+  schedule:
+    - cron: '4-59/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-motion/collect.py'
+      - 'pitchlab-motion/merge_checkpoint.py'
+      - 'pitchlab-motion/run_specialist.sh'
+      - 'pitchlab-motion/test_checkpoint.py'
+      - 'pitchlab-motion/SKILLCORNER-LICENSE.txt'
+      - 'pitchlab-motion/collect_gk.py'
+      - 'pitchlab-motion/collect_tracking.py'
+      - 'pitchlab-motion/tracking-sources.json'
+      - 'pitchlab-motion/test_gk.py'
+      - '.github/workflows/pitchlab-motion-gk.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: pitchlab-motion-gk
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_MOTION_GK_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test specialist extraction and concurrent checkpoints
+        run: cd pitchlab-motion && python3 -m unittest -v test_gk test_checkpoint
+      - name: Restore specialist source cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pitchlab-gk-cache
+          key: pitchlab-gk-a62e1ec-4340d27-e706dd5-v1
+      - name: Open shared append-only output
+        run: |
+          git fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
+          git worktree add --detach "${RUNNER_TEMP}/motion-output" origin/pitchlab-motion-output
+      - name: Collect specialist batches and publish each checkpoint
+        id: collect
+        run: bash pitchlab-motion/run_specialist.sh gk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pitchlab-gk-index
+          path: ${{ runner.temp }}/motion-output/motion-output-v2/index.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Continue this specialist independently
+        if: steps.collect.outputs.more == 'true' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pitchlab-motion-gk.yml --repo "$GITHUB_REPOSITORY" --ref main -f continuous=true

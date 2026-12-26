@@ -4,6 +4,7 @@ kind="${1:?collector kind required}"
 case "$kind" in
   pose) collector=collect.py ;;
   tracking) collector=collect_tracking.py ;;
+  gk) collector=collect_gk.py ;;
   *) exit 2 ;;
 esac
 worktree="$RUNNER_TEMP/motion-output"
