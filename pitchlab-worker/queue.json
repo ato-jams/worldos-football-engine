@@ -46289,9 +46289,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-support-transition-load-topology",
       "adapter": "adapters/support-transition-load-guard.cjs",
@@ -46435,5 +46433,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
