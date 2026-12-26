@@ -231,7 +231,24 @@ function crossing(a,b,r){
 }
 function step(m,input=null,policy=null){
  if(m.outcome!=='running')return m;
- if(m.tick%DEC===0){const obs=observe(m),order=m.reverse?[1,0]:[0,1];for(const i of order){const a=m.players[i];const base=i===0&&input?manual(input,a):cpu(obs,i);a.command=policy&&policy[i]&&!(i===0&&input)?policy[i](obs,i,base):base;a.intent=a.command.intent??null;}m.decisions++;}
+ // Both actors sample the same historical world; each knows only its own
+ // present proprioception and executed intent. No opponent private intent.
+ if(!m.latency){m.latency={history:[],pending:[null,null],vision:24,motor:12};for(const a of m.players){const aim=[Math.cos(a.heading),Math.sin(a.heading)];a.command={move:[0,0],aim,face:aim,touch:0,kind:'準備',observedTick:null};a.intent=null;}}
+ const L=m.latency;
+ for(let i=0;i<2;i++){const q=L.pending[i];if(q&&q.due===m.tick){const a=m.players[i];a.command=q.command;a.intent=a.command.intent??null;L.pending[i]=null;}}
+ if(m.tick%DEC===0){
+  const now=observe(m);L.history.push(now);
+  while(L.history.length>1&&L.history[1].tick<=m.tick-L.vision)L.history.shift();
+  const past=L.history[0],order=m.reverse?[1,0]:[0,1];
+  for(const i of order){
+   const a=m.players[i],players=past.players.map((p,j)=>j===i?now.players[i]:({...p,intent:null}));
+   const obs={tick:m.tick,sensedTick:past.tick,ball:past.ball,players};
+   const isManual=i===0&&input,base=isManual?manual(input,a):cpu(obs,i);
+   const command=policy&&policy[i]&&!isManual?policy[i](obs,i,base):base;
+   L.pending[i]={due:m.tick+L.motor,command:{...command,observedTick:isManual?null:past.tick,decisionTick:m.tick,executeTick:m.tick+L.motor}};
+  }
+  m.decisions++;
+ }
  const old=m.ball.p.slice();bodyStep(m);const paths=m.players.map(a=>footStep(a,m.ball));m.ball=ballStep(m,paths);m.tick++;
  const end=crossing(old,m.ball.p,m.bc.r);
  if(end){m.outcome=end.kind;m.crossing=end;}else if(m.tick>=LIMIT)m.outcome='timeout';
@@ -309,8 +326,8 @@ function episode(spec,weights=null,opponent=null,reverse=false){
 }
 
 
-const key="pitchlab.learn."+ "b21e6b96e004b842c68cba24";
-const fingerprint="b21e6b96e004b842c68cba24";
+const key="pitchlab.learn."+ "a742c79d8f16f8f009d06df3";
+const fingerprint="a742c79d8f16f8f009d06df3";
 
 function valid(m){return !!m&&m.schema===1&&m.fingerprint===fingerprint&&Number.isInteger(m.generation)&&m.generation>=0&&m.generation<=1000000&&Array.isArray(m.weights)&&m.weights.length===N&&m.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isFinite(m.totalEpisodes)&&Number.isInteger(m.totalEpisodes)&&m.totalEpisodes>=0}
 function initial(){return {schema:1,fingerprint,generation:0,totalEpisodes:0,weights:Array(N).fill(0),last:null}}
