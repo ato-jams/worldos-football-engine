@@ -46737,5 +46737,98 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-fractional-contact-force-flow-contract",
+      "adapter": "adapters/fractional-impact-flow.cjs",
+      "evidence": "Artificial fixed-normal sphere/plane monotone single fractional event, distinct from endpoint reduced impulse. Two specified constant acceleration/torque phases integrated around true quadratic root; published endpoint reduced COM/yaw/relative impulse at local event. PVA seed and exact event/time/flow ownership plus force and axial momentum closure; independent stable analytic root/direct phase oracle; 1/2/4/8 partitions, separate seeded geometry, explicit unknown unsupported order/support impulse. Delayed endpoint alternative is withheld by same guard, not deployed legacy behavior. Score fraction of in-scope opportunities withheld. No private source/data, articulation, ground load, general moving normal or full human feasibility.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-flow-0",
+          "family": 0,
+          "seed": 1217647,
+          "count": 200
+        },
+        {
+          "id": "train-flow-1",
+          "family": 0,
+          "seed": 1248884,
+          "count": 200
+        },
+        {
+          "id": "train-flow-2",
+          "family": 0,
+          "seed": 1280121,
+          "count": 200
+        },
+        {
+          "id": "train-flow-3",
+          "family": 0,
+          "seed": 1311358,
+          "count": 200
+        },
+        {
+          "id": "train-flow-4",
+          "family": 0,
+          "seed": 1342595,
+          "count": 200
+        },
+        {
+          "id": "train-flow-5",
+          "family": 0,
+          "seed": 1373832,
+          "count": 200
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-flow-0",
+          "family": 1,
+          "seed": 81524918,
+          "count": 200
+        },
+        {
+          "id": "holdout-flow-1",
+          "family": 1,
+          "seed": 81629647,
+          "count": 200
+        },
+        {
+          "id": "holdout-flow-2",
+          "family": 1,
+          "seed": 81734376,
+          "count": 200
+        },
+        {
+          "id": "holdout-flow-3",
+          "family": 1,
+          "seed": 81839105,
+          "count": 200
+        },
+        {
+          "id": "holdout-flow-4",
+          "family": 1,
+          "seed": 81943834,
+          "count": 200
+        },
+        {
+          "id": "holdout-flow-5",
+          "family": 1,
+          "seed": 82048563,
+          "count": 200
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.1,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
