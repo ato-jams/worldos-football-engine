@@ -46291,5 +46291,149 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-support-transition-load-topology",
+      "adapter": "adapters/support-transition-load-guard.cjs",
+      "evidence": "Public artificial discrete positive-total-normal support transition, fixed requested shear/zero horizontal moment, known flat sole polygons and actual previous normal loads. Intersect share slew and per-foot caps with proposed contact mask (zero normal for feet released); never overwrite slew on a contact-mask switch. Independent full geometry baseline and direct inequalities on removed share/remaining load; retain weighted CoP and trapezoidal next COM/capture hull guards. Compare early strict topology rejection and reuse of exact single-foot support hull. Distinct artificial family holdout, edge, malformed, side/rigid-transform/invariable and constructive pressure witnesses. Loss declared work proxy, no elapsed speed or game adoption. No private traces, code or human data; single fixed-wrench tick only, not a claim of infeasibility of other timing, force or plan.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "transition-train-0",
+          "family": 0,
+          "seed": 586315,
+          "count": 180
+        },
+        {
+          "id": "transition-train-1",
+          "family": 0,
+          "seed": 627552,
+          "count": 180
+        },
+        {
+          "id": "transition-train-2",
+          "family": 0,
+          "seed": 668789,
+          "count": 180
+        },
+        {
+          "id": "transition-train-3",
+          "family": 0,
+          "seed": 710026,
+          "count": 180
+        },
+        {
+          "id": "transition-train-4",
+          "family": 0,
+          "seed": 751263,
+          "count": 180
+        },
+        {
+          "id": "transition-train-5",
+          "family": 0,
+          "seed": 792500,
+          "count": 180
+        },
+        {
+          "id": "transition-train-6",
+          "family": 0,
+          "seed": 833737,
+          "count": 180
+        },
+        {
+          "id": "transition-train-7",
+          "family": 0,
+          "seed": 874974,
+          "count": 180
+        },
+        {
+          "id": "transition-train-8",
+          "family": 0,
+          "seed": 916211,
+          "count": 180
+        },
+        {
+          "id": "transition-train-9",
+          "family": 0,
+          "seed": 957448,
+          "count": 180
+        }
+      ],
+      "holdout": [
+        {
+          "id": "transition-holdout-0",
+          "family": 1,
+          "seed": 84592531,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-1",
+          "family": 1,
+          "seed": 84674870,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-2",
+          "family": 1,
+          "seed": 84757209,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-3",
+          "family": 1,
+          "seed": 84839548,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-4",
+          "family": 1,
+          "seed": 84921887,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-5",
+          "family": 1,
+          "seed": 85004226,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-6",
+          "family": 1,
+          "seed": 85086565,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-7",
+          "family": 1,
+          "seed": 85168904,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-8",
+          "family": 1,
+          "seed": 85251243,
+          "count": 180
+        },
+        {
+          "id": "transition-holdout-9",
+          "family": 1,
+          "seed": 85333582,
+          "count": 180
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
