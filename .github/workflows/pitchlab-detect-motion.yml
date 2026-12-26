@@ -1,0 +1,98 @@
+name: PitchLab whole-match motion detection
+on:
+  workflow_dispatch:
+    inputs:
+      continuous:
+        description: Continue automatically while a new source analysis was saved
+        type: boolean
+        default: true
+  schedule:
+    - cron: '3-58/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-motion/detect_motion.py'
+      - 'pitchlab-motion/test_detect_motion.py'
+      - 'pitchlab-motion/full_match.py'
+      - 'pitchlab-motion/test_full_match.py'
+      - 'pitchlab-motion/tracking-sources.json'
+      - 'pitchlab-motion/collect.py'
+      - 'pitchlab-motion/collect_gk.py'
+      - '.github/workflows/pitchlab-detect-motion.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: pitchlab-whole-match-detection
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_DETECTION_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [tracking, pose, metrica]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test motion detection and source coverage
+        run: cd pitchlab-motion && python3 -m unittest -v test_full_match test_detect_motion
+      - name: Read existing source catalog
+        run: |
+          git fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
+          git worktree add --detach "$RUNNER_TEMP/motion-output" origin/pitchlab-motion-output
+      - name: Detect motion across one previously unprocessed whole source
+        run: |
+          python3 pitchlab-motion/detect_motion.py collect --kind "${{ matrix.kind }}" --cache "$RUNNER_TEMP/detection-cache" --corpus "$RUNNER_TEMP/motion-output/match-corpus-v1" --existing "$RUNNER_TEMP/motion-output/motion-detection-v1" --stage "$RUNNER_TEMP/detection-stage" --progress "$RUNNER_TEMP/detection-progress.json"
+      - name: Commit verified motion analysis checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/motion-output"
+          root="$w/motion-detection-v1"
+          stage="$RUNNER_TEMP/detection-stage/sources"
+          id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_id"] or "")' "$RUNNER_TEMP/detection-progress.json")
+          if [[ -z "$id" ]]; then echo "No new whole source motion analysis verified"; exit 0; fi
+          git -C "$w" config user.name "github-actions[bot]"
+          git -C "$w" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in {1..12}; do
+            git -C "$w" fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
+            git -C "$w" reset --hard origin/pitchlab-motion-output
+            git -C "$w" clean -fd
+            mkdir -p "$root/sources"
+            if [[ -e "$root/sources/$id" ]]; then
+              cmp "$stage/$id/manifest.json" "$root/sources/$id/manifest.json"
+              diff -qr "$stage/$id" "$root/sources/$id"
+              exit 0
+            fi
+            cp -r "$stage/$id" "$root/sources/$id"
+            python3 pitchlab-motion/detect_motion.py index --root "$root" --corpus "$w/match-corpus-v1"
+            git -C "$w" add motion-detection-v1
+            git -C "$w" commit -m "Whole-match motion detection: $id"
+            if git -C "$w" push origin HEAD:refs/heads/pitchlab-motion-output; then exit 0; fi
+            sleep "$((1 + RANDOM % 3))"
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-progress-${{ matrix.kind }}
+          path: ${{ runner.temp }}/detection-progress.json
+          retention-days: 7
+  continue:
+    needs: collect
+    if: needs.collect.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: detection-progress-*
+          path: progress
+      - name: Continue only when a motion analysis was saved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -c 'import glob,json,sys; sys.exit(0 if any(json.load(open(p))["progress"] for p in glob.glob("progress/**/detection-progress.json",recursive=True)) else 1)'; then
+            gh workflow run pitchlab-detect-motion.yml --repo "$GITHUB_REPOSITORY" --ref main -f continuous=true
+          fi
