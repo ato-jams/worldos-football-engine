@@ -46434,5 +46434,149 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-fixed-pressure-directional-couple-matching",
+      "adapter": "adapters/point-couple-matching.cjs",
+      "evidence": "Public artificial planar fixed-pressure point-contact wrench witness: identical vertex normal load and position, equal/opposite within-foot shear couples satisfying exact circular friction cones; relative signed yaw reconstruction and per-foot net force unchanged, no increase in unmet torque. Span-greedy baseline versus direction-specific greedy fallback and exact bounded maximum-weight disjoint matching fallback (<=8 points/foot). Independent exhaustive matching and circle bisection tests, reflection/translation/foot-swap, malformed and distinct geometry/seed holdout. Loss mean unmet yaw Nm, work proxy separate; partial clamped result is not requested-yaw success. Fixed allocation disjoint-pair family only, not a complete friction wrench or human feasibility/production integration claim; no private data or runtime source.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "couple-train-0",
+          "family": 0,
+          "seed": 909111,
+          "count": 180
+        },
+        {
+          "id": "couple-train-1",
+          "family": 0,
+          "seed": 982028,
+          "count": 180
+        },
+        {
+          "id": "couple-train-2",
+          "family": 0,
+          "seed": 1054945,
+          "count": 180
+        },
+        {
+          "id": "couple-train-3",
+          "family": 0,
+          "seed": 1127862,
+          "count": 180
+        },
+        {
+          "id": "couple-train-4",
+          "family": 0,
+          "seed": 1200779,
+          "count": 180
+        },
+        {
+          "id": "couple-train-5",
+          "family": 0,
+          "seed": 1273696,
+          "count": 180
+        },
+        {
+          "id": "couple-train-6",
+          "family": 0,
+          "seed": 1346613,
+          "count": 180
+        },
+        {
+          "id": "couple-train-7",
+          "family": 0,
+          "seed": 1419530,
+          "count": 180
+        },
+        {
+          "id": "couple-train-8",
+          "family": 0,
+          "seed": 1492447,
+          "count": 180
+        },
+        {
+          "id": "couple-train-9",
+          "family": 0,
+          "seed": 1565364,
+          "count": 180
+        }
+      ],
+      "holdout": [
+        {
+          "id": "couple-holdout-0",
+          "family": 1,
+          "seed": 87655201,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-1",
+          "family": 1,
+          "seed": 87759930,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-2",
+          "family": 1,
+          "seed": 87864659,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-3",
+          "family": 1,
+          "seed": 87969388,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-4",
+          "family": 1,
+          "seed": 88074117,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-5",
+          "family": 1,
+          "seed": 88178846,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-6",
+          "family": 1,
+          "seed": 88283575,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-7",
+          "family": 1,
+          "seed": 88388304,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-8",
+          "family": 1,
+          "seed": 88493033,
+          "count": 180
+        },
+        {
+          "id": "couple-holdout-9",
+          "family": 1,
+          "seed": 88597762,
+          "count": 180
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
