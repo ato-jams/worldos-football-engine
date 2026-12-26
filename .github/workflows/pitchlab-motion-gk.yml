@@ -1,26 +1,11 @@
-name: PitchLab GK save specialist
+name: Legacy archive manual — PitchLab GK save specialist
 on:
   workflow_dispatch:
     inputs:
       continuous:
-        description: Continue immediately while specialist candidates remain
+        description: Legacy only; historical action-selected collection
         type: boolean
-        default: true
-  schedule:
-    - cron: '4-59/5 * * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'pitchlab-motion/collect.py'
-      - 'pitchlab-motion/merge_checkpoint.py'
-      - 'pitchlab-motion/run_specialist.sh'
-      - 'pitchlab-motion/test_checkpoint.py'
-      - 'pitchlab-motion/SKILLCORNER-LICENSE.txt'
-      - 'pitchlab-motion/collect_gk.py'
-      - 'pitchlab-motion/collect_tracking.py'
-      - 'pitchlab-motion/tracking-sources.json'
-      - 'pitchlab-motion/test_gk.py'
-      - '.github/workflows/pitchlab-motion-gk.yml'
+        default: false
 permissions:
   contents: write
   actions: write
@@ -29,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_MOTION_GK_ENABLED != 'false'
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_LEGACY_ACTION_COLLECTION_ENABLED == 'true' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_MOTION_GK_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -62,7 +47,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Continue this specialist independently
-        if: steps.collect.outputs.more == 'true' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pitchlab-motion-gk.yml --repo "$GITHUB_REPOSITORY" --ref main -f continuous=true
