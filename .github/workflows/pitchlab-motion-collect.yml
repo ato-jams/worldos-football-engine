@@ -1,0 +1,54 @@
+name: PitchLab public motion collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-motion/**'
+      - '.github/workflows/pitchlab-motion-collect.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pitchlab-motion-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run extraction tests
+        run: cd pitchlab-motion && python3 -m unittest -v test_collect
+      - name: Restore original public sources
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pitchlab-motion-cache
+          key: pitchlab-skillcorner-a62e1ec-4340d27-v1
+      - name: Open independent output branch
+        shell: bash
+        run: |
+          git fetch origin pitchlab-motion-output
+          git worktree add --detach "${RUNNER_TEMP}/motion-output" origin/pitchlab-motion-output
+      - name: Collect and validate up to 10 source candidates
+        run: python3 pitchlab-motion/collect.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output" --limit 10
+      - name: Publish source-only results
+        shell: bash
+        run: |
+          cd "${RUNNER_TEMP}/motion-output"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add motion-output
+          if git diff --cached --quiet; then
+            echo "No new eligible candidates"
+          else
+            git commit -m "Collect public SkillCorner motion candidates"
+            git push origin HEAD:refs/heads/pitchlab-motion-output
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pitchlab-motion-index
+          path: ${{ runner.temp }}/motion-output/motion-output/index.json
+          if-no-files-found: error
+          retention-days: 7
