@@ -112,6 +112,8 @@ def collect(cache,output,limit):
             url=f'{GH}/{TRACK_COMMIT}/data/matches/{match}/{file}'
             download(url,path);sources[name]=(path,url)
         queue=list(candidates(match,table(sources['phases_of_play'][0]),table(sources['dynamic_events'][0]),done))
+        priority=set(json.loads((Path(__file__).parent/'priority-phases.json').read_text()))
+        queue.sort(key=lambda c:(c['id'] not in priority,c['first']))
         if not queue:continue
         archive=cache/f'{match}.zip'; url=f'{HF}/resolve/{POSE_COMMIT}/raw/{match}.jsonl.zip'
         download(url,archive)
@@ -127,6 +129,10 @@ def collect(cache,output,limit):
             else:rejected.append(dict(id=c['id'],reason=reason))
             if len(successes)==limit:break
         if len(successes)==limit:break
+    publish(output,index,successes,rejected)
+
+def publish(output,index,successes,rejected):
+    index_path=output/'index.json'
     if successes:
         batch_id=f"batch-{len(index['batches'])+1:05d}"
         records=[]

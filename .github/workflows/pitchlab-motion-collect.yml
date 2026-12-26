@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run extraction tests
-        run: cd pitchlab-motion && python3 -m unittest -v test_collect
+        run: cd pitchlab-motion && python3 -m unittest -v test_collect test_tracking
       - name: Restore original public sources
         uses: actions/cache@v4
         with:
@@ -31,8 +31,10 @@ jobs:
         run: |
           git fetch origin pitchlab-motion-output
           git worktree add --detach "${RUNNER_TEMP}/motion-output" origin/pitchlab-motion-output
-      - name: Collect and validate up to 10 source candidates
-        run: python3 pitchlab-motion/collect.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output-v2" --limit 10
+      - name: Collect and validate up to 5 pose candidates
+        run: python3 pitchlab-motion/collect.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output-v2" --limit 5
+      - name: Collect and validate up to 5 tracking-only candidates
+        run: python3 pitchlab-motion/collect_tracking.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output-v2" --limit 5
       - name: Publish source-only results
         shell: bash
         run: |
