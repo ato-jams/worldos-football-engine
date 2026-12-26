@@ -46432,9 +46432,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-fixed-pressure-directional-couple-matching",
       "adapter": "adapters/point-couple-matching.cjs",
@@ -46578,5 +46576,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
