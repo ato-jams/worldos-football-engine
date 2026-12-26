@@ -113,7 +113,7 @@ def source_stream(spec,cache):
     meta_url=f'{GH}/{TRACK_COMMIT}/data/matches/{m}/{name}';download(meta_url,meta_path)
     meta=json.loads(meta_path.read_text())
     conv=pose if spec['kind']=='pose' else int
-    bounds={int(p['period']):(conv(p['start_frame']),conv(p['end_frame'])) for p in meta['match_periods'] if int(p['period']) in (1,2)}
+    bounds={int(p['period']):(conv(p['start_frame']),conv(p['end_frame'])) for p in meta['match_periods'] if p.get('period') in (1,2,'1','2') and p.get('start_frame') is not None and p.get('end_frame') is not None}
     raw=cache/(f'{m}.zip' if spec['kind']=='pose' else f'{m}_tracking_extrapolated.jsonl')
     checked_download(spec['url'],raw,spec['sha256'])
     def rows():
@@ -135,8 +135,11 @@ def scan(rows,bounds,roster,fps,kind,path):
         return windows.setdefault((period,a),blank_window(period,a,b))
     # All available frames in both periods, including non-possession and dead-ball.
     for row in rows:
-        summary['source_rows']+=1;p=int(row['period']);f=int(row['frame'])
-        if p not in (1,2):other[p]+=1;continue
+        summary['source_rows']+=1
+        raw_period=row.get('period')
+        if raw_period not in (1,2,'1','2'):
+            other[str(raw_period) if raw_period is not None else 'unknown']+=1;continue
+        p=int(raw_period);f=int(row['frame'])
         if p in last_by_period and f<=last_by_period[p]:raise ValueError('duplicate or nonmonotonic match frame')
         last_by_period[p]=f;seen_count[p]+=1;summary['period_frames']+=1
         range_seen.setdefault(p,[f,f])[1]=f

@@ -7,12 +7,14 @@ class TestFullMatch(unittest.TestCase):
         def row(f,p=1,det=True,group=None,holder=None):
             return dict(frame=f,period=p,ball_data=dict(x=f,y=1,z=2,is_detected=det),
                 possession=dict(group=group,player_id=holder),player_data=[dict(player_id=n,x=f,y=0,is_detected=det,joints={'midHip':{'xyz':[f,0,1],'p90_mae_cm':20}}) for n in (1,2,3)])
-        rows=[row(1,group='home team',holder=3),row(2,det=False),row(4,group='away team'),row(102,group='home team'),row(400,p=2)]
+        rows=[dict(frame=0,period=None),row(1,group='home team',holder=3),row(2,det=False),row(4,group='away team'),row(102,group='home team'),row(400,p=2)]
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'windows.jsonl.gz'
             s,roles=scan(iter(rows),{1:(1,210),2:(400,401)},roster,10,'pose',path)
             w=[json.loads(line) for line in gzip.open(path,'rt')]
             self.assertEqual(s['period_frames'],5)
+            self.assertEqual(s['source_rows'],6)
+            self.assertEqual(s['other_period_rows'],{'unknown':1})
             self.assertEqual(sum(x['source_frames'] for x in w),5)
             self.assertEqual(sum(x['missing_inside_expected'] for x in w),207)
             self.assertEqual(s['gk_source_player_frames'],10)
