@@ -61,8 +61,9 @@ jobs:
           fi
           node pitchlab-learning/checkpoint.cjs "$CK"
           node pitchlab-learning/evaluate.cjs "$CK" > "$STATE/pitchlab-learning-state/evaluation.json"
+          node -e 'const fs=require("node:fs"),p=process.argv[1],model=JSON.parse(fs.readFileSync(p+"/checkpoint.json")),evaluation=JSON.parse(fs.readFileSync(p+"/evaluation.json")); if(model.generation!==evaluation.generation||model.fingerprint!==evaluation.fingerprint)throw Error("inconsistent snapshot");fs.writeFileSync(p+"/snapshot.json",JSON.stringify({schema:1,model,evaluation,updatedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID})+"\n")' "$STATE/pitchlab-learning-state"
           git -C "$STATE" config user.name github-actions[bot]
           git -C "$STATE" config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json
+          git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json pitchlab-learning-state/snapshot.json
           git -C "$STATE" commit -m "Save experimental learning generation"
           git -C "$STATE" push origin "HEAD:refs/heads/$BR"
