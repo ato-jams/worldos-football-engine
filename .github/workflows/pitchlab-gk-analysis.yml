@@ -1,0 +1,53 @@
+name: PitchLab GK motion analysis
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '1-56/5 * * * *'
+  workflow_run:
+    workflows: ["PitchLab GK save specialist"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'pitchlab-motion/classify_gk.py'
+      - 'pitchlab-motion/test_classify_gk.py'
+      - '.github/workflows/pitchlab-gk-analysis.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pitchlab-gk-analysis
+  cancel-in-progress: false
+jobs:
+  analyze:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_MOTION_GK_ENABLED != 'false' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test classification rules and source preservation
+        run: cd pitchlab-motion && python3 -m unittest -v test_classify_gk
+      - name: Publish incremental derived classifications
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/pitchlab-motion-output
+          ref=refs/remotes/origin/pitchlab-motion-output
+          worktree="$RUNNER_TEMP/motion-output"
+          git fetch origin "$branch:$ref"
+          git worktree add --detach "$worktree" "$ref"
+          git -C "$worktree" config user.name "github-actions[bot]"
+          git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in {1..10}; do
+            git -C "$worktree" fetch origin "$branch:$ref"
+            git -C "$worktree" reset --hard "$ref"
+            git -C "$worktree" clean -fd
+            python3 pitchlab-motion/classify_gk.py --output "$worktree/motion-output-v2"
+            git -C "$worktree" add motion-output-v2/gk-analysis-v1
+            if git -C "$worktree" diff --cached --quiet; then exit 0; fi
+            git -C "$worktree" commit -m "Analyze GK motion candidates from verified replay inputs"
+            if git -C "$worktree" push origin "HEAD:$branch"; then exit 0; fi
+            sleep "$((1 + RANDOM % 3))"
+          done
+          exit 1
