@@ -21,12 +21,13 @@ function load(){
  vm.runInContext(checked['worker.js'],ctx,{filename:'worker.js'});
  return {ctx,messages,L:ctx.PitchLabLearning};
 }
-function train(file,{init=false,pairs=1}={}){
+async function train(file,{init=false,pairs=1,driver=null}={}){
  if(![1,2,3].includes(pairs))throw Error('Only 1–3 pairs per generation');
  file=path.resolve(file);fs.mkdirSync(path.dirname(file),{recursive:true});
  const lock=file+'.lock',fd=fs.openSync(lock,'wx',0o600),tmp=file+'.tmp-'+process.pid;
  try{
-  const {ctx,messages,L}=load();
+  const {ctx,messages,L}=driver||load();
+  messages.length=0;
   let model;
   if(fs.existsSync(file)){
    if(init)throw Error('Refusing to initialize over an existing checkpoint');
@@ -36,7 +37,7 @@ function train(file,{init=false,pairs=1}={}){
   else throw Error('Missing checkpoint; explicit --init required');
   if(!L.valid(model))throw Error('Invalid checkpoint or engine fingerprint');
   const started=Date.now();
-  ctx.onmessage({data:{type:'train',model,generations:1,pairs}});
+  await ctx.onmessage({data:{type:'train',model,generations:1,pairs}});
   const ck=messages.filter(m=>m.type==='checkpoint'),last=messages.at(-1);
   if(ck.length!==1||last?.type!=='done')throw Error(last?.message||'Generation incomplete; not saved');
   const next=ck[0].model;
@@ -51,6 +52,6 @@ function train(file,{init=false,pairs=1}={}){
 if(require.main===module){
  const args=process.argv.slice(2),file=args.shift();
  if(!file||args.some(a=>a!=='--init'&&!/^--pairs=[123]$/.test(a)))throw Error('Usage: node checkpoint.cjs /private/checkpoint.json [--init] [--pairs=1]');
- console.log(JSON.stringify(train(file,{init:args.includes('--init'),pairs:Number(args.find(a=>a.startsWith('--pairs='))?.slice(8)||1)})));
+ train(file,{init:args.includes('--init'),pairs:Number(args.find(a=>a.startsWith('--pairs='))?.slice(8)||1)}).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e);process.exitCode=1});
 }
 module.exports={train,load,pins};

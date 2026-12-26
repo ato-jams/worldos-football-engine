@@ -29,6 +29,8 @@ jobs:
           node pitchlab-learning/checkpoint.cjs "$RUNNER_TEMP/model.json" --init
           node pitchlab-learning/checkpoint.cjs "$RUNNER_TEMP/model.json"
           node pitchlab-learning/evaluate.cjs "$RUNNER_TEMP/model.json"
+          node pitchlab-learning/compare.test.cjs "$RUNNER_TEMP/model.json"
+          node pitchlab-learning/fast.cjs "$RUNNER_TEMP/parallel.json" "$RUNNER_TEMP/parallel-evaluation.json" 1
   train:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PITCHLAB_LEARNING_ENABLED != 'false'
     runs-on: ubuntu-latest
@@ -57,24 +59,11 @@ jobs:
           # Keep a single writer. Aim for roughly one minute per published
           # checkpoint, with a hard outer budget and setup/teardown headroom.
           DEADLINE=$((SECONDS+210))
-          ESTIMATE=12
           git -C "$STATE" config user.name github-actions[bot]
           git -C "$STATE" config user.email 41898282+github-actions[bot]@users.noreply.github.com
           for BATCH in 1 2 3 4; do
             if (( BATCH > 1 && SECONDS+65 > DEADLINE )); then break; fi
-            WINDOW=$((SECONDS+60))
-            while :; do
-              START=$SECONDS
-              if [[ -f "$CK" ]]; then
-                timeout 35s node pitchlab-learning/checkpoint.cjs "$CK"
-              else
-                timeout 35s node pitchlab-learning/checkpoint.cjs "$CK" --init
-              fi
-              TOOK=$((SECONDS-START+3))
-              if (( TOOK > ESTIMATE )); then ESTIMATE=$TOOK; fi
-              if (( SECONDS+ESTIMATE+15 >= WINDOW || SECONDS+ESTIMATE+45 >= DEADLINE )); then break; fi
-            done
-            timeout 40s node pitchlab-learning/evaluate.cjs "$CK" > "$STATE/pitchlab-learning-state/evaluation.json"
+            timeout 75s node pitchlab-learning/fast.cjs "$CK" "$STATE/pitchlab-learning-state/evaluation.json" 45000
             node -e 'const fs=require("node:fs"),p=process.argv[1],model=JSON.parse(fs.readFileSync(p+"/checkpoint.json")),evaluation=JSON.parse(fs.readFileSync(p+"/evaluation.json")); if(model.generation!==evaluation.generation||model.fingerprint!==evaluation.fingerprint)throw Error("inconsistent snapshot");fs.writeFileSync(p+"/snapshot.json",JSON.stringify({schema:1,model,evaluation,updatedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID})+"\n")' "$STATE/pitchlab-learning-state"
             git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json pitchlab-learning-state/snapshot.json
             git -C "$STATE" commit -m "Save experimental learning generation"

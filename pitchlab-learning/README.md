@@ -17,3 +17,6 @@ permits, then runs the unchanged eight-case holdout and publishes a single
 atomic snapshot, aiming for roughly one minute between publications. Runtime,
 GitHub queue delays and push latency may vary; continuous availability is not
 guaranteed. A failed batch does not replace the last published snapshot. No external AI or user device is involved.
+
+## Native parallel execution
+The pinned numerical engine, seed sequence, ES update order and holdout stay unchanged. Independent episodes run in native Node worker threads (up to eight, based on available CPUs), with deterministic result ordering and the same per-generation and holdout guards. Each checkpoint window reuses its thread pool. An exact serial/parallel checkpoint and evaluation comparison is required in CI; malformed checkpoints fail closed. The published model remains experimental and the 3D ball / reduced planar body distinction remains unchanged.
