@@ -1,0 +1,68 @@
+name: PitchLab automatic 1v1 learning
+on:
+  pull_request:
+    paths: ['pitchlab-learning/**', '.github/workflows/pitchlab-learning.yml']
+  push:
+    branches: [main]
+    paths: ['pitchlab-learning/**', '.github/workflows/pitchlab-learning.yml']
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pitchlab-learning-${{ github.event_name == 'pull_request' && github.ref || 'state' }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: |
+          node pitchlab-learning/checkpoint.cjs "$RUNNER_TEMP/model.json" --init
+          node pitchlab-learning/checkpoint.cjs "$RUNNER_TEMP/model.json"
+          node pitchlab-learning/evaluate.cjs "$RUNNER_TEMP/model.json"
+  train:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PITCHLAB_LEARNING_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Train two bounded generations and evaluate
+        run: |
+          set -euo pipefail
+          BR=pitchlab-learning-state
+          STATE="$RUNNER_TEMP/learning-state"
+          REMOTE=$(git ls-remote --heads origin "refs/heads/$BR")
+          if [[ -n "$REMOTE" ]]; then
+            git fetch origin "refs/heads/$BR"
+            git worktree add --detach "$STATE" FETCH_HEAD
+          else
+            git worktree add --detach "$STATE" HEAD
+          fi
+          CK="$STATE/pitchlab-learning-state/checkpoint.json"
+          mkdir -p "$(dirname "$CK")"
+          if [[ -f "$CK" ]]; then
+            node pitchlab-learning/checkpoint.cjs "$CK"
+          else
+            node pitchlab-learning/checkpoint.cjs "$CK" --init
+          fi
+          node pitchlab-learning/checkpoint.cjs "$CK"
+          node pitchlab-learning/evaluate.cjs "$CK" > "$STATE/pitchlab-learning-state/evaluation.json"
+          git -C "$STATE" config user.name github-actions[bot]
+          git -C "$STATE" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json
+          git -C "$STATE" commit -m "Save experimental learning generation"
+          git -C "$STATE" push origin "HEAD:refs/heads/$BR"
