@@ -47013,5 +47013,65 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-ground-plane-event-refinement",
+      "adapter": "adapters/ball-plane-event-refinement.cjs",
+      "evidence": "Artificial positive-x rolling/sliding ball and fixed world plane; compare endpoint chord crossing against re-evaluated public step with bracketed secant and independent bisection. Boundary and no-hit cases; monotonicity/grounded scope checks; report time and spatial residual, false accept/reject, integrator calls. Not moving feet, human measurements or a production collision guarantee.",
+      "baseline": {
+        "iterations": 0
+      },
+      "training": [
+        {
+          "id": "train-plane-0",
+          "family": 0,
+          "seed": 314159,
+          "count": 1024
+        },
+        {
+          "id": "train-plane-1",
+          "family": 0,
+          "seed": 628318,
+          "count": 1024
+        },
+        {
+          "id": "train-plane-2",
+          "family": 0,
+          "seed": 271828,
+          "count": 1024
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-plane-0",
+          "family": 1,
+          "seed": 78123,
+          "count": 1024
+        },
+        {
+          "id": "holdout-plane-1",
+          "family": 1,
+          "seed": 57281,
+          "count": 1024
+        }
+      ],
+      "candidates": [
+        {
+          "iterations": 1
+        },
+        {
+          "iterations": 2
+        },
+        {
+          "iterations": 3
+        },
+        {
+          "iterations": 4
+        }
+      ],
+      "batchSize": 4,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
