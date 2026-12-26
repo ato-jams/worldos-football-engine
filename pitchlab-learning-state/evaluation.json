@@ -1,0 +1,1 @@
+{"schema":1,"fingerprint":"a742c79d8f16f8f009d06df3","generation":65,"baseline":{"episodes":8,"reward":-0.20504934254400609,"wins":2,"losses":2,"outs":2,"timeouts":2,"advance":0.7578977662961242,"guard":true},"learned":{"episodes":8,"reward":0.7559350351951184,"wins":3,"losses":1,"outs":0,"timeouts":4,"advance":0.3707545549049891,"guard":true},"adopted":false}
