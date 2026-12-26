@@ -46026,9 +46026,7 @@
       "batchSize": 1,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-dual-support-pressure-yaw-prefilter",
       "adapter": "adapters/dual-support-pressure-yaw.cjs",
@@ -46149,5 +46147,6 @@
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
