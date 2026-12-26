@@ -46575,9 +46575,7 @@
       "batchSize": 2,
       "minImprovement": 0.01,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-endpoint-reduced-com-yaw-contact-impulse",
       "adapter": "adapters/reduced-contact-impulse.cjs",
@@ -46738,5 +46736,6 @@
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
