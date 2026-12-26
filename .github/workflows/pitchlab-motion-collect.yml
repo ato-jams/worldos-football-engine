@@ -1,9 +1,9 @@
-name: PitchLab public motion collection
+name: PitchLab Pose specialist
 on:
   workflow_dispatch:
     inputs:
       continuous:
-        description: Continue immediately while source candidates remain
+        description: Continue immediately while specialist candidates remain
         type: boolean
         default: true
   schedule:
@@ -11,7 +11,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'pitchlab-motion/**'
+      - 'pitchlab-motion/collect.py'
+      - 'pitchlab-motion/merge_checkpoint.py'
+      - 'pitchlab-motion/run_specialist.sh'
+      - 'pitchlab-motion/test_checkpoint.py'
+      - 'pitchlab-motion/SKILLCORNER-LICENSE.txt'
+      - 'pitchlab-motion/test_collect.py'
+      - 'pitchlab-motion/priority-phases.json'
       - '.github/workflows/pitchlab-motion-collect.yml'
 permissions:
   contents: write
@@ -21,68 +27,32 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false'
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false' && vars.PITCHLAB_MOTION_POSE_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Run extraction tests
-        run: cd pitchlab-motion && python3 -m unittest -v test_collect test_tracking
-      - name: Restore original public sources
+      - name: Test specialist extraction and concurrent checkpoints
+        run: cd pitchlab-motion && python3 -m unittest -v test_collect test_checkpoint
+      - name: Restore specialist source cache
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/pitchlab-motion-cache
-          key: pitchlab-skillcorner-a62e1ec-4340d27-v1
-      - name: Open independent output branch
-        shell: bash
+          path: ${{ runner.temp }}/pitchlab-pose-cache
+          key: pitchlab-pose-a62e1ec-4340d27-v1
+      - name: Open shared append-only output
         run: |
-          git fetch origin pitchlab-motion-output
+          git fetch origin refs/heads/pitchlab-motion-output:refs/remotes/origin/pitchlab-motion-output
           git worktree add --detach "${RUNNER_TEMP}/motion-output" origin/pitchlab-motion-output
-      - name: Collect consecutive batches and publish each checkpoint
+      - name: Collect specialist batches and publish each checkpoint
         id: collect
-        shell: bash
-        run: |
-          set -euo pipefail
-          output="${RUNNER_TEMP}/motion-output/motion-output-v2"
-          cache="${RUNNER_TEMP}/pitchlab-motion-cache"
-          worktree="${RUNNER_TEMP}/motion-output"
-          start=$SECONDS
-          progress=false
-          git -C "$worktree" config user.name "github-actions[bot]"
-          git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for round in 1 2 3 4; do
-            echo "::group::Collection cycle $round (up to 10 candidates)"
-            before=$(python3 -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads(p.read_text()) if p.exists() else {}; print(len(d.get("done",[]))+len(d.get("rejected",[])))' "$output/index.json")
-            python3 pitchlab-motion/collect.py --cache "$cache" --output "$output" --limit 5
-            python3 pitchlab-motion/collect_tracking.py --cache "$cache" --output "$output" --limit 5
-            after=$(python3 -c 'import json,sys; from pathlib import Path; d=json.loads(Path(sys.argv[1]).read_text()); print(len(d["done"])+len(d["rejected"]))' "$output/index.json")
-            git -C "$worktree" rm -r --ignore-unmatch motion-output
-            cp "${GITHUB_WORKSPACE}/pitchlab-motion/SKILLCORNER-LICENSE.txt" "$output/LICENSE.txt"
-            git -C "$worktree" add motion-output-v2
-            if ! git -C "$worktree" diff --cached --quiet; then
-              git -C "$worktree" commit -m "Collect public SkillCorner motion candidates (cycle $round)"
-              git -C "$worktree" push origin HEAD:refs/heads/pitchlab-motion-output
-            fi
-            echo "::endgroup::"
-            if (( after <= before )); then
-              echo "No unprocessed eligible candidates in this cycle; stop continuous chain."
-              progress=false
-              break
-            fi
-            progress=true
-            if (( SECONDS - start >= 900 )); then
-              echo "Time budget reached; resume in a new runner."
-              break
-            fi
-          done
-          echo "more=$progress" >> "$GITHUB_OUTPUT"
+        run: bash pitchlab-motion/run_specialist.sh pose
       - uses: actions/upload-artifact@v4
         with:
-          name: pitchlab-motion-index
+          name: pitchlab-pose-index
           path: ${{ runner.temp }}/motion-output/motion-output-v2/index.json
           if-no-files-found: error
           retention-days: 7
-      - name: Start next collection immediately after successful progress
+      - name: Continue this specialist independently
         if: steps.collect.outputs.more == 'true' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
         env:
           GH_TOKEN: ${{ github.token }}
