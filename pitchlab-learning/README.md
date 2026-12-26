@@ -1,0 +1,15 @@
+# Isolated artificial 1v1 learner
+Numerical-only reduced body/ball proxy, continuous controller residual and
+existing ES worker. No motion archive, drill calibration, full-body system, UI,
+credentials or real human observations. The minimal ball integration/contact
+kernel and continuous controller/reward formulas correspond to the source
+simulation. Ten identical baseline/perturbed synthetic cases (including
+mirrored actor and alternate seed/profile) matched complete numeric results
+before extraction; not a proof of all future states or human realism.
+
+Train on a single writer, check each generation, save atomically, independently
+evaluate against the original CPU on eight fixed cases. Checkpoints are
+experimental, never automatically adopted by the main game. A separate
+state branch contains public synthetic weights and holdout results only.
+The workflow uses bounded scheduled batches; GitHub may delay runs and
+suspend inactivity. No external AI or user device is involved.
