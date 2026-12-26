@@ -46921,5 +46921,98 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-continuous-force-cop-pitch-angular-closure",
+      "adapter": "adapters/continuous-support-wrench.cjs",
+      "evidence": "Artificial planar constant-height, constant-normal force on a fixed two-point support span. Continuous affine horizontal force and CoP with per-point normal-load rate, friction, analytic COM flow, prescribed pitch angular-momentum increment from integrated torque. Coupled endpoint interval vs force-first angular closure with identical constraints; independent cubic Hermite / exact 3/8 quadrature and rectangle-edge line reference; unavailable targets withheld. No human limits or measurement, full-body geometry, private source, roll/yaw, or production effect. Distinct from variable-load instantaneous CoP and fractional zero-moment flow tasks.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-continuous-wrench-0",
+          "family": 0,
+          "seed": 2763284,
+          "count": 300
+        },
+        {
+          "id": "train-continuous-wrench-1",
+          "family": 0,
+          "seed": 2902015,
+          "count": 300
+        },
+        {
+          "id": "train-continuous-wrench-2",
+          "family": 0,
+          "seed": 3040746,
+          "count": 300
+        },
+        {
+          "id": "train-continuous-wrench-3",
+          "family": 0,
+          "seed": 3179477,
+          "count": 300
+        },
+        {
+          "id": "train-continuous-wrench-4",
+          "family": 0,
+          "seed": 3318208,
+          "count": 300
+        },
+        {
+          "id": "train-continuous-wrench-5",
+          "family": 0,
+          "seed": 3456939,
+          "count": 300
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-continuous-wrench-0",
+          "family": 1,
+          "seed": 56193281,
+          "count": 300
+        },
+        {
+          "id": "holdout-continuous-wrench-1",
+          "family": 1,
+          "seed": 56468108,
+          "count": 300
+        },
+        {
+          "id": "holdout-continuous-wrench-2",
+          "family": 1,
+          "seed": 56742935,
+          "count": 300
+        },
+        {
+          "id": "holdout-continuous-wrench-3",
+          "family": 1,
+          "seed": 57017762,
+          "count": 300
+        },
+        {
+          "id": "holdout-continuous-wrench-4",
+          "family": 1,
+          "seed": 57292589,
+          "count": 300
+        },
+        {
+          "id": "holdout-continuous-wrench-5",
+          "family": 1,
+          "seed": 57567416,
+          "count": 300
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.1,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
