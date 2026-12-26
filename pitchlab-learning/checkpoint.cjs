@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cryp
 const assets=__dirname;
 const pins={
  'ball.js':'44df6a5530b7aa8d2aee86d1194563023e7a525788d6c493b6d25327b0e31d18',
- 'runtime.js':'91560d3fb29acd46f5e744892791715e76fc636950fa9ec6859e7605b0da5b16',
+ 'runtime.js':'e82ea5324225e39437d4cb239efd9440f1dcd8db71e9f2fbc0a500915e410cef',
  'worker.js':'436cd0d0f1b758f12ee0f6333fcad31389b4c6f8d2f7b0293ceadcf12df393f7'
 };
 function load(){
