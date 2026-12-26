@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths: ['pitchlab-learning/**', '.github/workflows/pitchlab-learning.yml']
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - name: Train two bounded generations and evaluate
+      - name: Train continuously in bounded checkpoint windows
         run: |
           set -euo pipefail
           BR=pitchlab-learning-state
@@ -54,16 +54,29 @@ jobs:
           fi
           CK="$STATE/pitchlab-learning-state/checkpoint.json"
           mkdir -p "$(dirname "$CK")"
-          if [[ -f "$CK" ]]; then
-            node pitchlab-learning/checkpoint.cjs "$CK"
-          else
-            node pitchlab-learning/checkpoint.cjs "$CK" --init
-          fi
-          node pitchlab-learning/checkpoint.cjs "$CK"
-          node pitchlab-learning/evaluate.cjs "$CK" > "$STATE/pitchlab-learning-state/evaluation.json"
-          node -e 'const fs=require("node:fs"),p=process.argv[1],model=JSON.parse(fs.readFileSync(p+"/checkpoint.json")),evaluation=JSON.parse(fs.readFileSync(p+"/evaluation.json")); if(model.generation!==evaluation.generation||model.fingerprint!==evaluation.fingerprint)throw Error("inconsistent snapshot");fs.writeFileSync(p+"/snapshot.json",JSON.stringify({schema:1,model,evaluation,updatedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID})+"\n")' "$STATE/pitchlab-learning-state"
+          # Keep a single writer. Aim for roughly one minute per published
+          # checkpoint, with a hard outer budget and setup/teardown headroom.
+          DEADLINE=$((SECONDS+210))
+          ESTIMATE=12
           git -C "$STATE" config user.name github-actions[bot]
           git -C "$STATE" config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json pitchlab-learning-state/snapshot.json
-          git -C "$STATE" commit -m "Save experimental learning generation"
-          git -C "$STATE" push origin "HEAD:refs/heads/$BR"
+          for BATCH in 1 2 3 4; do
+            if (( BATCH > 1 && SECONDS+65 > DEADLINE )); then break; fi
+            WINDOW=$((SECONDS+60))
+            while :; do
+              START=$SECONDS
+              if [[ -f "$CK" ]]; then
+                timeout 35s node pitchlab-learning/checkpoint.cjs "$CK"
+              else
+                timeout 35s node pitchlab-learning/checkpoint.cjs "$CK" --init
+              fi
+              TOOK=$((SECONDS-START+3))
+              if (( TOOK > ESTIMATE )); then ESTIMATE=$TOOK; fi
+              if (( SECONDS+ESTIMATE+15 >= WINDOW || SECONDS+ESTIMATE+45 >= DEADLINE )); then break; fi
+            done
+            timeout 40s node pitchlab-learning/evaluate.cjs "$CK" > "$STATE/pitchlab-learning-state/evaluation.json"
+            node -e 'const fs=require("node:fs"),p=process.argv[1],model=JSON.parse(fs.readFileSync(p+"/checkpoint.json")),evaluation=JSON.parse(fs.readFileSync(p+"/evaluation.json")); if(model.generation!==evaluation.generation||model.fingerprint!==evaluation.fingerprint)throw Error("inconsistent snapshot");fs.writeFileSync(p+"/snapshot.json",JSON.stringify({schema:1,model,evaluation,updatedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID})+"\n")' "$STATE/pitchlab-learning-state"
+            git -C "$STATE" add pitchlab-learning-state/checkpoint.json pitchlab-learning-state/evaluation.json pitchlab-learning-state/snapshot.json
+            git -C "$STATE" commit -m "Save experimental learning generation"
+            timeout 20s git -C "$STATE" push origin "HEAD:refs/heads/$BR"
+          done
