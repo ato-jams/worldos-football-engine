@@ -26,3 +26,6 @@ Possession transfer: +3/-3; signed progress differential: 0.05 per metre. Goal, 
 
 ## Reward revision R3
 Remove excessive-touch penalty completely; touch counting remains telemetry. All other R2 reward terms and physical guards unchanged. R3 gets a new fingerprint and state branch. Only validated R2 weights transfer; metrics and generation counters restart separately. R1 and R2 branches are preserved.
+
+## Reward revision R4
+For player reward, the opponent's controlled goalward progress costs 0.1 per metre, replacing the prior 0.05 penalty. Own progress/retreat and opponent retreat remain unchanged. No touch-count penalty. Other rewards, physics, guards and parallel learning remain unchanged. R4 has independent counters and verified R3 weights as a warm start; earlier state branches remain intact.

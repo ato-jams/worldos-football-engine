@@ -302,15 +302,15 @@ function episode(spec,weights=null,opponent=null,reverse=false){
  // Goal is a balanced terminal reward, not a target win rate. Signed
  // controlled progress prevents reward farming by repeated forward/back.
  const reward=guard?6*(Number(m.outcome===ownGoal)-Number(m.outcome===oppGoal))
-  +.05*((self.advance-self.retreat)-(other.advance-other.retreat))
+  +.05*(self.advance-self.retreat+other.retreat)-.1*other.advance
   +3*(self.acquired-self.lost)
   -Number(m.outcome==='outside'&&m.lastTouch===actor)*1.0:-100;
  return {spec,outcome:m.outcome,time:m.tick*D.dt,reward,self,other,guard,maxStep,minSep:m.minSep,momentum:m.maxMomentumError,lastTouch:m.lastTouch};
 }
 
 
-const key="pitchlab.learn."+ "2820b9601b8f114988fd1fe1";
-const fingerprint="2820b9601b8f114988fd1fe1";
+const key="pitchlab.learn."+ "b21e6b96e004b842c68cba24";
+const fingerprint="b21e6b96e004b842c68cba24";
 
 function valid(m){return !!m&&m.schema===1&&m.fingerprint===fingerprint&&Number.isInteger(m.generation)&&m.generation>=0&&m.generation<=1000000&&Array.isArray(m.weights)&&m.weights.length===N&&m.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isFinite(m.totalEpisodes)&&Number.isInteger(m.totalEpisodes)&&m.totalEpisodes>=0}
 function initial(){return {schema:1,fingerprint,generation:0,totalEpisodes:0,weights:Array(N).fill(0),last:null}}
