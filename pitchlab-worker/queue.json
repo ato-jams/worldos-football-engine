@@ -46827,9 +46827,7 @@
       "batchSize": 1,
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-coupled-floor-shoe-friction-impulse",
       "adapter": "adapters/coupled-floor-shoe-impulse.cjs",
@@ -46922,5 +46920,6 @@
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
