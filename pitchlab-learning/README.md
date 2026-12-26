@@ -11,5 +11,9 @@ Train on a single writer, check each generation, save atomically, independently
 evaluate against the original CPU on eight fixed cases. Checkpoints are
 experimental, never automatically adopted by the main game. A separate
 state branch contains public synthetic weights and holdout results only.
-The workflow uses bounded scheduled batches; GitHub may delay runs and
-suspend inactivity. No external AI or user device is involved.
+The workflow starts every five minutes, with up to four bounded checkpoint
+windows per run. Each window fits additional complete generations when time
+permits, then runs the unchanged eight-case holdout and publishes a single
+atomic snapshot, aiming for roughly one minute between publications. Runtime,
+GitHub queue delays and push latency may vary; continuous availability is not
+guaranteed. A failed batch does not replace the last published snapshot. No external AI or user device is involved.
