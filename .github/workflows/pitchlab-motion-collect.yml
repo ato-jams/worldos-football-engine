@@ -1,8 +1,13 @@
 name: PitchLab public motion collection
 on:
   workflow_dispatch:
+    inputs:
+      continuous:
+        description: Continue immediately while source candidates remain
+        type: boolean
+        default: true
   schedule:
-    - cron: '17 * * * *'
+    - cron: '2-57/5 * * * *'
   push:
     branches: [main]
     paths:
@@ -10,11 +15,13 @@ on:
       - '.github/workflows/pitchlab-motion-collect.yml'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: pitchlab-motion-collection
   cancel-in-progress: false
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main' && vars.PITCHLAB_MOTION_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -31,28 +38,52 @@ jobs:
         run: |
           git fetch origin pitchlab-motion-output
           git worktree add --detach "${RUNNER_TEMP}/motion-output" origin/pitchlab-motion-output
-      - name: Collect and validate up to 5 pose candidates
-        run: python3 pitchlab-motion/collect.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output-v2" --limit 5
-      - name: Collect and validate up to 5 tracking-only candidates
-        run: python3 pitchlab-motion/collect_tracking.py --cache "${RUNNER_TEMP}/pitchlab-motion-cache" --output "${RUNNER_TEMP}/motion-output/motion-output-v2" --limit 5
-      - name: Publish source-only results
+      - name: Collect consecutive batches and publish each checkpoint
+        id: collect
         shell: bash
         run: |
-          cd "${RUNNER_TEMP}/motion-output"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -r --ignore-unmatch motion-output
-          cp "${GITHUB_WORKSPACE}/pitchlab-motion/SKILLCORNER-LICENSE.txt" motion-output-v2/LICENSE.txt
-          git add motion-output-v2
-          if git diff --cached --quiet; then
-            echo "No new eligible candidates"
-          else
-            git commit -m "Collect public SkillCorner motion candidates"
-            git push origin HEAD:refs/heads/pitchlab-motion-output
-          fi
+          set -euo pipefail
+          output="${RUNNER_TEMP}/motion-output/motion-output-v2"
+          cache="${RUNNER_TEMP}/pitchlab-motion-cache"
+          worktree="${RUNNER_TEMP}/motion-output"
+          start=$SECONDS
+          progress=false
+          git -C "$worktree" config user.name "github-actions[bot]"
+          git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for round in 1 2 3 4; do
+            echo "::group::Collection cycle $round (up to 10 candidates)"
+            before=$(python3 -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads(p.read_text()) if p.exists() else {}; print(len(d.get("done",[]))+len(d.get("rejected",[])))' "$output/index.json")
+            python3 pitchlab-motion/collect.py --cache "$cache" --output "$output" --limit 5
+            python3 pitchlab-motion/collect_tracking.py --cache "$cache" --output "$output" --limit 5
+            after=$(python3 -c 'import json,sys; from pathlib import Path; d=json.loads(Path(sys.argv[1]).read_text()); print(len(d["done"])+len(d["rejected"]))' "$output/index.json")
+            git -C "$worktree" rm -r --ignore-unmatch motion-output
+            cp "${GITHUB_WORKSPACE}/pitchlab-motion/SKILLCORNER-LICENSE.txt" "$output/LICENSE.txt"
+            git -C "$worktree" add motion-output-v2
+            if ! git -C "$worktree" diff --cached --quiet; then
+              git -C "$worktree" commit -m "Collect public SkillCorner motion candidates (cycle $round)"
+              git -C "$worktree" push origin HEAD:refs/heads/pitchlab-motion-output
+            fi
+            echo "::endgroup::"
+            if (( after <= before )); then
+              echo "No unprocessed eligible candidates in this cycle; stop continuous chain."
+              progress=false
+              break
+            fi
+            progress=true
+            if (( SECONDS - start >= 900 )); then
+              echo "Time budget reached; resume in a new runner."
+              break
+            fi
+          done
+          echo "more=$progress" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: pitchlab-motion-index
           path: ${{ runner.temp }}/motion-output/motion-output-v2/index.json
           if-no-files-found: error
           retention-days: 7
+      - name: Start next collection immediately after successful progress
+        if: steps.collect.outputs.more == 'true' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pitchlab-motion-collect.yml --repo "$GITHUB_REPOSITORY" --ref main -f continuous=true
