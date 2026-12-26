@@ -46829,5 +46829,98 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-coupled-floor-shoe-friction-impulse",
+      "adapter": "adapters/coupled-floor-shoe-impulse.cjs",
+      "evidence": "Artificial planar finite-mass translating shoe and spinning sphere at simultaneous stationary floor contact. Continuous inclined shoe normals, both floor and shoe Coulomb tangents; 12 active-set branches direct 4x4 solve versus independent normal elimination and 2x2 analytic reference. Unilateral floor normal/free separation, shoe restitution, ball+shoe momentum including external floor impulse, sphere angular momentum, work/energy, unique guarded reference; unknown for unsupported or ambiguous fixture. Baseline floor friction omitted under identical guard, not deployed physics. Mirror parity and negative mutations; no full-body support, private source/data, force duration, or human feasibility. Distinct from previous frictionless floor normal-only root.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "train-coupled-0",
+          "family": 0,
+          "seed": 1415279,
+          "count": 200
+        },
+        {
+          "id": "train-coupled-1",
+          "family": 0,
+          "seed": 1447488,
+          "count": 200
+        },
+        {
+          "id": "train-coupled-2",
+          "family": 0,
+          "seed": 1479697,
+          "count": 200
+        },
+        {
+          "id": "train-coupled-3",
+          "family": 0,
+          "seed": 1511906,
+          "count": 200
+        },
+        {
+          "id": "train-coupled-4",
+          "family": 0,
+          "seed": 1544115,
+          "count": 200
+        },
+        {
+          "id": "train-coupled-5",
+          "family": 0,
+          "seed": 1576324,
+          "count": 200
+        }
+      ],
+      "holdout": [
+        {
+          "id": "holdout-coupled-0",
+          "family": 1,
+          "seed": 98115017,
+          "count": 200
+        },
+        {
+          "id": "holdout-coupled-1",
+          "family": 1,
+          "seed": 98217190,
+          "count": 200
+        },
+        {
+          "id": "holdout-coupled-2",
+          "family": 1,
+          "seed": 98319363,
+          "count": 200
+        },
+        {
+          "id": "holdout-coupled-3",
+          "family": 1,
+          "seed": 98421536,
+          "count": 200
+        },
+        {
+          "id": "holdout-coupled-4",
+          "family": 1,
+          "seed": 98523709,
+          "count": 200
+        },
+        {
+          "id": "holdout-coupled-5",
+          "family": 1,
+          "seed": 98625882,
+          "count": 200
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        }
+      ],
+      "batchSize": 1,
+      "minImprovement": 0.1,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
