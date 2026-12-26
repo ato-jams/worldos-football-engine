@@ -46919,9 +46919,7 @@
       "batchSize": 1,
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
-    }
-  ],
-  "tasks": [
+    },
     {
       "id": "synthetic-continuous-force-cop-pitch-angular-closure",
       "adapter": "adapters/continuous-support-wrench.cjs",
@@ -47014,5 +47012,6 @@
       "minImprovement": 0.1,
       "maxHoldoutRegression": 0
     }
-  ]
+  ],
+  "tasks": []
 }
