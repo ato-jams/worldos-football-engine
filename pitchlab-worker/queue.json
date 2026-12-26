@@ -46148,5 +46148,149 @@
       "maxHoldoutRegression": 0
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "synthetic-fixed-normal-closure-energy-prefilter",
+      "adapter": "adapters/fixed-normal-closure-prefilter.cjs",
+      "evidence": "Artificial spinning sphere and translating finite-mass shoe patch, fixed requested normal impulse, level frictionless floor complementarity. Tangential Coulomb disk bounds imply an upper bound on post-impact normal separation speed; relaxed tangential and floor energy terms imply a lower bound on energy change. Strict rejection only, retained current public safeguarded floor root solver and admission checks for survivors, independent 100-step reference and arbitrary admissible disk witnesses, distinct family/seed holdout. P08 instantaneous fixed-candidate scope only; no interval-gap, human, full-game, or production timing claim. Proxy loss=8 per existing root-response evaluation +1 per bound evaluation, normalized per synthetic case.",
+      "baseline": {
+        "mode": 0
+      },
+      "training": [
+        {
+          "id": "closure-train-0",
+          "family": 0,
+          "seed": 213459,
+          "count": 180
+        },
+        {
+          "id": "closure-train-1",
+          "family": 0,
+          "seed": 248080,
+          "count": 180
+        },
+        {
+          "id": "closure-train-2",
+          "family": 0,
+          "seed": 282701,
+          "count": 180
+        },
+        {
+          "id": "closure-train-3",
+          "family": 0,
+          "seed": 317322,
+          "count": 180
+        },
+        {
+          "id": "closure-train-4",
+          "family": 0,
+          "seed": 351943,
+          "count": 180
+        },
+        {
+          "id": "closure-train-5",
+          "family": 0,
+          "seed": 386564,
+          "count": 180
+        },
+        {
+          "id": "closure-train-6",
+          "family": 0,
+          "seed": 421185,
+          "count": 180
+        },
+        {
+          "id": "closure-train-7",
+          "family": 0,
+          "seed": 455806,
+          "count": 180
+        },
+        {
+          "id": "closure-train-8",
+          "family": 0,
+          "seed": 490427,
+          "count": 180
+        },
+        {
+          "id": "closure-train-9",
+          "family": 0,
+          "seed": 525048,
+          "count": 180
+        }
+      ],
+      "holdout": [
+        {
+          "id": "closure-holdout-0",
+          "family": 1,
+          "seed": 94126951,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-1",
+          "family": 1,
+          "seed": 94188812,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-2",
+          "family": 1,
+          "seed": 94250673,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-3",
+          "family": 1,
+          "seed": 94312534,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-4",
+          "family": 1,
+          "seed": 94374395,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-5",
+          "family": 1,
+          "seed": 94436256,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-6",
+          "family": 1,
+          "seed": 94498117,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-7",
+          "family": 1,
+          "seed": 94559978,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-8",
+          "family": 1,
+          "seed": 94621839,
+          "count": 180
+        },
+        {
+          "id": "closure-holdout-9",
+          "family": 1,
+          "seed": 94683700,
+          "count": 180
+        }
+      ],
+      "candidates": [
+        {
+          "mode": 1
+        },
+        {
+          "mode": 2
+        }
+      ],
+      "batchSize": 2,
+      "minImprovement": 0.01,
+      "maxHoldoutRegression": 0
+    }
+  ]
 }
