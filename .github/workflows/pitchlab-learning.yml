@@ -32,11 +32,12 @@ jobs:
           node pitchlab-learning/compare.test.cjs "$RUNNER_TEMP/model.json"
           node pitchlab-learning/reward-r3.test.cjs
           node pitchlab-learning/reward-r4.test.cjs
+          node pitchlab-learning/reward-r7.test.cjs
           node pitchlab-learning/latency.test.cjs
-          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP,m=JSON.parse(fs.readFileSync(p+"/model.json")),e=JSON.parse(fs.readFileSync(p+"/eval.json")),f="a742c79d8f16f8f009d06df3";m.fingerprint=e.fingerprint=f;fs.writeFileSync(p+"/synthetic-source.json",JSON.stringify({schema:1,model:m,evaluation:e,runId:"synthetic-ci"}))'
-          node pitchlab-learning/init-r6.cjs "$RUNNER_TEMP/synthetic-source.json" "$RUNNER_TEMP/parallel.json"
+          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP,m=JSON.parse(fs.readFileSync(p+"/model.json")),e=JSON.parse(fs.readFileSync(p+"/eval.json")),f="b549d83e425c379a6201c650";m.fingerprint=e.fingerprint=f;fs.writeFileSync(p+"/synthetic-source.json",JSON.stringify({schema:1,model:m,evaluation:e,runId:"synthetic-ci"}))'
+          node pitchlab-learning/init-r7.cjs "$RUNNER_TEMP/synthetic-source.json" "$RUNNER_TEMP/parallel.json"
           node pitchlab-learning/fast.cjs "$RUNNER_TEMP/parallel.json" "$RUNNER_TEMP/parallel-evaluation.json" 1
-          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP,m=JSON.parse(fs.readFileSync(p+"/parallel.json")),e=JSON.parse(fs.readFileSync(p+"/parallel-evaluation.json"));if(m.generation!==1||m.totalEpisodes!==12||m.fingerprint!==e.fingerprint||!m.initializedFrom||!e.learned.guard)throw Error("R6 warm start")'
+          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP,m=JSON.parse(fs.readFileSync(p+"/parallel.json")),e=JSON.parse(fs.readFileSync(p+"/parallel-evaluation.json"));if(m.generation!==1||m.totalEpisodes!==12||m.fingerprint!==e.fingerprint||!m.initializedFrom||!e.learned.guard)throw Error("R7 warm start")'
   train:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PITCHLAB_LEARNING_ENABLED != 'false'
     runs-on: ubuntu-latest
@@ -51,7 +52,7 @@ jobs:
       - name: Train continuously in bounded checkpoint windows
         run: |
           set -euo pipefail
-          BR=pitchlab-learning-state-r6
+          BR=pitchlab-learning-state-r7
           STATE="$RUNNER_TEMP/learning-state"
           REMOTE=$(git ls-remote --heads origin "refs/heads/$BR")
           if [[ -n "$REMOTE" ]]; then
@@ -63,9 +64,9 @@ jobs:
           CK="$STATE/pitchlab-learning-state/checkpoint.json"
           mkdir -p "$(dirname "$CK")"
           if [[ -z "$REMOTE" ]]; then
-            git fetch origin refs/heads/pitchlab-learning-state-r5
+            git fetch origin refs/heads/pitchlab-learning-state-r6
             git show FETCH_HEAD:pitchlab-learning-state/snapshot.json > "$RUNNER_TEMP/source-snapshot.json"
-            node pitchlab-learning/init-r6.cjs "$RUNNER_TEMP/source-snapshot.json" "$CK"
+            node pitchlab-learning/init-r7.cjs "$RUNNER_TEMP/source-snapshot.json" "$CK"
           elif [[ ! -f "$CK" ]]; then
             echo "Existing state branch is missing its checkpoint" >&2
             exit 1
