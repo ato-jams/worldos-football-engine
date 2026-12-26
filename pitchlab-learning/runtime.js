@@ -304,14 +304,13 @@ function episode(spec,weights=null,opponent=null,reverse=false){
  const reward=guard?6*(Number(m.outcome===ownGoal)-Number(m.outcome===oppGoal))
   +.05*((self.advance-self.retreat)-(other.advance-other.retreat))
   +3*(self.acquired-self.lost)
-  -Number(m.outcome==='outside'&&m.lastTouch===actor)*1.0
-  -.02*Math.max(0,self.touches-45):-100;
+  -Number(m.outcome==='outside'&&m.lastTouch===actor)*1.0:-100;
  return {spec,outcome:m.outcome,time:m.tick*D.dt,reward,self,other,guard,maxStep,minSep:m.minSep,momentum:m.maxMomentumError,lastTouch:m.lastTouch};
 }
 
 
-const key="pitchlab.learn."+ "27c2434603c7624607b264b2";
-const fingerprint="27c2434603c7624607b264b2";
+const key="pitchlab.learn."+ "2820b9601b8f114988fd1fe1";
+const fingerprint="2820b9601b8f114988fd1fe1";
 
 function valid(m){return !!m&&m.schema===1&&m.fingerprint===fingerprint&&Number.isInteger(m.generation)&&m.generation>=0&&m.generation<=1000000&&Array.isArray(m.weights)&&m.weights.length===N&&m.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isFinite(m.totalEpisodes)&&Number.isInteger(m.totalEpisodes)&&m.totalEpisodes>=0}
 function initial(){return {schema:1,fingerprint,generation:0,totalEpisodes:0,weights:Array(N).fill(0),last:null}}

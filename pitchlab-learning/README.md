@@ -23,3 +23,6 @@ The pinned numerical engine, seed sequence, ES update order and holdout stay unc
 
 ## Reward revision R2
 Possession transfer: +3/-3; signed progress differential: 0.05 per metre. Goal, out, excessive-touch penalty and physical guards unchanged. R2 uses a new fingerprint and state branch, preserving the prior branch. Only verified old weights transfer; generation, episodes and reward history start separately at zero. Old and new reward scores are not comparable.
+
+## Reward revision R3
+Remove excessive-touch penalty completely; touch counting remains telemetry. All other R2 reward terms and physical guards unchanged. R3 gets a new fingerprint and state branch. Only validated R2 weights transfer; metrics and generation counters restart separately. R1 and R2 branches are preserved.
