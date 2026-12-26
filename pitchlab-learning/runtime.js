@@ -301,23 +301,43 @@ function policy(w){
 'use strict';
 const D=root.ControllerDuel;
 const near=(a,b)=>Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1]);
+// Reward only exclusive physical contact events; simultaneous contacts have no
+// artificial ordering. Goal-side bonus is once per confirmed possession spell,
+// and loose-ball ticks do not reset it.
+function trackTouches(events,start,players,priorOwner,tracker,r){
+ for(let j=start;j<events.length;){
+  const e=events[j];let end=j+1;
+  while(end<events.length&&events[end].tick===e.tick&&Math.abs(events[end].u-e.u)<=1e-7)end++;
+  for(let k=j;k<end;k++){const hit=events[k],p=players[hit.actor];r[hit.actor].touches++;if(p.command.touch>.85)r[hit.actor].shots++;}
+  const actors=new Set(events.slice(j,end).map(hit=>hit.actor));
+  if(actors.size!==1){tracker.previousTouch=null;j=end;continue;}
+  const a=e.actor,p=players[a],o=players[1-a];
+  if(tracker.previousTouch===a)r[a].repeatTouches++;
+  if(priorOwner===a&&tracker.holder===a&&tracker.previousTouch===a&&!tracker.bonus&&p.goal*(e.p[0]-o.p[0])>0){
+   r[a].goalSideFirst++;tracker.bonus=true;
+  }
+  tracker.previousTouch=a;j=end;
+ }
+}
 function episode(spec,weights=null,opponent=null,reverse=false){
  const {seed,actor,types=['balanced','balanced'],round=0}=spec;
  const m=D.create({seed,types,setup:D.roundSetup(seed,round),reverse});
  const policies=[null,null];if(weights)policies[actor]=policy(weights);if(opponent)policies[1-actor]=policy(opponent);
  let old=m.ball.p.slice(),prevOwner=null,lastOwner=null,prevTouched=0;
- const r=[0,1].map(()=>({seconds:0,advance:0,retreat:0,acquired:0,lost:0,touches:0,shots:0}));
+ const r=[0,1].map(()=>({seconds:0,advance:0,retreat:0,acquired:0,lost:0,touches:0,shots:0,repeatTouches:0,goalSideFirst:0}));
+ const tracker={previousTouch:null,holder:null,bonus:false};
  let guard=true,maxStep=0;
  while(m.outcome==='running'){
   D.step(m,null,policies);
   const b=m.ball,dis=m.players.map(a=>near(a,b)),k=dis[0]<=dis[1]?0:1;
   const owner=dis[k]<.9&&dis[1-k]-dis[k]>.12&&m.lastTouch===k&&Math.hypot(...b.v.slice(0,2))<4.4?k:null;
+  trackTouches(m.events,prevTouched,m.players,prevOwner,tracker,r);
   if(owner!=null){
+   if(tracker.holder!==owner){tracker.holder=owner;tracker.bonus=false;}
    r[owner].seconds+=D.dt;
    if(owner===prevOwner){const d=m.players[owner].goal*(b.p[0]-old[0]);r[owner].advance+=Math.max(0,d);r[owner].retreat+=Math.max(0,-d);}
    if(lastOwner!==null&&lastOwner!==owner){r[owner].acquired++;r[lastOwner].lost++;}lastOwner=owner;
   }
-  for(let j=prevTouched;j<m.events.length;j++){const e=m.events[j],p=m.players[e.actor];r[e.actor].touches++;if(p.command.touch>.85)r[e.actor].shots++;}
   maxStep=Math.max(maxStep,Math.hypot(...b.p.map((v,i)=>v-old[i])));
   if(maxStep>=.20||m.minSep<.60-1e-7||m.maxMomentumError>=1e-8||m.outcome==='invalid')guard=false;
   old=b.p.slice();prevOwner=owner;prevTouched=m.events.length;
@@ -328,13 +348,13 @@ function episode(spec,weights=null,opponent=null,reverse=false){
  const reward=guard?6*(Number(m.outcome===ownGoal)-Number(m.outcome===oppGoal))
   +.05*(self.advance-self.retreat+other.retreat)-.1*other.advance
   +3*(self.acquired-self.lost)
+  -.05*(other.repeatTouches??0)+.2*(self.goalSideFirst??0)
   -Number(m.outcome==='outside'&&m.lastTouch===actor)*1.0:-100;
  return {spec,outcome:m.outcome,time:m.tick*D.dt,reward,self,other,guard,maxStep,minSep:m.minSep,momentum:m.maxMomentumError,lastTouch:m.lastTouch};
 }
 
-
-const key="pitchlab.learn."+ "b549d83e425c379a6201c650";
-const fingerprint="b549d83e425c379a6201c650";
+const key="pitchlab.learn."+ "96d5d9f11b2d1f110ab1a06b";
+const fingerprint="96d5d9f11b2d1f110ab1a06b";
 
 function valid(m){return !!m&&m.schema===1&&m.fingerprint===fingerprint&&Number.isInteger(m.generation)&&m.generation>=0&&m.generation<=1000000&&Array.isArray(m.weights)&&m.weights.length===N&&m.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<=1)&&Number.isFinite(m.totalEpisodes)&&Number.isInteger(m.totalEpisodes)&&m.totalEpisodes>=0}
 function initial(){return {schema:1,fingerprint,generation:0,totalEpisodes:0,weights:Array(N).fill(0),last:null}}
