@@ -54,6 +54,13 @@ jobs:
           path: ${{ runner.temp }}/motion-output/motion-output-v2/index.json
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pitchlab-gk-source-health
+          path: ${{ runner.temp }}/pitchlab-gk-cache/gk-source-health.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Continue this specialist independently
         if: steps.collect.outputs.more == 'true' && (github.event_name != 'workflow_dispatch' || inputs.continuous)
         env:

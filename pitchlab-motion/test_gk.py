@@ -29,3 +29,16 @@ class TestGK(unittest.TestCase):
         self.assertEqual(list(sc_candidates('1925299',[{**shot,'lead_to_goal':'True'},gk],{1:(1,500)},True,set())),[])
         self.assertEqual(list(sc_candidates('1925299',[shot,{**gk,'frame_start':'115','player_position':'CB'},gk],{1:(1,500)},True,set())),[])
 if __name__=='__main__': unittest.main()
+
+class TestSourceIsolation(unittest.TestCase):
+    def test_bad_download_never_retained_and_source_cools(self):
+        from unittest.mock import patch
+        from collect_gk import checked_download,SourceHealth
+        from collect import sha
+        with tempfile.TemporaryDirectory() as d:
+            cache=Path(d);path=cache/'source';correct=cache/'correct';correct.write_bytes(b'valid')
+            def fake(url,p):p.write_bytes(b'invalid')
+            with patch('collect_gk.download',side_effect=fake) as call:
+                with self.assertRaises(ValueError):checked_download('unused',path,sha(correct))
+                self.assertEqual(call.call_count,2);self.assertFalse(path.exists())
+            h=SourceHealth(cache);h.fail('match-a',ValueError('bad hash'));self.assertTrue(h.cooling('match-a'));self.assertFalse(h.cooling('match-b'));h.clear('match-a');self.assertFalse(h.cooling('match-a'))

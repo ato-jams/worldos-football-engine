@@ -1,8 +1,8 @@
 """Goalkeeper-save specialist: annotated saves and explicitly unconfirmed shot/recovery windows."""
-import argparse, csv, hashlib, io, json, math, re
+import argparse, csv, hashlib, io, json, math, re, time
 from pathlib import Path
 from collect import (GH, HF, TRACK_COMMIT, POSE_COMMIT, MATCHES, SCHEMA,
-                     download, sha, table, pose, read_windows, render as render_pose, publish)
+                     download, sha, table, pose, read_windows, render as render_pose, publish, write)
 from collect_tracking import SOURCES, read_tracks, render as render_tracking
 
 MET_COMMIT='e706dd506b360d69d9d123d5b8026e7294b13996'
@@ -15,16 +15,39 @@ MET_BLOBS={
        'RawTrackingData_Home_Team.csv':'8b4d3648888cc8b033e7142919ebaea04f6328e0',
        'RawTrackingData_Away_Team.csv':'e7334d8d762954a215c49e55f211855000243fdc'}}
 MET_KEEPER={'Home':'Player11','Away':'Player25'}
+def checked_download(url,path,expected,digest_fn=sha):
+    # Fail closed: a bad cache/download is discarded, never accepted as evidence.
+    for attempt in range(2):
+        download(url,path)
+        actual=digest_fn(path)
+        if actual==expected:return
+        path.unlink(missing_ok=True)
+    raise ValueError(f"source checksum mismatch: {path.name}, expected {expected}, got {actual}")
+
+def git_blob_hash(path):
+    h=hashlib.sha1(f'blob {path.stat().st_size}\0'.encode())
+    with path.open('rb') as f:
+        for b in iter(lambda:f.read(1024**2),b''):h.update(b)
+    return h.hexdigest()
 def met_file(cache, game, kind):
     name=f'Sample_Game_{game}_{kind}'
     path=cache/name
     url=f'{MET_ROOT}/Sample_Game_{game}/{name}'
-    download(url,path)
-    h=hashlib.sha1(f'blob {path.stat().st_size}\0'.encode())
-    with path.open('rb') as f:
-        for b in iter(lambda:f.read(1024**2),b''):h.update(b)
-    if h.hexdigest()!=MET_BLOBS[game][kind]:raise ValueError('Metrica Git blob checksum mismatch: '+name)
+    checked_download(url,path,MET_BLOBS[game][kind],git_blob_hash)
     return path,url
+
+class SourceHealth:
+    def __init__(self,cache):
+        self.path=cache/'gk-source-health.json'
+        self.entries=json.loads(self.path.read_text()).get('issues',{}) if self.path.exists() else {}
+    def cooling(self,key):return self.entries.get(key,{}).get('retry_after_unix',0)>time.time()
+    def fail(self,key,e):
+        self.entries[key]=dict(reason=str(e)[:400],retry_after_unix=int(time.time())+600)
+        write(self.path,dict(schema='pitchlab-gk-source-health/v1',issues=self.entries))
+        print(f'::warning::GK source quarantined temporarily: {key}: {e}')
+    def clear(self,key):
+        if key in self.entries:
+            del self.entries[key];write(self.path,dict(schema='pitchlab-gk-source-health/v1',issues=self.entries))
 
 def met_candidates(game, events, done):
     shots=[e for e in events if e['Type']=='SHOT' and e['Subtype']=='ON TARGET-SAVED']
@@ -93,7 +116,7 @@ def sc_candidates(match, events, periods, pose_mode, done):
     for e in events:
         if e['event_type']=='player_possession':by_period.setdefault(int(e['period']),[]).append(e)
     for period, seq in by_period.items():
-        if period not in periods:continue
+        if period not in (1,2) or period not in periods:continue
         seq.sort(key=lambda e:(int(e['frame_start']),int(e['frame_end']),e['event_id']))
         lower,upper=periods[period]
         for i,shot in enumerate(seq):
@@ -137,41 +160,56 @@ def collect(cache, output, limit):
         if item:ok.append(item)
         else:bad.append(dict(id=c['id'],reason=reason))
         done.add(c['id'])
+    health=SourceHealth(cache)
+    source_errors=(OSError,ValueError,KeyError,IndexError,TypeError)
     # Confirmed provider annotation first. Only derived windows, never whole raw files.
     for game in MET_BLOBS:
-        ep,eu=met_file(cache,game,'RawEventsData.csv')
-        queue=list(met_candidates(game,table(ep),done))
+        event_key=f'MET-{game}-events'
+        if health.cooling(event_key):continue
+        try:
+            ep,eu=met_file(cache,game,'RawEventsData.csv')
+            queue=list(met_candidates(game,table(ep),done))
+            health.clear(event_key)
+        except source_errors as e:health.fail(event_key,e);continue
         for team in ('Home','Away'):
             selected=[c for c in queue if c['team']==team]
             if not selected:continue
-            tp,tu=met_file(cache,game,f'RawTrackingData_{team}_Team.csv')
-            rows=met_rows(tp,selected)
+            team_key=f'MET-{game}-{team}'
+            if health.cooling(team_key):continue
+            try:
+                tp,tu=met_file(cache,game,f'RawTrackingData_{team}_Team.csv')
+                rows=met_rows(tp,selected)
+                health.clear(team_key)
+            except source_errors as e:health.fail(team_key,e);continue
             for c in selected:
                 item,reason=met_render(game,c,rows,tp,tu,ep,eu);record(c,item,reason)
                 if len(ok)>=limit:publish(output,index,ok,bad);return
     # 25 Hz pose first, then other previously licensed 10 Hz tracking matches.
     for match,digest in list(MATCHES.items())+list(SOURCES.items()):
+        source_key='SC-'+match
+        if health.cooling(source_key):continue
         pose_mode=match in MATCHES
         refs={}
-        for typ,ext in [('dynamic_events','csv'),('match','json')]:
-            name=f'{match}_{typ}.{ext}';path=cache/name;url=f'{GH}/{TRACK_COMMIT}/data/matches/{match}/{name}'
-            download(url,path);refs[typ]=(path,url)
-        metadata=json.loads(refs['match'][0].read_text())
-        periods={p['period']:(p['start_frame'],p['end_frame']) for p in metadata['match_periods']}
-        queue=list(sc_candidates(match,table(refs['dynamic_events'][0]),periods,pose_mode,done))
-        if not queue:continue
-        selected=queue[:4*(limit-len(ok))]
-        prov=dict(tables=[dict(url=u,sha256=sha(p)) for p,u in refs.values()],license='MIT',credit='SkillCorner / PySport')
-        if pose_mode:
-            name=f'{match}.zip';path=cache/name;url=f'{HF}/resolve/{POSE_COMMIT}/raw/{match}.jsonl.zip'
-            download(url,path)
-            if sha(path)!=digest:raise ValueError('pose checksum mismatch')
-            rows=read_windows(path,match,selected);prov.update(pose_url=url,pose_sha256=digest)
-        else:
-            name=f'{match}_tracking_extrapolated.jsonl';path=cache/name;url=f'https://media.githubusercontent.com/media/SkillCorner/opendata/{TRACK_COMMIT}/data/matches/{match}/{name}'
-            download(url,path)
-            if sha(path)!=digest:raise ValueError('tracking checksum mismatch')
-            rows=read_tracks(path,selected);prov.update(tracking_url=url,tracking_sha256=digest)
+        try:
+            for typ,ext in [('dynamic_events','csv'),('match','json')]:
+                name=f'{match}_{typ}.{ext}';path=cache/name;url=f'{GH}/{TRACK_COMMIT}/data/matches/{match}/{name}'
+                download(url,path);refs[typ]=(path,url)
+            metadata=json.loads(refs['match'][0].read_text())
+            periods={p['period']:(p['start_frame'],p['end_frame']) for p in metadata['match_periods']}
+            queue=list(sc_candidates(match,table(refs['dynamic_events'][0]),periods,pose_mode,done))
+            if not queue:health.clear(source_key);continue
+            selected=queue[:4*(limit-len(ok))]
+            prov=dict(tables=[dict(url=u,sha256=sha(p)) for p,u in refs.values()],license='MIT',credit='SkillCorner / PySport')
+            if pose_mode:
+                name=f'{match}.zip';path=cache/name;url=f'{HF}/resolve/{POSE_COMMIT}/raw/{match}.jsonl.zip'
+                checked_download(url,path,digest)
+                rows=read_windows(path,match,selected);prov.update(pose_url=url,pose_sha256=digest)
+            else:
+                name=f'{match}_tracking_extrapolated.jsonl';path=cache/name;url=f'https://media.githubusercontent.com/media/SkillCorner/opendata/{TRACK_COMMIT}/data/matches/{match}/{name}'
+                checked_download(url,path,digest)
+                rows=read_tracks(path,selected);prov.update(tracking_url=url,tracking_sha256=digest)
+            health.clear(source_key)
+        except source_errors as e:health.fail(source_key,e);continue
         for c in selected:
             item,reason=sc_render(c,rows,match,prov,pose_mode);record(c,item,reason)
             if len(ok)>=limit:publish(output,index,ok,bad);return
